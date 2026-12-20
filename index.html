@@ -221,6 +221,17 @@ input.code{width:100%;font-size:22px;letter-spacing:.15em;text-align:center;padd
 .hero .t small{display:block;font-size:11px;color:var(--sub);font-weight:400}
 .hero .t .new{display:inline-block;margin-top:6px;font-size:12px;background:#ff3b5c;color:#fff;border-radius:6px;padding:2px 8px}
 #battle{background-size:cover!important;background-position:center!important}
+.rk{display:inline-block;font-weight:900;font-style:italic;letter-spacing:-.02em;color:#fff;background:linear-gradient(180deg,var(--rk),#0008 160%);border:1px solid #fff8;border-radius:6px;text-shadow:0 1px 0 #000a;box-shadow:0 0 8px var(--rk)}
+.rk.sm{position:absolute;top:3px;left:3px;font-size:11px;padding:0 5px;z-index:2}
+.rk.xs{position:absolute;top:1px;left:1px;font-size:8.5px;padding:0 3px;border-radius:4px;z-index:2}
+.rk.lg{font-size:20px;padding:0 9px;margin-right:6px}
+.rk-SSS{background:linear-gradient(90deg,#ff5ac8,#ffd25a,#5affd2,#5aa8ff,#ff5ac8);background-size:300% 100%;animation:rkb 2.5s linear infinite}
+@keyframes rkb{to{background-position:300% 0}}
+.big .tag{background:none!important;padding:0!important;display:flex;align-items:center}
+.big .tag .rr2{font-size:12px;background:#000b;border-radius:6px;padding:2px 7px}
+.rcap{display:flex;flex-wrap:wrap;gap:4px 10px;justify-content:center;margin-top:10px;font-size:11px;color:var(--sub)}
+.rcap .full{color:#ff8a8a}
+.party .slot .rk.sm{top:2px;left:2px}
 /* modal */
 .modal{position:fixed;inset:0;background:#000d;z-index:50;display:none;align-items:center;justify-content:center;padding:14px;overflow:auto}
 .modal.on{display:flex}
@@ -318,7 +329,7 @@ input.code{width:100%;font-size:22px;letter-spacing:.15em;text-align:center;padd
 <!-- BOX -->
 <section class="page" id="p-box">
   <div class="tabs" id="sortTabs">
-    <button data-s="new" class="on">新しい順</button><button data-s="pow">戦力順</button><button data-s="rar">レア順</button><button data-s="el">属性順</button>
+    <button data-s="new" class="on">新しい順</button><button data-s="pow">戦力順</button><button data-s="rank">ランク順</button><button data-s="rar">レア順</button><button data-s="el">属性順</button>
   </div>
   <div class="muted" id="boxCount" style="margin:4px 2px"></div>
   <div class="grid" id="boxGrid"></div>
@@ -327,8 +338,9 @@ input.code{width:100%;font-size:22px;letter-spacing:.15em;text-align:center;padd
 <!-- PARTY -->
 <section class="page" id="p-party">
   <div class="box">
-    <div style="font-weight:800;margin-bottom:8px">パーティー（9人・3列の陣形）</div><div class="muted" style="margin:-4px 0 8px">前衛ほど狙われやすく、後衛ほど受けるダメージが小さい。重騎士は前、聖女や魔導士は後ろがおすすめ。</div>
+    <div style="font-weight:800;margin-bottom:8px">パーティー（9人・3列の陣形）</div><div class="muted" style="margin:-4px 0 8px">前衛ほど狙われやすく、後衛ほど受けるダメージが小さい。重騎士は前、聖女や魔導士は後ろがおすすめ。<br>ランクごとに入れられる数に上限があります（SSS・SSは1体、S・AAは2体、Aは3体、Bは4体、C・Dは自由）。</div>
     <div class="party" id="partySlots"></div>
+    <div class="rcap" id="rankCap"></div>
     <div class="muted" id="partyPow" style="text-align:center;margin-top:8px"></div>
     <div class="muted" style="text-align:center">下のキャラをタップで入れ替え</div>
   </div>
@@ -516,6 +528,26 @@ function imgOf(c){
 function imgTag(c,extra=''){return `<img src="${imgOf(c)}" loading="lazy" style="filter:hue-rotate(${c.hue||0}deg) ${c.shiny?'saturate(1.25)':''};${extra}" alt="">`}
 
 const PMAX=9, ROWN=['前衛','中衛','後衛'];
+// ===== ランク（SSS〜D）とパーティーの上限 =====
+const RANKS=['SSS','SS','S','AA','A','B','C','D'];
+const RANKCAP={SSS:1,SS:1,S:2,AA:2,A:3,B:4,C:9,D:9};
+const RANKCOL={SSS:'#ff5ac8',SS:'#ffd25a',S:'#ff8a3d',AA:'#c06bff',A:'#4fa3ff',B:'#4fe0a0',C:'#b8bfd0',D:'#a08060'};
+// 個体の素質（同じレア度の中での能力の高さ）
+function quality(c){const m=RAR.find(x=>x.r===c.rar).mul;return (c.st.hp/900+c.st.atk/160+c.st.def/100)/(3*m)}
+function rankOf(c){
+  const q=quality(c), k=c.kind||'hero';
+  if(c.rar==='UR') return q>=1.02?'SSS':'SS';
+  if(c.rar==='SSR') return q>=1.08?'SS':'S';
+  if(c.rar==='SR') return q>=1.0?'AA':'A';
+  if(c.rar==='R') return q>=1.08?'A':'B';
+  if(k==='mob') return 'D';
+  return q>=1.0?'C':'D';
+}
+function rankBadge(c,cls=''){const r=rankOf(c);return `<span class="rk rk-${r} ${cls}" style="--rk:${RANKCOL[r]}">${r}</span>`}
+function partyRankCount(codes){const n={};codes.map(x=>S.chars.find(c=>c.code===x)).filter(Boolean).forEach(c=>{const r=rankOf(c);n[r]=(n[r]||0)+1});return n}
+function canJoin(code,codes){const c=S.chars.find(x=>x.code===code);if(!c)return false;const r=rankOf(c),n=partyRankCount(codes);return (n[r]||0)<RANKCAP[r]}
+// 上限を超えたパーティーを直す（先に入っているキャラを優先）
+function fixParty(){const keep=[],drop=[];for(const code of S.party){if(keep.length<PMAX&&canJoin(code,keep))keep.push(code);else drop.push(code)}S.party=keep;return drop.length}
 const rowOf=i=>Math.floor(i/3);
 // ===== セーブ =====
 let S = {chars:[], party:[], floor:1, best:1, wins:0};
@@ -542,7 +574,7 @@ function bigCard(c, withBtns=true){
   const t=T(c), rr=RAR.find(x=>x.r===c.r||x.r===c.rar);
   return `<div class="big r-${c.rar}" style="border-color:${rr.col}">
     ${imgTag(c)}${RORD[c.rar]>=3?'<div class="shine"></div>':''}
-    <div class="tag" style="color:${rr.col}">${c.rar}${c.shiny?' ★':''}</div><div class="aura a-${c.rar}"></div>
+    <div class="tag">${rankBadge(c,'lg')}<span class="rr2" style="color:${rr.col}">${c.rar}${c.shiny?' ★':''}</span></div><div class="aura a-${c.rar}"></div>
     <div class="bc">▥ ${c.code}</div>
     <div class="info">
       <div class="ttl">${EL[t.el]} ${ELNAME[t.el]}属性 ／ ${(c.kind&&c.kind!=='hero')?KIND[c.kind]+'（'+t.cls.replace(/^.の/,'')+'型）':t.cls}${c.bonus?' ／ '+c.bonus:''}${c.shiny?' ／ <b style="color:#5affd2">★色違い</b>':''}</div>
@@ -569,7 +601,7 @@ async function summon(raw){
   if(ex){ $('#modalIn').innerHTML=`<div class="muted" style="text-align:center;margin-bottom:8px">この封印はすでに解放済み</div>`+bigCard(ex); $('#modal').classList.add('on'); return }
   const c=makeChar(code);
   S.chars.push(c);
-  if(S.party.length<PMAX) S.party.push(code);
+  if(S.party.length<PMAX&&canJoin(code,S.party)) S.party.push(code);
   save(); hdr();
   await playSummon(c);
   $('#modalIn').innerHTML=`<div class="sumttl" style="color:${RAR.find(x=>x.r===c.rar).col}">${c.rar==='UR'?'★★★ 伝説の封印が解かれた ★★★':c.rar==='SSR'?'★ SSR ブレイバー解放！ ★':'新しいブレイバーが目覚めた！'}</div><div class="summon">${bigCard(c)}</div>`;
@@ -642,12 +674,13 @@ function sorted(){
   const a=[...S.chars];
   if(sortKey==='new') a.reverse();
   if(sortKey==='pow') a.sort((x,y)=>power(y)-power(x));
+  if(sortKey==='rank') a.sort((x,y)=>RANKS.indexOf(rankOf(x))-RANKS.indexOf(rankOf(y))||power(y)-power(x));
   if(sortKey==='rar') a.sort((x,y)=>RORD[y.rar]-RORD[x.rar]||power(y)-power(x));
   if(sortKey==='el') a.sort((x,y)=>TYPES.indexOf(T(x))-TYPES.indexOf(T(y))||power(y)-power(x));
   return a;
 }
 function miniHTML(c,extra=''){
-  return `<div class="mini r-${c.rar}" data-code="${c.code}">${imgTag(c)}<div class="rar" style="color:${RAR.find(x=>x.r===c.rar).col}">${c.rar}</div><div class="el">${EL[T(c).el]}</div>${extra}<div class="lv">Lv${c.lv} ${c.base||c.name}${c.shiny?'★':''}<br>戦力${power(c)}</div></div>`;
+  return `<div class="mini r-${c.rar}" data-code="${c.code}">${imgTag(c)}${rankBadge(c,'sm')}<div class="el">${EL[T(c).el]}</div>${extra}<div class="lv">Lv${c.lv} ${c.base||c.name}${c.shiny?'★':''}<br>戦力${power(c)}</div></div>`;
 }
 function renderBox(){
   $('#boxCount').textContent=S.chars.length?`${S.chars.length}体のブレイバー`:'まだ仲間がいません。「読取」でバーコードを読み込もう';
@@ -666,8 +699,11 @@ window.release=code=>{
 // ===== 編成 =====
 function renderParty(){
   S.party=S.party.filter(code=>S.chars.some(c=>c.code===code));
+  const dropped=fixParty(); if(dropped){save();toast(`ランクの上限を超えた${dropped}体を外しました`)}
   const ps=S.party.map(code=>S.chars.find(c=>c.code===code));
-  $('#partySlots').innerHTML=[0,1,2].map(r=>`<div class="rl">${ROWN[r]}</div>`+[0,1,2].map(k=>{const i=r*3+k;return ps[i]?`<div class="slot r-${ps[i].rar}" style="border-style:solid" data-i="${i}">${imgTag(ps[i])}</div>`:`<div class="slot">空き</div>`}).join('')).join('');
+  const rc=partyRankCount(S.party);
+  $('#rankCap').innerHTML=RANKS.map(r=>`<span class="${(rc[r]||0)>=RANKCAP[r]&&RANKCAP[r]<9?'full':''}"><b style="color:${RANKCOL[r]}">${r}</b> ${rc[r]||0}/${RANKCAP[r]<9?RANKCAP[r]:'∞'}</span>`).join('');
+  $('#partySlots').innerHTML=[0,1,2].map(r=>`<div class="rl">${ROWN[r]}</div>`+[0,1,2].map(k=>{const i=r*3+k;return ps[i]?`<div class="slot r-${ps[i].rar}" style="border-style:solid" data-i="${i}">${imgTag(ps[i])}${rankBadge(ps[i],'sm')}</div>`:`<div class="slot">空き</div>`}).join('')).join('');
   $('#partyPow').textContent=ps.length?`チーム戦力 ${ps.reduce((a,c)=>a+power(c),0)}`:'';
   $('#partySlots').querySelectorAll('.slot[data-i]').forEach(s=>s.onclick=()=>{S.party.splice(+s.dataset.i,1);save();renderParty()});
   const a=[...S.chars].sort((x,y)=>power(y)-power(x));
@@ -676,9 +712,11 @@ function renderParty(){
     if(S.party.includes(m.dataset.code)) m.classList.add('sel');
     m.onclick=()=>{
       const code=m.dataset.code;
+      const c=S.chars.find(x=>x.code===code), r=rankOf(c);
       if(S.party.includes(code)) S.party=S.party.filter(x=>x!==code);
+      else if(!canJoin(code,S.party)) {toast(`${r}ランクはパーティーに${RANKCAP[r]}体までです`);return}
       else if(S.party.length<PMAX) S.party.push(code);
-      else {S.party[PMAX-1]=code; toast('後衛の右端と入れ替えました')}
+      else {const old=S.party[PMAX-1];S.party[PMAX-1]=code; if(!canJoin(code,S.party.filter(x=>x!==code))){S.party[PMAX-1]=old;toast(`${r}ランクはパーティーに${RANKCAP[r]}体までです`);return} toast('後衛の右端と入れ替えました')}
       save(); renderParty();
     };
   });
@@ -858,6 +896,7 @@ function applyLeader(list){
   return L;
 }
 async function startBattle(enemies, mode){
+  if(fixParty()){save();toast('ランクの上限を超えたキャラを外しました')}
   const party=S.party.map(code=>S.chars.find(c=>c.code===code)).filter(Boolean);
   if(!party.length){toast('編成でパーティーを組んでください');go('party');return}
   B={mode, allies:party.map((c,i)=>mkUnit(c,'a',i)), enemies:enemies.map((c,i)=>mkUnit(c,'e',i)), turn:0, queue:[], busy:false, auto:S.auto!==false};
@@ -874,7 +913,7 @@ async function startBattle(enemies, mode){
 function fighterHTML(u){
   const id=u.side+u.i;
   return `<div class="fighter ${u.hp<=0?'dead':''} ${u.i===0?'leader':''}" id="f-${id}"><div class="pic r-${u.c.rar}">${imgTag(u.c)}<div class="fx" id="fx-${id}"></div>
-   <div class="stat-ef" id="ef-${id}"></div><div class="ctb" id="ct-${id}"></div>${u.i===0?'<div class="ldr">L</div>':''}</div>
+   <div class="stat-ef" id="ef-${id}"></div><div class="ctb" id="ct-${id}"></div>${u.i===0?'<div class="ldr">L</div>':''}${rankBadge(u.c,'xs')}</div>
    <div class="n">${EL[u.el]} ${u.name.replace('【ボス】','👑')}</div>
    <div class="bar"><i id="hp-${id}" style="width:${u.hp/u.mhp*100}%"></i><s id="bs-${id}"></s></div></div>`;
 }
