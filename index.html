@@ -485,6 +485,67 @@ header .coins{font-size:11px;white-space:nowrap;overflow:hidden;text-overflow:el
 @keyframes dpop{from{transform:scale(.8)}to{transform:none}}
 .tabs button{white-space:nowrap;font-size:12px;padding-left:4px;padding-right:4px}
 #iRoom{margin:0;min-width:0}
+
+.fighter.lnk2::before{content:'★';position:absolute;right:-4px;top:-8px;z-index:6;color:#ffe35a;font-size:15px;text-shadow:0 0 6px #ffb000,0 0 2px #000}
+.ptag.tl{background:#2ad88a;color:#04131a;box-shadow:0 0 10px #2ad88a}
+
+/* 属性特性 */
+.eltr{font-size:11.5px;line-height:1.5;padding:5px 8px;margin:0 0 6px;border-radius:8px;background:#ffffff0c;border-left:3px solid var(--ec,#888)}
+.eltr b{display:block;font-size:12px}
+.el-fire{--ec:#ff5a3a}.el-water{--ec:#3aa8ff}.el-thunder{--ec:#ffd23a}.el-wind{--ec:#4fe0a0}.el-earth{--ec:#c08a4a}.el-light{--ec:#fff0a0}.el-dark{--ec:#a05aff}.el-steel{--ec:#a8b8c8}
+.eltl li{font-size:12.5px}
+.ptag.tm{background:#4fe0a0;color:#03140c}.ptag.tf{background:#ff5a1a;color:#fff}.ptag.ty{background:#ffd23a;color:#2a1a00}
+/* 操作ボタン：2段で必ず全部見える */
+#cmd{flex:none;margin-top:auto}
+#cmd .row.cmdg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+#cmd .row.cmdg .btn{margin:0;min-height:46px;padding:8px 2px;font-size:15px;white-space:nowrap;border-radius:12px}
+#cmd .row .btn{min-height:44px}
+#cmd .tmr{margin-top:8px}
+.fighter .pic{aspect-ratio:auto;height:var(--ph,66px)}
+#log{min-height:44px;max-height:16vh}
+/* カットイン：集中線とダブル帯 */
+#cut .lines{position:absolute;inset:-10%;opacity:.0;background:repeating-linear-gradient(100deg,transparent 0 22px,#ffffff30 22px 24px,transparent 24px 60px);animation:lines .5s linear both}
+@keyframes lines{0%{opacity:0;transform:translateX(30%)}30%{opacity:1}100%{opacity:.6;transform:translateX(-30%)}}
+#cut .band2{position:absolute;left:-20%;right:-20%;top:62%;height:5%;transform:skewY(-8deg);background:var(--c);opacity:.9;box-shadow:0 0 20px var(--c);animation:bandL .4s .08s cubic-bezier(.2,1,.3,1) both}
+#cut.R .band2{transform:skewY(8deg);animation-name:bandR}
+#cut .nm{letter-spacing:.02em}
+#cut.e-fire{--c2:#ff3a1a}#cut.e-water{--c2:#1a8aff}#cut.e-thunder{--c2:#ffe01a}#cut.e-wind{--c2:#1affa0}#cut.e-earth{--c2:#c07a2a}#cut.e-light{--c2:#fff6c0}#cut.e-dark{--c2:#9a2aff}#cut.e-steel{--c2:#8ad8ff}
+#cut img{box-shadow:0 0 0 3px var(--c2,var(--c)),0 0 40px var(--c2,var(--c))}
+/* 召喚パネル：ホロ・回転フレーム・光の走査 */
+.sumrays{position:fixed;inset:-50%;z-index:-1;pointer-events:none;background:repeating-conic-gradient(from 0deg,color-mix(in srgb,var(--rc) 35%,transparent) 0 6deg,transparent 6deg 18deg);animation:srot 12s linear infinite;opacity:.5}
+@keyframes srot{to{transform:rotate(360deg)}}
+.summon.reveal{perspective:900px}
+.summon.reveal .big{animation:flipIn2 .9s cubic-bezier(.2,1.3,.4,1) both;position:relative;isolation:isolate}
+@keyframes flipIn2{0%{transform:rotateY(100deg) scale(.6);filter:brightness(4)}60%{filter:brightness(1.6)}100%{transform:none;filter:none}}
+.summon.reveal .big::before{content:'';position:absolute;inset:-3px;z-index:-1;border-radius:20px;background:conic-gradient(from var(--a,0deg),var(--rc),#fff,var(--rc),transparent 40%,var(--rc));animation:spinb 2.2s linear infinite}
+@property --a{syntax:'<angle>';initial-value:0deg;inherits:false}
+@keyframes spinb{to{--a:360deg}}
+.summon.reveal .big::after{content:'';position:absolute;inset:0;z-index:3;pointer-events:none;background:linear-gradient(115deg,transparent 35%,#ffffff55 45%,#ffffffaa 50%,#ffffff55 55%,transparent 65%);transform:translateX(-120%);animation:sweep 2.4s .9s ease-in-out infinite}
+@keyframes sweep{0%{transform:translateX(-120%)}45%,100%{transform:translateX(120%)}}
+.summon.reveal.r-SSR .big img,.summon.reveal.r-UR .big img{animation:holo 3s linear infinite}
+@keyframes holo{0%,100%{filter:saturate(1.1)}50%{filter:saturate(1.35) brightness(1.08)}}
+.summon.reveal .stats>div{animation:rowin .4s both}
+.summon.reveal .stats>div:nth-child(2){animation-delay:.05s}.summon.reveal .stats>div:nth-child(3){animation-delay:.1s}.summon.reveal .stats>div:nth-child(4){animation-delay:.15s}.summon.reveal .stats>div:nth-child(5){animation-delay:.2s}.summon.reveal .stats>div:nth-child(6){animation-delay:.25s}
+@keyframes rowin{from{opacity:0;transform:translateX(-14px)}to{opacity:1;transform:none}}
+.sumttl{animation:ttlin .6s cubic-bezier(.2,1.6,.4,1) both;letter-spacing:.06em}
+@keyframes ttlin{from{opacity:0;transform:scale(2.2)}to{opacity:1;transform:none}}
+/* 結果パネル */
+.rpanel{position:relative;border-radius:18px;padding:14px 12px 6px;overflow:hidden;isolation:isolate;border:1px solid #ffffff22}
+.rpanel.win{background:linear-gradient(180deg,#3a2a00,#0d1226 60%)}
+.rpanel.lose{background:linear-gradient(180deg,#1a1a2a,#0a0b16 60%)}
+.rpanel.win::before{content:'';position:absolute;inset:-60%;z-index:-1;background:repeating-conic-gradient(from 0deg,#ffd25a40 0 8deg,transparent 8deg 22deg);animation:srot 10s linear infinite}
+.rtitle{text-align:center;margin:6px 0 10px}
+.rtitle span{display:inline-block;font-size:44px;font-weight:900;font-style:italic;letter-spacing:.03em;animation:ttlin .7s cubic-bezier(.2,1.6,.4,1) both}
+.rtitle.win span{color:#ffe9a0;text-shadow:0 0 14px #ffb000,0 0 36px #ff8a00,3px 3px 0 #7a3a00}
+.rtitle.lose span{color:#c9c9d6;text-shadow:0 0 12px #5a5a8a,3px 3px 0 #222;font-size:38px}
+.rrow{animation:rowin .45s both}.rpanel .rrow:nth-of-type(2){animation-delay:.2s}.rpanel .rrow:nth-of-type(3){animation-delay:.35s}
+.xbar{height:8px;border-radius:5px;background:#ffffff18;margin-top:8px;overflow:hidden}
+.xbar i{display:block;height:100%;width:var(--w);background:linear-gradient(90deg,#ffd25a,#ff8a3d);box-shadow:0 0 10px #ffb000;animation:xfill 1.2s .3s cubic-bezier(.2,1,.3,1) both}
+@keyframes xfill{from{width:0}}
+
+.rolebf{display:inline-block;font-size:11.5px;font-weight:800;color:#2a1a00;background:linear-gradient(90deg,#ffd25a,#ff9d4f);border-radius:6px;padding:2px 8px;margin:0 0 6px}
+.bfi{position:absolute;left:1px;top:15px;z-index:2;font-size:7.5px;font-weight:900;padding:0 3px;border-radius:3px;background:linear-gradient(90deg,#ffd25a,#ff9d4f);color:#2a1a00}
+.ptag.tb{background:#ffd25a;color:#2a1a00;box-shadow:0 0 10px #ffb000}
 </style>
 </head>
 <body>
@@ -613,7 +674,7 @@ header .coins{font-size:11px;white-space:nowrap;overflow:hidden;text-overflow:el
   <div id="cmd"></div>
   <canvas id="bfx"></canvas>
   <div id="vsi"></div>
-  <div id="cut"><div class="dim"></div><div class="rays"></div><div class="band"></div><img alt=""><div class="txt"><div class="lb"></div><div class="nm"></div><div class="who"></div></div></div>
+  <div id="cut"><div class="dim"></div><div class="lines"></div><div class="rays"></div><div class="band"></div><div class="band2"></div><img alt=""><div class="txt"><div class="lb"></div><div class="nm"></div><div class="who"></div></div></div>
   <div id="combo"></div>
   <div id="bnr"></div>
 </div>
@@ -3043,6 +3104,11 @@ const TYPES = [
 ];
 const EL = {fire:'🔥',water:'💧',thunder:'⚡',wind:'🌪',earth:'⛰',light:'✨',dark:'🌑',steel:'⚙'};
 const ELNAME = {fire:'炎',water:'水',thunder:'雷',wind:'風',earth:'地',light:'光',dark:'闇',steel:'鋼'};
+// 属性ごとの特性（全キャラ共通・バトルで自動発動）
+const ELTRAIT={fire:{n:'燃焼',d:'攻撃時15%で相手を「やけど」にする'},water:{n:'潤い',d:'攻撃で与えたダメージの8%だけ自分を回復'},
+  thunder:{n:'感電',d:'攻撃時8%で相手を「スタン」させる'},wind:{n:'疾風',d:'12%の確率で攻撃を回避する'},
+  earth:{n:'大地の守り',d:'受けるダメージを12%カット'},light:{n:'光の加護',d:'ターンの終わりにHPを4%回復'},
+  dark:{n:'闇討ち',d:'会心ダメージが1.6倍→1.9倍'},steel:{n:'鋼の体',d:'「毒」「やけど」を受けない＋開始時に最大HP8%のバリア'}};
 const BEATS = {fire:'wind',wind:'earth',earth:'thunder',thunder:'water',water:'fire'};
 function affinity(a,d){
   if(BEATS[a]===d) return 1.5;
@@ -3121,7 +3187,7 @@ function makeChar(code, opts={}){
   const base_name = entry ? entry.name : type.name;
   const name = title + base_name;
   const hue = shiny ? 150 + Math.round(R()*60) : 0;
-  return {code:digits, type:type.id, rar:rar.r, kind:(entry&&entry.kind)||'hero', img:entry?entry.id:null, base:base_name, title, name, st, hue, shiny, lv:1, exp:0, valid, bonus, t:Date.now()};
+  return {code:digits, type:type.id, rar:rar.r, kind:(entry&&entry.kind)||'hero', role:(entry&&entry.role)||undefined, img:entry?entry.id:null, base:base_name, title, name, st, hue, shiny, lv:1, exp:0, valid, bonus, t:Date.now()};
 }
 function T(c){return TYPES.find(t=>t.id===c.type)}
 function E(c){return CATALOG.find(e=>e.id===c.img)}
@@ -3191,6 +3257,8 @@ function bigCard(c, withBtns=true){
     <div class="tag">${rankBadge(c,'lg')}<span class="rr2" style="color:${rr.col}">${c.rar}${c.shiny?' ★':''}</span></div><div class="aura a-${c.rar}"></div>
     <div class="bc">▥ ${c.code}</div>
     <div class="info">
+      <div class="eltr el-${t.el}"><b>${EL[t.el]} ${ELNAME[t.el]}属性の特性「${ELTRAIT[t.el].n}」</b>${ELTRAIT[t.el].d}</div>
+      ${isBuff(c)?'<div class="rolebf">🎺 バフキャラ（味方を強くする支援役）</div>':''}
       <div class="ttl">${EL[t.el]} ${ELNAME[t.el]}属性 ／ ${(c.kind&&c.kind!=='hero')?KIND[c.kind]+'（'+t.cls.replace(/^.の/,'')+'型）':t.cls}${c.bonus?' ／ '+c.bonus:''}${c.shiny?' ／ <b style="color:#5affd2">★色違い</b>':''}</div>
       <div class="nm">${c.name} <span style="font-size:13px;color:var(--sub)">Lv.${c.lv}</span></div>
       <div class="stats">
@@ -3224,8 +3292,9 @@ async function summon(raw){
   if(S.party.length<PMAX&&canJoin(code,S.party)) S.party.push(code);
   save(); hdr();
   await sumP;
-  $('#modalIn').innerHTML=`<div class="sumttl" style="color:${RAR.find(x=>x.r===c.rar).col}">${c.rar==='UR'?'★★★ 伝説の封印が解かれた ★★★':c.rar==='SSR'?'★ SSR ブレイバー解放！ ★':'新しいブレイバーが目覚めた！'}</div><div class="summon">${bigCard(c)}</div>`;
+  $('#modalIn').innerHTML=`<div class="sumrays" style="--rc:${RAR.find(x=>x.r===c.rar).col}"></div><div class="sumttl" style="color:${RAR.find(x=>x.r===c.rar).col}">${c.rar==='UR'?'★★★ 伝説の封印が解かれた ★★★':c.rar==='SSR'?'★ SSR ブレイバー解放！ ★':'新しいブレイバーが目覚めた！'}</div><div class="summon reveal r-${c.rar}" style="--rc:${RAR.find(x=>x.r===c.rar).col}">${bigCard(c)}</div>`;
   $('#modal').classList.add('on'); renderRecent();
+  countUp($('#modalIn'));
   voiceSoon(c.first?'first':({UR:'ur',SSR:'ssr',SR:'sr'})[c.rar]||'newchar',250);
 }
 $('#bManual').onclick=()=>{summon($('#iCode').value);$('#iCode').value=''};
@@ -3535,6 +3604,12 @@ const EFF={
   rally:{n:['鼓舞','号令','戦意高揚','覚醒の歌'],tg:'team',d:p=>`2ターンの間、味方全体の攻撃力を${f1(1+.2*p)}倍にする`},
   revive:{n:['蘇生','反魂','天の救済'],tg:'team',d:p=>`倒れた味方1体をHP${Math.round((.25+.1*p)*100)}%で「蘇生」する（いない時は味方全体を回復）`},
   wall:{n:['不動の構え','鉄壁','金剛不壊'],tg:'team',d:p=>`3ターンの間「挑発」状態になり、防御力${f1(1+.3*p)}倍。攻撃されると「反撃」する`},
+  anthem:{n:['戦意の歌','勝利の凱歌','鼓舞の旋律','英雄賛歌'],tg:'team',d:p=>`2ターンの間、味方全体の攻撃力を${f1(1+.25*p)}倍にする`},
+  hasteAll:{n:['疾風の号令','加速の指揮','追い風の陣'],tg:'team',d:p=>`2ターンの間、味方全体の速さを1.4倍にし、味方全体のスキルのチャージを1ターン短縮する`},
+  fortify:{n:['鉄壁の陣','守護の祈り','不落の城'],tg:'team',d:p=>`3ターンの間、味方全体の防御力を${f1(1+.3*p)}倍にする`},
+  focus:{n:['一点集中','英雄の加護','切り札指名'],tg:'team',d:p=>`攻撃力が最も高い味方1体の攻撃力を2ターン${f1(1.5+.2*p)}倍にし、その味方のスキルをすぐ使えるようにする`},
+  critAll:{n:['鷹の眼差し','必殺の兆し','勝機の見切り'],tg:'team',d:p=>`2ターンの間、味方全体の会心率を+${Math.round(20*p)}%する`},
+  blessing:{n:['浄化の祝福','清めの鈴','聖なる守り'],tg:'team',d:p=>`味方全体の「毒」「やけど」「スタン」を解除し、最大HPの${Math.round(10*p)}%の「バリア」を張る`},
   swarm:{n:['数の暴力','わらわら突撃','総出','群れの牙'],tg:'one',d:p=>`相手1体に特殊ダメージ。味方のモブが多いほど威力が上がる（攻撃力×(0.5＋モブ1体につき0.3)×${f1(p)}）`},
 };
 const POOL={
@@ -3542,6 +3617,10 @@ const POOL={
   volt:['multi','multi','stun','pierce','strike'],gale:['pierce','multi','finisher','rally','strike'],
   terra:['wall','barrier','row','strike','armorBreak'],lumina:['heal','heal','barrier','revive','rally'],
   noctis:['finisher','poison','drain','pierce','strike'],mecha:['all','bomb','armorBreak','pierce','rally']};
+const BUFFPOOL={blaze:['anthem','focus','critAll'],aqua:['blessing','fortify','hasteAll'],volt:['hasteAll','critAll','focus'],gale:['hasteAll','anthem','focus'],
+  terra:['fortify','blessing','anthem'],lumina:['blessing','anthem','fortify'],noctis:['critAll','focus','anthem'],mecha:['focus','hasteAll','fortify']};
+// バフキャラ（味方を強くする支援役）：カタログで role:'buff' のキャラ＋その他から約18%
+function isBuff(c){ if(c.role==='buff') return true; if(c.role||c.kind==='mob') return false; return hash('ROLE'+(c.img||c.type)+'|'+(c.img?'':c.code))%100<18 }
 const CMB={
   chase:{n:'追撃',d:p=>`同じ相手に攻撃力の${f1(.7*p)}倍の追撃ダメージ`},
   cheer:{n:'応援',d:()=>`2ターンの間、行動した味方の攻撃力を1.2倍にする`},
@@ -3552,10 +3631,27 @@ const CMB={
 };
 const CMBPOOL={blaze:['chase','chase','cheer'],aqua:['mend','crack','chase'],volt:['chase','charge','chase'],gale:['chase','charge','cheer'],
   terra:['crack','mend','cheer'],lumina:['mend','mend','charge'],noctis:['venom','chase','crack'],mecha:['charge','crack','chase']};
+// 連携技の効果（a=自分、b=組んだ味方、t=狙う相手、m=威力の倍率）
+const LINKE={
+  twin:{n:['双撃','ツインストライク','比翼連撃','双牙'],d:p=>`組んだ味方と2人で、相手1体に攻撃力の${f1(1.05*p)}倍の特殊ダメージを1回ずつ与える`},
+  cross:{n:['十字斬','クロスブレイク','双刃旋風'],d:p=>`2人で、狙った相手とその左右の相手に攻撃力の${f1(.75*p)}倍の特殊ダメージ`},
+  burst:{n:['合体奥義','双星衝','共鳴爆破','ダブルバースト'],d:p=>`2人の攻撃力を合わせ、相手1体に${f1(1.25*p)}倍の特殊ダメージ（陣形の守りを無視）`},
+  guardian:{n:['守護の誓い','双璧','鉄壁の盟約'],d:p=>`2人で相手1体に攻撃力の${f1(.85*p)}倍の特殊ダメージ＋2人に最大HP${Math.round(15*p)}%の「バリア」`},
+  renew:{n:['癒しの共鳴','祈りの輪舞','慈雨の調べ'],d:p=>`2人で相手1体に攻撃力の${f1(.85*p)}倍の特殊ダメージ＋味方全体のHPを攻撃力の${f1(.45*p)}倍回復`},
+  seal:{n:['封縛連鎖','双縛陣','雷鎖'],d:p=>`2人で相手1体に攻撃力の${f1(.9*p)}倍の特殊ダメージ＋「スタン」（1回行動不能）`},
+  hex:{n:['呪詛連鎖','冥府の契り','双毒牙'],d:p=>`2人で相手1体に攻撃力の${f1(.9*p)}倍の特殊ダメージ＋3ターンの間「毒」`},
+  flame:{n:['紅蓮双舞','炎陣連撃','焦熱クロス'],d:p=>`2人で相手1体に攻撃力の${f1(1.0*p)}倍の特殊ダメージ＋3ターンの間「やけど」`},
+  haste:{n:['疾風連携','瞬迅双撃','加速の陣'],d:p=>`2人で相手1体に攻撃力の${f1(.95*p)}倍の特殊ダメージ＋自分のスキルのチャージを1ターン短縮`},
+};
+const LINKPOOL={blaze:['twin','burst','flame','cross'],aqua:['renew','cross','twin','hex'],volt:['seal','twin','burst','haste'],gale:['haste','cross','twin'],
+  terra:['guardian','burst','twin'],lumina:['renew','guardian','twin'],noctis:['hex','burst','cross'],mecha:['burst','seal','cross','guardian']};
+const LINKC={sameEl:c=>`組んだ味方が同じ${ELNAME[T(c).el]}属性の時、威力1.5倍（共鳴）`,el:(c,el)=>`組んだ味方が${ELNAME[el]}属性の時、威力1.5倍（共鳴）`,
+  kind:c=>`組んだ味方が${KIND[c.kind||'hero']}の時、威力1.5倍（共鳴）`,any:()=>`組む味方を選ばない（威力1.2倍）`};
+function linkBonus(a,b){ const l=a.sk.link; return l.c==='any'?1.2:(l.c==='sameEl'&&a.el===b.el)||(l.c==='el'&&b.el===l.el)||(l.c==='kind'&&(a.c.kind||'hero')===(b.c.kind||'hero'))?1.5:1 }
 const CMBCOND={always:'隣接する味方が行動した時（45%）',sameEl:'隣接する同じ属性の味方が行動した時',kind:'隣接する同じ系統の味方が行動した時'};
 const LEADM={N:1.1,R:1.15,SR:1.25,SSR:1.35,UR:1.5};
 function skillsOf(c){
-  if(c._sk) return c._sk;
+  if(c._sk&&c._sk.v===3) return c._sk;
   const key=(c.img||c.type)+'|'+(c.img?'':c.code);
   const R=rng(hash('SK'+key)), pick=a=>a[Math.floor(R()*a.length)];
   const tier=c.rar||'N', P=TP[tier], pre=SK_PRE[c.type];
@@ -3578,7 +3674,18 @@ function skillsOf(c){
     kind:`${KIND[c.kind||'hero']}の味方の攻撃力を${f1(1+(lm-1)*1.6)}倍にする`,front:`前衛の味方の防御力とHPを${f1(1+(lm-1)*1.3)}倍にする`,
     back:`後衛の味方の攻撃力を${f1(1+(lm-1)*1.3)}倍にする`,speed:`味方全体の速さを${f1(1+(lm-1)*.8)}倍にする`};
   const ld={k:lt,m:lm,name:pick(pre)+'の'+pick(['号令','加護','陣','誓い','覇気']),d:LT[lt]};
-  return c._sk={skill:s,combo:cb,leader:ld};
+  if(isBuff(c)){ // バフキャラは味方を強くするスキル・コンボ・リーダーになる
+    const Rb=rng(hash('BF'+key)), pk=a=>a[Math.floor(Rb()*a.length)];
+    const be=pk(BUFFPOOL[c.type]), bc=pk(['always','always','first','later','hpHigh','sameEl']), bp=P*COND[bc].m;
+    Object.assign(s,{e:be,c:bc,p:bp,n:0,ct:CTB[tier]}); s.name=pk(pre)+'・'+pk(EFF[be].n)+(tier==='UR'?'・極':tier==='SSR'?'・真':''); s.d=EFF[be].d(bp,s);
+    const ce2=pk(['cheer','charge','cheer']); Object.assign(cb,{e:ce2,name:pk(pre)+'の'+CMB[ce2].n}); cb.d=CMB[ce2].d(P);
+    Object.assign(ld,{k:'atkAll',d:`味方全体の攻撃力を${f1(1+(lm-1)*1.2)}倍にする`});
+  }
+  // 連携技（キャラごとに決まっている。上下左右の味方と2人で出す）
+  const le=pick(LINKPOOL[c.type]), lc=pick(['sameEl','sameEl','el','kind','any']);
+  const lel=pick(Object.keys(ELNAME).filter(x=>x!==T(c).el)), lk={e:le,c:lc,el:lel,p:P,name:pick(pre)+'・'+pick(LINKE[le].n)+(tier==='UR'?'・極':tier==='SSR'?'・真':'')};
+  lk.d=LINKE[le].d(P); lk.ct=LINKC[lc](c,lel);
+  return c._sk={v:3,skill:s,combo:cb,leader:ld,link:lk};
 }
 // ===================================================================
 // 成長：レベルで解放される力（特性・スキル強化・覚醒スキル・奥義）と チームレベル
@@ -3596,7 +3703,7 @@ const ULTX={blaze:{n:'終焔',d:'相手全体に攻撃力の{a}倍の特殊ダ�
   noctis:{n:'冥府送り',d:'相手全体に攻撃力の{a}倍の特殊ダメージ＋3ターンの間「毒」'},mecha:{n:'最終兵器',d:'相手全体に攻撃力の{a}倍の特殊ダメージ＋2ターンの間、防御力40%ダウン'}};
 const UNLOCK=[{lv:10,k:'pas1',t:'特性'},{lv:20,k:'boost',t:'スキル強化'},{lv:30,k:'sk2',t:'覚醒スキル'},{lv:40,k:'pas2',t:'特性'},{lv:50,k:'ult',t:'奥義'}];
 function growthOf(c){
-  if(c._gr) return c._gr;
+  if(c._gr&&c._gr.v===2) return c._gr;
   const key=(c.img||c.type)+'|'+(c.img?'':c.code);
   const R=rng(hash('GR'+key)),pick=a=>a[Math.floor(R()*a.length)];
   const pool=PASPOOL[c.type].slice(); const p1=pool.splice(Math.floor(R()*pool.length),1)[0]; const p2=pick(pool);
@@ -3609,7 +3716,7 @@ function growthOf(c){
   sk2.name=pick(SK_PRE[c.type])+'・覚醒'+pick(EFF[e2].n); sk2.d=EFF[e2].d(p,sk2);
   const ux=ULTX[c.type];
   const ult={name:pick(SK_PRE[c.type])+'奥義「'+ux.n+'」',d:ux.d.replace('{a}',f1(1.6*P)),p:P};
-  return c._gr={pas1:p1,pas2:p2,sk2,ult};
+  return c._gr={v:2,pas1:p1,pas2:p2,sk2,ult};
 }
 const hasU=(c,k)=>c.lv>=UNLOCK.find(x=>x.k===k).lv;
 function growthHTML(c){
@@ -3662,8 +3769,8 @@ function skillHTML(c){
     <div class="cd">【発動条件】${COND[k.skill.c].t}</div><div>${k.skill.d}</div></div>
    <div class="skb c"><div class="h"><span class="lb">コンボスキル</span><b>${k.combo.name}</b></div>
     <div class="cd">【発動条件】${CMBCOND[k.combo.c]}</div><div>${k.combo.d}</div></div>
-   <div class="skb k"><div class="h"><span class="lb">連携技</span><b>上下左右の味方と</b></div>
-    <div class="cd">【発動条件】隣接する味方を選んで発動（その味方は次の行動を休む）</div><div>2人で相手1体に連続攻撃。組んだ相手の属性で追加効果が変わる。同じ属性同士なら「共鳴」で威力1.25倍</div></div>
+   <div class="skb k"><div class="h"><span class="lb">連携技</span><b>${k.link.name}</b></div>
+    <div class="cd">【発動条件】上下左右に隣接する味方を選んで発動（組んだ味方は次の行動を休む）</div><div>${k.link.d}</div><div class="cd" style="color:#5affb0">【共鳴】${k.link.ct}</div></div>
    <div class="skb l"><div class="h"><span class="lb">リーダースキル</span><b>${k.leader.name}</b></div>
     <div class="cd">【発動条件】リーダー（前衛の左）に配置した時</div><div>${k.leader.d}</div></div>`;
 }
@@ -3686,7 +3793,7 @@ function mkUnit(c,side,i,tl){
   u.mhp*=tb.stat; u.atk*=tb.stat; u.def*=tb.stat; u.crt+=tb.crit; u.cd=Math.max(0,u.cd-tb.cd);
   if(hasU(c,'pas1')) u.pas.add(g.pas1); if(hasU(c,'pas2')) u.pas.add(g.pas2);
   if(u.pas.has('atkUp')) u.atk*=1.15; if(u.pas.has('defUp')) u.def*=1.2; if(u.pas.has('hpUp')) u.mhp*=1.15; if(u.pas.has('spdUp')) u.spd*=1.15; if(u.pas.has('crit')) u.crt+=12;
-  u.mhp=Math.round(u.mhp); u.hp=u.mhp; u.barrier=Math.round(u.mhp*tb.barrier);
+  u.mhp=Math.round(u.mhp); u.hp=u.mhp; u.barrier=Math.round(u.mhp*(tb.barrier+(u.el==='steel'?.08:0)));
   u.skp=hasU(c,'boost')?1.25:1;
   u.sk2=hasU(c,'sk2')?g.sk2:null; u.cd2=u.sk2?u.sk2.ct-1:0;
   u.ult=hasU(c,'ult')?g.ult:null; u.ultm=tb.ult;
@@ -3702,6 +3809,7 @@ function applyLeader(list){
     if(ld.k==='front'&&rowOf(u.i)===0){const k=1+(m-1)*1.3;u.def*=k;u.mhp=u.hp=Math.round(u.mhp*k)}
     if(ld.k==='back'&&rowOf(u.i)===2)u.atk*=1+(m-1)*1.3;
     if(ld.k==='speed')u.spd*=1+(m-1)*.8;
+    if(ld.k==='atkAll')u.atk*=1+(m-1)*1.2;
   }
   return L;
 }
@@ -3733,7 +3841,7 @@ function fighterHTML(u){
   const id=u.side+u.i;
   return `<div class="fighter sd-${u.side} ${u.hp<=0?'dead':''} ${u.i===0?'leader':''}" id="f-${id}"><div class="pic r-${u.c.rar}">${imgTag(u.c)}<div class="fx" id="fx-${id}"></div>
    <div class="stat-ef" id="ef-${id}"></div><div class="ctb" id="ct-${id}"></div>${u.i===0?'<div class="ldr">L</div>':''}${rankBadge(u.c,'xs')}
-   <div class="n"><span>${EL[u.el]}</span>${u.name.replace('【ボス】','👑')}</div></div>
+   ${isBuff(u.c)?'<div class="bfi">BUFF</div>':''}<div class="n"><span>${EL[u.el]}</span>${u.name.replace('【ボス】','👑')}</div></div>
    <div class="bar"><i id="hp-${id}" style="width:${u.hp/u.mhp*100}%"></i><s id="bs-${id}"></s></div></div>`;
 }
 function gridHTML(list,enemy){
@@ -3741,7 +3849,17 @@ function gridHTML(list,enemy){
   const order=enemy?rows.slice().reverse():rows;
   return order.map(r=>`<div class="rl">${['前衛','中衛','後衛'][r]}</div>`+[0,1,2].map(k=>{const u=list.find(x=>x.i===r*3+k);return u?fighterHTML(u):'<div class="fighter empty"></div>'}).join('')).join('');
 }
-function drawSides(){$('#enemySide').innerHTML=gridHTML(B.enemies,true);$('#allySide').innerHTML=gridHTML(B.allies,false)}
+function drawSides(){$('#enemySide').innerHTML=gridHTML(B.enemies,true);$('#allySide').innerHTML=gridHTML(B.allies,false);fitBoard()}
+// 駒の絵の高さを、操作ボタンまで必ず画面に収まるように決める
+function fitBoard(){
+  if(!B) return; const bt=$('#battle'); const H=(window.visualViewport?visualViewport.height:innerHeight);
+  const rows=new Set(B.enemies.map(u=>rowOf(u.i))).size+new Set(B.allies.map(u=>rowOf(u.i))).size;
+  const W=Math.min(bt.clientWidth||innerWidth,520), colW=(W-16-8-13-10)/3, natural=colW*10/16;
+  const fixed=26+2*17+18+2*10+150+64+(parseFloat(getComputedStyle(bt).paddingTop)||0);
+  const ph=Math.max(34,Math.min(natural,(H-fixed)/rows-15));
+  bt.style.setProperty('--ph',ph.toFixed(1)+'px');
+}
+addEventListener('resize',()=>B&&fitBoard());
 function upd(u){
   const id=u.side+u.i, f=$('#f-'+id); if(!f) return;
   $('#hp-'+id).style.width=Math.max(0,u.hp/u.mhp*100)+'%';
@@ -3789,6 +3907,10 @@ function drawP(g,p,k){
   else if(p.k==='bolt'){const R=rng(Math.floor(p.seed*1e6)+Math.floor(k*8));g.lineWidth=p.lw*(1-k*.5);g.beginPath();let x=p.x+(R()-.5)*30,y=p.y0;g.moveTo(x,y);
     const n=9;for(let i=1;i<=n;i++){y=p.y0+(p.y1-p.y0)*i/n;x=p.x+(i===n?0:(R()-.5)*34);g.lineTo(x,y)}g.stroke()}
   else if(p.k==='flash'){g.globalAlpha=(1-k)*.55;g.fillRect(0,0,9999,9999)}
+  else if(p.k==='puff'){const r=p.r0+(p.r1-p.r0)*eo(k);const gr=g.createRadialGradient(p.x,p.y,0,p.x,p.y,r);gr.addColorStop(0,p.col);gr.addColorStop(1,'transparent');g.shadowBlur=0;g.globalAlpha=(1-k)*.7;g.fillStyle=gr;g.beginPath();g.arc(p.x,p.y,r,0,7);g.fill()}
+  else if(p.k==='shard'){p.x+=p.vx*FX.dt;p.y+=p.vy*FX.dt;p.vy+=(p.g||0)*FX.dt;p.rot+=.012*FX.dt;g.save();g.translate(p.x,p.y);g.rotate(p.rot);g.beginPath();g.moveTo(0,-p.r);g.lineTo(p.r*.8,p.r*.4);g.lineTo(-p.r*.6,p.r*.7);g.closePath();g.fill();g.restore()}
+  else if(p.k==='spiral'){g.lineWidth=p.lw;const a0=k*7*p.rot;g.beginPath();g.arc(p.x,p.y,p.r*(1+k*.3),a0,a0+2.6);g.stroke()}
+  else if(p.k==='cross'){const r=p.r*eo(Math.min(1,k*2));g.lineWidth=6*(1-k);g.beginPath();g.moveTo(p.x-r,p.y);g.lineTo(p.x+r,p.y);g.moveTo(p.x,p.y-r*1.2);g.lineTo(p.x,p.y+r*1.2);g.stroke()}
 }
 function sparks(c,col,n,sp=.25,g=0){for(let i=0;i<n;i++){const a=Math.random()*6.283,v=sp*(.35+Math.random());P({k:'spark',x:c.x,y:c.y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,g,r:1.4+Math.random()*2.6,col,life:380+Math.random()*320})}}
 function aBurst(t,col,big){const c=cen(t);P({k:'ring',x:c.x,y:c.y,r0:3,r1:c.w*(big?.95:.6),lw:big?9:5,col,life:420});sparks(c,col,big?26:13,big?.42:.27)}
@@ -3799,8 +3921,31 @@ function aWave(t,col){const c=cen(t);for(let i=0;i<3;i++)P({k:'ring',x:c.x,y:c.y
 function aHeal(u){const c=cen(u);for(let i=0;i<12;i++)P({k:'spark',x:c.x+(Math.random()-.5)*c.w,y:c.y+c.h*.4,vx:0,vy:-.07-Math.random()*.08,r:1.8+Math.random()*2.2,col:i%2?'#7dffb0':'#fff3a0',life:700,delay:Math.random()*220});P({k:'ring',x:c.x,y:c.y,r0:c.w*.65,r1:c.w*.15,lw:3,col:'#9dffc8',life:520})}
 function aShield(u){const c=cen(u);P({k:'ring',x:c.x,y:c.y,r0:c.w*.5,r1:c.w*.62,lw:5,col:'#6fe7ff',life:720});sparks(c,'#bff6ff',6,.12)}
 function aPoison(u){const c=cen(u);for(let i=0;i<10;i++)P({k:'spark',x:c.x+(Math.random()-.5)*c.w*.8,y:c.y+c.h*.3,vx:(Math.random()-.5)*.03,vy:-.05-Math.random()*.05,r:2+Math.random()*3,col:'#b25aff',life:650,delay:Math.random()*200})}
-const ANIM={blaze:(a,t)=>{aSlash(t,'#ff6a2a');aBurst(t,'#ffb03a')},aqua:(a,t)=>aWave(t,'#3ab8ff'),volt:(a,t)=>aBolt(t),gale:(a,t)=>aBeam(a,t,'#5affb0'),
-  terra:(a,t)=>{aBurst(t,'#d79a4a',true)},lumina:(a,t)=>aBeam(a,t,'#fff0a0'),noctis:(a,t)=>aSlash(t,'#b25aff'),mecha:(a,t)=>aBeam(a,t,'#5ae4ff')};
+// 属性ごとの攻撃演出
+function rnd(a,b){return a+Math.random()*(b-a)}
+function puff(c,col,r,life=600,delay=0){P({k:'puff',x:c.x,y:c.y,r0:r*.3,r1:r,col,life,delay})}
+const ANIM={
+  blaze:(a,t)=>{const c=cen(t); aSlash(t,'#ff6a2a'); puff(c,'#ff5a1a',c.w*.7,520);
+    for(let i=0;i<22;i++) P({k:'spark',x:c.x+rnd(-.4,.4)*c.w,y:c.y+rnd(0,.4)*c.h,vx:rnd(-.04,.04),vy:rnd(-.22,-.08),g:-.0002,r:rnd(1.5,3.5),col:i%3?'#ffb03a':'#ff3a1a',life:rnd(500,900),delay:rnd(0,160)});
+    P({k:'ring',x:c.x,y:c.y,r0:4,r1:c.w*.75,lw:7,col:'#ffd23a',life:380})},
+  aqua:(a,t)=>{const c=cen(t); aWave(t,'#3ab8ff'); puff(c,'#2a9aff',c.w*.6,600);
+    for(let i=0;i<18;i++){const an=rnd(-2.6,-.5);P({k:'spark',x:c.x,y:c.y,vx:Math.cos(an)*rnd(.08,.22),vy:Math.sin(an)*rnd(.15,.3),g:.0011,r:rnd(1.5,3),col:i%2?'#c9f1ff':'#3ab8ff',life:rnd(600,900)})}},
+  volt:(a,t)=>{const c=cen(t); aBolt(t); setTimeout(()=>aBolt(t),90); P({k:'flash',col:'#fff7a8',life:160});
+    for(let i=0;i<14;i++){const an=rnd(0,6.28);P({k:'line',x1:c.x,y1:c.y,x2:c.x+Math.cos(an)*c.w*rnd(.4,.8),y2:c.y+Math.sin(an)*c.w*rnd(.4,.8),col:'#ffe24a',lw:2,life:220,delay:rnd(0,120)})}},
+  gale:(a,t)=>{const c=cen(t); aBeam(a,t,'#5affb0');
+    for(let i=0;i<3;i++) P({k:'spiral',x:c.x,y:c.y,r:c.w*(.25+i*.15),col:i===1?'#e0fff0':'#5affb0',lw:4-i,life:560,delay:i*60,rot:i%2?1:-1});
+    for(let i=0;i<10;i++) P({k:'line',x1:c.x-c.w*.8,y1:c.y+rnd(-.5,.5)*c.h,x2:c.x+c.w*.8,y2:c.y+rnd(-.5,.5)*c.h,col:'#b0ffd8',lw:1.5,life:260,delay:rnd(0,200)})},
+  terra:(a,t)=>{const c=cen(t); shake(1); puff({x:c.x,y:c.y+c.h*.3},'#a0703a',c.w*.8,700);
+    for(let i=0;i<9;i++) P({k:'shard',x:c.x+rnd(-.5,.5)*c.w,y:c.y-c.h*rnd(1.2,2),vx:rnd(-.03,.03),vy:rnd(.25,.4),g:.0012,r:rnd(4,9),col:i%2?'#c08a4a':'#8a5a2a',life:520,delay:i*30,rot:rnd(0,6)});
+    P({k:'ring',x:c.x,y:c.y+c.h*.3,r0:4,r1:c.w,lw:6,col:'#d79a4a',life:420,delay:200})},
+  lumina:(a,t)=>{const c=cen(t); P({k:'cross',x:c.x,y:c.y,r:c.w*.9,col:'#fff6c0',life:520}); aBurst(t,'#fff0a0',true);
+    for(let i=0;i<16;i++) P({k:'spark',x:c.x+rnd(-.6,.6)*c.w,y:c.y+rnd(-.2,.5)*c.h,vx:0,vy:rnd(-.08,-.03),r:rnd(1.2,2.6),col:i%2?'#ffffff':'#ffe68a',life:rnd(700,1100),delay:rnd(0,300)})},
+  noctis:(a,t)=>{const c=cen(t); P({k:'ring',x:c.x,y:c.y,r0:c.w*.9,r1:4,lw:6,col:'#b25aff',life:380}); puff(c,'#5a1aa0',c.w*.7,700,200);
+    setTimeout(()=>aSlash(t,'#d08aff'),150); for(let i=0;i<12;i++){const an=rnd(0,6.28);P({k:'spark',x:c.x+Math.cos(an)*c.w*.6,y:c.y+Math.sin(an)*c.w*.6,vx:-Math.cos(an)*.12,vy:-Math.sin(an)*.12,r:rnd(1.5,3),col:'#a04aff',life:380})}},
+  mecha:(a,t)=>{const c=cen(t); aBeam(a,t,'#5ae4ff');
+    for(let i=0;i<8;i++) P({k:'shard',x:c.x,y:c.y,vx:rnd(-.2,.2),vy:rnd(-.25,-.05),g:.001,r:rnd(3,6),col:i%2?'#dfe8f0':'#8aa0b8',life:600,rot:rnd(0,6)});
+    sparks(c,'#ffffff',14,.4); P({k:'ring',x:c.x,y:c.y,r0:2,r1:c.w*.5,lw:3,col:'#5ae4ff',life:300})},
+};
 
 // ---------- 演出：カットイン ----------
 async function cutIn(u,title,label='SKILL',quick=false){
@@ -3808,7 +3953,7 @@ async function cutIn(u,title,label='SKILL',quick=false){
   el.style.setProperty('--c',u.t.col);
   el.querySelector('img').src=imgOf(u.c); el.querySelector('img').style.filter=`hue-rotate(${u.c.hue||0}deg)`;
   el.querySelector('.lb').textContent=label; el.querySelector('.nm').textContent=title; el.querySelector('.who').textContent=u.name.replace('【ボス】','');
-  el.className=`on ${u.side==='a'?'L':'R'} t-${tier} ${quick?'q':''} ${label==='COMBO'||label==='連携技'?'cmb':''} ${label.startsWith('LEADER')?'ldr':''} ${label==='奥義'?'ult':''}`;
+  el.className=`on e-${u.el} ${u.side==='a'?'L':'R'} t-${tier} ${quick?'q':''} ${label==='COMBO'||label==='連携技'?'cmb':''} ${label.startsWith('LEADER')?'ldr':''} ${label==='奥義'?'ult':''}`;
   sfx('cut',big||label==='奥義');
   const vk={'連携技':'combo','SKILL':'skill','COMBO':'combo','LEADER SKILL':'leader','覚醒スキル':'awaken','奥義':'ult'}[label];
   if(vk){ if(label==='COMBO'){ if(B&&!B.vCombo){B.vCombo=1;voice(vk)} } else voice(vk) }
@@ -3824,8 +3969,10 @@ function comboBanner(n){sfx('combo',n);const el=$('#combo');el.innerHTML=`COMBO<
 async function hit(u,t,mul,o={}){
   if(!t||t.hp<=0||!B) return 0;
   const aff=affinity(u.el,t.el);
+  if(t.el==='wind'&&!o.pierce&&!o.noDodge&&RND()<.12){ popTag(t,'MISS','tm'); popNum(t,'回避','heal'); sfx('whoosh'); log(`${t.name} は風のように攻撃をかわした`); await wait(200); return 0 }
   let base=eff(u,'atk')*mul*(100/(100+eff(t,'def')*0.9))*2.2;
-  const crit=o.crit||RND()*100<u.crt; if(crit) base*=1.6;
+  const crit=o.crit||RND()*100<u.crt+(u.crtB?u.crtB.v:0); if(crit) base*=(u.el==='dark'?1.9:1.6);
+  if(t.el==='earth') base*=.88;
   if(t.guard) base*=.5;
   if(!o.pierce){const rf=[1,.9,.8][rowOf(t.i)]; base*=u.pas&&u.pas.has('pierce')?1-(1-rf)*.5:rf}
   if(u.pas&&u.pas.has('affin')&&affinity(u.el,t.el)>1) base*=1.2;
@@ -3846,6 +3993,11 @@ async function hit(u,t,mul,o={}){
   if(crit||d>t.mhp*.3) shake(d>t.mhp*.5?2:1);
   log(`${u.name} → ${t.name}　<b>${d}</b>${crit?' <span class="cr">会心！</span>':''}${aff>1?' <span style="color:#ffd25a">効果ばつぐん</span>':aff<1?' いまひとつ':''}`);
   if(t.hp<=0){log(`<span style="color:#ff8a8a">${t.name} は倒れた</span>`);aBurst(t,'#ffffff',true);shatter(t);sfx('ko')}
+  else if(!o.noTrait){
+    if(u.el==='fire'&&t.el!=='steel'&&!t.burn&&RND()<.15){ t.burn=2; popTag(t,'やけど','tf'); upd(t) }
+    else if(u.el==='thunder'&&!o.multi&&t.stun<=0&&RND()<.08){ t.stun=1; popTag(t,'感電!','ty'); upd(t) }
+  }
+  if(u.el==='water'&&u.hp>0&&d>0&&!o.noTrait) healU(u,d*.08);
   upd(t);
   if(t.hp>0&&(t.counter>0||(t.pas&&t.pas.has('thorns')&&RND()<.25))&&!o.noCounter&&!o.multi&&u.hp>0){await wait(160);log(`<b>${t.name} の反撃！</b>`);await hit(t,u,.6,{noCounter:1})}
   await wait(o.multi?130:240);
@@ -3875,6 +4027,12 @@ const RUN={
     else for(const x of matesAlive(u))healU(x,eff(u,'atk')*.8*p);
     await wait(450)},
   wall:async(u,t,p)=>{sfx('guard');u.taunt=3;u.buf.def={m:1+.3*p,t:3};u.counter=3;aShield(u);aBurst(u,'#d7a45a',true);upd(u);log(`${u.name} は敵の攻撃を引きつけた`);await wait(350)},
+  anthem:async(u,t,p)=>{sfx('buff');const m=1+.25*p;for(const x of matesAlive(u)){x.buf.atk={m,t:2};aBurst(x,'#ffd25a');popTag(x,'ATK UP','tb');upd(x)}log('味方全体の攻撃力アップ！');await wait(450)},
+  hasteAll:async(u,t,p)=>{sfx('buff');for(const x of matesAlive(u)){x.buf.spd={m:1.4,t:2};x.cd=Math.max(0,x.cd-1);aBurst(x,'#5affb0');popTag(x,'SPEED UP','tb');upd(x)}log('味方全体の速さアップ＆チャージ短縮！');await wait(450)},
+  fortify:async(u,t,p)=>{sfx('guard');const m=1+.3*p;for(const x of matesAlive(u)){x.buf.def={m,t:3};aShield(x);popTag(x,'DEF UP','tb');upd(x)}log('味方全体の防御力アップ！');await wait(450)},
+  focus:async(u,t,p)=>{sfx('buff');const ms=matesAlive(u),x=(ms.filter(y=>y!==u).sort((a,b)=>eff(b,'atk')-eff(a,'atk'))[0])||u;x.buf.atk={m:1.5+.2*p,t:2};x.cd=0;aBurst(x,'#ffd25a',true);popTag(x,'POWER!!','tb');upd(x);log(`${x.name} の攻撃力が大幅アップ！スキルも使える！`);await wait(500)},
+  critAll:async(u,t,p)=>{sfx('buff');const v=Math.round(20*p);for(const x of matesAlive(u)){x.crtB={v,t:2};aBurst(x,'#ff8a3d');popTag(x,'CRIT UP','tb');upd(x)}log('味方全体の会心率アップ！');await wait(450)},
+  blessing:async(u,t,p)=>{sfx('heal');for(const x of matesAlive(u)){x.poison=null;x.burn=0;x.stun=0;x.barrier+=Math.round(x.mhp*.1*p);aShield(x);popTag(x,'CLEAR','tb');upd(x)}log('味方全体の状態異常を解除し、バリア！');await wait(450)},
   swarm:async(u,t,p)=>{const n=matesAlive(u).filter(x=>x.c.kind==='mob').length;
     for(const m of matesAlive(u).filter(x=>x.c.kind==='mob'&&x!==u).slice(0,4)) P({k:'line',...(()=>{const s=cen(m),e=cen(t);return{x1:s.x,y1:s.y,x2:e.x,y2:e.y}})(),col:u.t.col,lw:3,life:300});
     await hit(u,t,(.5+.3*n)*p)},
@@ -3902,7 +4060,9 @@ function nextRound(){
 async function endOfRound(){
   for(const x of canon()){
     for(const k in x.buf){x.buf[k].t--; if(x.buf[k].t<=0) delete x.buf[k]}
-    if(x.taunt) x.taunt--; if(x.counter) x.counter--;
+    if(x.taunt) x.taunt--; if(x.counter) x.counter--; if(x.crtB&&--x.crtB.t<=0) x.crtB=null;
+    if(x.el==='steel'){ x.poison=null; x.burn=0 }
+    if(x.hp>0&&x.el==='light'&&x.hp<x.mhp) healU(x,x.mhp*.04);
     if(x.hp>0&&x.poison){const d=x.poison.d;x.hp=Math.max(0,x.hp-d);aPoison(x);popNum(x,d);log(`${x.name} は毒で ${d} ダメージ`);if(--x.poison.t<=0)x.poison=null;if(x.hp<=0)log(`<span style="color:#ff8a8a">${x.name} は倒れた</span>`)}
     if(x.hp>0&&x.pas&&x.pas.has('regen')&&x.hp<x.mhp) healU(x,x.mhp*.05);
     if(x.hp>0&&x.burn){const d=Math.round(x.mhp*0.06);x.hp=Math.max(0,x.hp-d);x.burn--;popNum(x,d);log(`${x.name} はやけどで ${d} ダメージ`)}
@@ -3958,7 +4118,7 @@ function showCmd(u){
   const ok=u.cd<=0&&(condTg?foesOf(u).some(t=>COND[s.c].ok(u,t)):COND[s.c].ok(u,null));
   const ok2=!!u.sk2&&u.cd2<=0&&(COND[u.sk2.c].tg?foesOf(u).some(t=>COND[u.sk2.c].ok(u,t)):COND[u.sk2.c].ok(u,null));
   $('#cmd').innerHTML=`<div class="muted cmdh">${EL[u.el]} <b>${u.name}</b> の番　<span style="color:var(--acc)">${s.name}</span>：${u.cd>0?`あと${u.cd}ターン`:ok?'<b style="color:#7dffb0">発動OK</b>':'条件：'+COND[s.c].t}</div>
-  <div class="row"><button class="btn red" style="flex:1" id="cA">攻撃</button>
+  <div class="row cmdg"><button class="btn red" style="flex:1" id="cA">攻撃</button>
   <button class="btn ${ok?'skl':''}" style="flex:1.5" id="cS" ${ok?'':'disabled'}>スキル</button>
   ${u.sk2?`<button class="btn ${ok2?'skl':''}" style="flex:1.2" id="cS2" ${ok2?'':'disabled'}>覚醒${u.cd2>0?'('+u.cd2+')':''}</button>`:''}
   <button class="btn ${linkPartners(u).length?'lnkb':'sub'}" style="flex:.9" id="cL" ${linkPartners(u).length?'':'disabled'}>連携</button>
@@ -3983,39 +4143,37 @@ function showCmd(u){
 }
 // 連携できる味方（上下左右に隣接・動ける）
 function linkPartners(u){ return matesAlive(u).filter(m=>m!==u&&m.stun<=0&&!m.skipNext&&Math.abs(rowOf(m.i)-rowOf(u.i))+Math.abs(m.i%3-u.i%3)===1) }
-function clearMarks(){ document.querySelectorAll('.fighter.tgt,.fighter.lnk').forEach(f=>{f.classList.remove('tgt','lnk');f.onclick=null}) }
+function clearMarks(){ document.querySelectorAll('.fighter.tgt,.fighter.lnk').forEach(f=>{f.classList.remove('tgt','lnk','lnk2');f.onclick=null}) }
 function pickPartner(u){
   const ps=linkPartners(u); if(!ps.length){toast('上下左右に連携できる味方がいません');return}
   clearMarks(); sfx('buff');
-  $('#cmd').innerHTML=`<div class="muted cmdh">🤝 <b>連携する味方</b>をタップ（光っている駒）</div><div class="muted" style="font-size:11px;margin-bottom:4px">2人で連続攻撃。組んだ味方は次の行動を休みます</div><div class="row"><button class="btn sub" style="flex:1" id="cBack">もどる</button></div>`;
+  const L=u.sk.link;
+  $('#cmd').innerHTML=`<div class="muted cmdh">🤝 連携技<b style="color:#5affb0">「${L.name}」</b>：組む味方をタップ</div><div class="muted" style="font-size:11px;margin-bottom:4px;line-height:1.45">${L.d}<br><span style="color:#ffe35a">★＝共鳴（${L.ct}）</span>　組んだ味方は次の行動を休みます</div><div class="row"><button class="btn sub" style="flex:1" id="cBack">もどる</button></div>`;
   $('#cBack').onclick=()=>{clearMarks();showCmd(u)};
-  ps.forEach(m=>{const f=$('#f-a'+m.i); if(!f) return; f.classList.add('lnk'); f.onclick=()=>{ clearMarks(); const lk=linkOf(u,m);
+  ps.forEach(m=>{const f=$('#f-a'+m.i); if(!f) return; f.classList.add('lnk'); if(linkBonus(u,m)>=1.5) f.classList.add('lnk2'); f.onclick=()=>{ clearMarks();
     $('#f-a'+m.i)?.classList.add('lnkon');
-    pickTarget(u,'link',null,m.i,`🤝 ${lk.name}：攻撃する相手をタップ`) }});
+    pickTarget(u,'link',null,m.i,`🤝「${L.name}」${linkBonus(u,m)>=1.5?'<b style="color:#ffe35a">共鳴！</b>':''}：攻撃する相手をタップ`) }});
 }
-// 連携技の名前と追加効果（2人のタイプの組み合わせで決まる）
-const LINKN=['双撃','連舞','共鳴撃','合体奥義','クロスブレイク','ツインストライク','双星衝','比翼連理'];
-const LINKFX={blaze:'やけど付与',aqua:'2人のHP回復',volt:'スタン（40%）',gale:'自分のチャージ-1',terra:'2人にバリア',lumina:'味方全体を回復',noctis:'毒付与',mecha:'防御ダウン'};
-function linkOf(a,b){ const h=hash('LK'+a.t.id+b.t.id+(a.c.img||'')+(b.c.img||'')); return {name:`${SK_PRE[a.t.id][h%6]}×${SK_PRE[b.t.id][(h>>>4)%6]}・${LINKN[(h>>>8)%LINKN.length]}`, fx:LINKFX[b.t.id], same:a.el===b.el} }
 async function doLink(a,b,t){
-  const lk=linkOf(a,b), m=lk.same?1.25:1;
-  b.skipNext=true; b.comboUsed=true;
-  sfx('combo',3);
-  await cutIn(a,lk.name,'連携技'); await cutIn(b,lk.name,'連携技',true);
-  log(`<b class="lklog">連携技！ ${a.name} × ${b.name}「${lk.name}」${lk.same?'（共鳴）':''}</b>`);
+  const L=a.sk.link, m=linkBonus(a,b), P=L.p*a.skp*m;
+  b.skipNext=true; b.comboUsed=true; sfx('combo',3);
+  await cutIn(a,L.name,'連携技'); await cutIn(b,L.name,'連携技',true);
+  log(`<b class="lklog">連携技！ ${a.name} × ${b.name}「${L.name}」${m>=1.5?'（共鳴！威力1.5倍）':''}</b>`);
+  if(m>=1.5){ popTag(a,'共鳴!','tl'); popTag(b,'共鳴!','tl') }
   shake(1);
-  if(t&&t.hp>0) await hit(a,t,1.05*m,{noCounter:1});
-  if(!t||t.hp<=0) t=chooseTarget(a);
-  if(t&&t.hp>0){ await dash(b,t); await hit(b,t,1.05*m,{noCounter:1}); dashBack(b) }
-  const k=b.t.id;
-  if(k==='blaze'&&t&&t.hp>0){t.burn=2;upd(t)}
-  if(k==='aqua'){healU(a,eff(b,'atk')*.5);healU(b,eff(b,'atk')*.5)}
-  if(k==='volt'&&t&&t.hp>0&&RND()<.4){t.stun=1;popNum(t,'STUN','crit');upd(t)}
-  if(k==='gale'){a.cd=Math.max(0,a.cd-1);upd(a)}
-  if(k==='terra'){[a,b].forEach(x=>{x.barrier+=Math.round(x.mhp*.12);aShield(x);upd(x)})}
-  if(k==='lumina'){matesAlive(a).forEach(x=>healU(x,eff(b,'atk')*.35))}
-  if(k==='noctis'&&t&&t.hp>0){t.poison={t:2,d:Math.round(t.mhp*.06)};aPoison(t);upd(t)}
-  if(k==='mecha'&&t&&t.hp>0){t.buf.def={m:.75,t:2};upd(t)}
+  const live=()=>{ if(!t||t.hp<=0) t=chooseTarget(a); return t&&t.hp>0 };
+  const both=async(mul,o={})=>{ if(live()) await hit(a,t,mul,Object.assign({noCounter:1},o)); if(live()){ await dash(b,t); await hit(b,t,mul,Object.assign({noCounter:1},o)); dashBack(b) } };
+  const e=L.e;
+  if(e==='twin') await both(1.05*P);
+  else if(e==='cross'){ if(live()){ const fs=foesOf(a), r=rowOf(t.i), c0=t.i%3, tg=fs.filter(x=>rowOf(x.i)===r&&Math.abs(x.i%3-c0)<=1);
+      for(const x of tg) await hit(a,x,.75*P,{noCounter:1,multi:1}); await dash(b,t); for(const x of tg) if(x.hp>0) await hit(b,x,.75*P,{noCounter:1,multi:1}); dashBack(b) } }
+  else if(e==='burst'){ if(live()){ const sum=eff(a,'atk')+eff(b,'atk'); await hit(a,t,1.25*P*sum/eff(a,'atk'),{noCounter:1,pierce:1}) } }
+  else if(e==='guardian'){ await both(.85*P); [a,b].forEach(x=>{ if(x.hp>0){ x.barrier+=Math.round(x.mhp*.15*P); aShield(x); upd(x) } }); sfx('guard') }
+  else if(e==='renew'){ await both(.85*P); matesAlive(a).forEach(x=>healU(x,eff(a,'atk')*.45*P)) }
+  else if(e==='seal'){ await both(.9*P); if(t&&t.hp>0){ t.stun=1; popNum(t,'STUN','crit'); upd(t) } }
+  else if(e==='hex'){ await both(.9*P); if(t&&t.hp>0){ t.poison={t:3,d:Math.round(t.mhp*.07)}; aPoison(t); upd(t) } }
+  else if(e==='flame'){ await both(1.0*P); if(t&&t.hp>0){ t.burn=3; upd(t) } }
+  else if(e==='haste'){ await both(.95*P); a.cd=Math.max(0,a.cd-1); aBurst(a,'#5affb0'); upd(a) }
   upd(b);
 }
 function pickTarget(u,act,filter,partner,title){
@@ -4050,7 +4208,7 @@ function decide(u,r=RND){
     else if(COND[s2.c].ok(u,t)) return {act:'skill2',tgt:t};
   }
   if(u.hp/u.mhp<.22&&r()<.25) return {act:'guard',tgt:null};
-  const lp=linkPartners(u); if(lp.length&&r()<.22){ const m=lp.slice().sort((a,b)=>b.atk-a.atk)[0]; return {act:'link',tgt:t,p:m.i} }
+  const lp=linkPartners(u); if(lp.length&&r()<.22){ const m=lp.slice().sort((a,b)=>(linkBonus(u,b)*b.atk)-(linkBonus(u,a)*a.atk))[0]; return {act:'link',tgt:t,p:m.i} }
   return {act:'atk',tgt:t};
 }
 async function aiAct(u){const d=decide(u,RND); if(d) return perform(u,d.act,d.tgt,d.p)}
@@ -4111,24 +4269,24 @@ function endBattle(win){
   if(win){
     S.wins++;
     const gain = b.mode==='tower'? 30+S.floor*12 : 40;
-    html+=`<div style="text-align:center;font-size:28px;font-weight:900;color:var(--gold)">VICTORY!</div>`;
+    html+=`<div class="rtitle win"><span>VICTORY!</span></div>`;
     const ups=[], unl=[];
     b.allies.forEach(a=>{const c=a.c; if(c.lv>=50)return; c.exp+=gain; while(c.lv<50&&c.exp>=expNeed(c.lv)){c.exp-=expNeed(c.lv);c.lv++;ups.push(c.name+' → Lv'+c.lv);
       const u=UNLOCK.find(x=>x.lv===c.lv); if(u){const g=growthOf(c);unl.push(`<b>${c.name}</b> が「${u.t}」を解放！ ${u.k==='sk2'?g.sk2.name:u.k==='ult'?g.ult.name:u.k.startsWith('pas')?PAS[g[u.k]].n:''}`)}}});
     const tg=Math.round(gain*1.5); S.texp=(S.texp||0)+tg; S.tlv=S.tlv||0; const tl0=S.tlv;
     while(S.texp>=teamExpNeed(S.tlv)){S.texp-=teamExpNeed(S.tlv);S.tlv++}
-    html+=`<div class="box muted">経験値 +${gain}　チーム経験値 +${tg}${S.tlv>tl0?`<br><b style="color:#ffd25a">チームLv ${S.tlv} にアップ！</b>${TPERK.filter(p=>p.lv>tl0&&p.lv<=S.tlv).map(p=>'<br>🔓 '+p.t).join('')}`:''}${ups.length?'<br><b style="color:#7fff9a">レベルアップ！</b><br>'+[...new Set(ups)].join('<br>'):''}${unl.length?'<br><b style="color:#b28cff">新しい力を解放！</b><br>'+unl.join('<br>'):''}</div>`;
+    html+=`<div class="box muted rrow">経験値 <b class="cu" data-n="${gain}">+${gain}</b>　チーム経験値 <b class="cu" data-n="${tg}">+${tg}</b><div class="xbar"><i style="--w:${Math.min(100,Math.round((S.texp||0)/teamExpNeed(S.tlv||0)*100))}%"></i></div>${S.tlv>tl0?`<br><b style="color:#ffd25a">チームLv ${S.tlv} にアップ！</b>${TPERK.filter(p=>p.lv>tl0&&p.lv<=S.tlv).map(p=>'<br>🔓 '+p.t).join('')}`:''}${ups.length?'<br><b style="color:#7fff9a">レベルアップ！</b><br>'+Object.entries(ups.reduce((m,x)=>{const [n,l]=x.split(' → ');m[n]=l;return m},{})).map(([n,l])=>`${n} → <b>${l}</b>`).join('<br>'):''}${unl.length?'<br><b style="color:#b28cff">新しい力を解放！</b><br>'+unl.join('<br>'):''}</div>`;
     if(b.mode==='tower'){S.floor++; S.best=Math.max(S.best,S.floor); html+=`<div class="box" style="text-align:center">次は <b>${S.floor}F</b></div>`}
   } else {
-    html+=`<div style="text-align:center;font-size:28px;font-weight:900;color:#ff6a6a">DEFEAT…</div><div class="box muted">新しいバーコードを探して仲間を増やそう。属性の相性も大事！</div>`;
+    html+=`<div class="rtitle lose"><span>DEFEAT…</span></div><div class="box muted rrow">新しいバーコードを探して仲間を増やそう。属性の相性と連携技も大事！</div>`;
     const gain=10; b.allies.forEach(a=>{const c=a.c;if(c.lv<50){c.exp+=gain;while(c.lv<50&&c.exp>=expNeed(c.lv)){c.exp-=expNeed(c.lv);c.lv++}}});
   }
   save();
   banner(win?'VICTORY!':'DEFEAT…',win?'win':'lose',1500,()=>{ sfx(win?'win':'lose'); voice(win?'win':'lose'); if(win) confetti() });
   setTimeout(()=>{
     if(html.includes('レベルアップ')) sfx('levelup');
-    $('#modalIn').innerHTML=html+`<button class="btn" id="bEnd">OK</button>${win&&b.mode==='tower'?'<button class="btn red" id="bNext">続けて次の階へ</button>':''}`;
-    $('#modal').classList.add('on');
+    $('#modalIn').innerHTML=`<div class="rpanel ${win?'win':'lose'}">`+html+`</div><button class="btn rrow" id="bEnd">OK</button>${win&&b.mode==='tower'?'<button class="btn red" id="bNext">続けて次の階へ</button>':''}`;
+    $('#modal').classList.add('on'); countUp($('#modalIn'));
     $('#bEnd').onclick=()=>{closeModal();$('#battle').classList.remove('on');go('battle')};
     const n=$('#bNext'); if(n) n.onclick=()=>{closeModal();startBattle(towerEnemies(S.floor),'tower')};
   },1900);
@@ -4377,6 +4535,9 @@ function startVsQR(t){
 // ===================================================================
 // 演出の部品（突進・撃破・バナー・紙吹雪）と遊び方ガイド
 // ===================================================================
+// 数字がカウントアップする（ステータス・経験値）
+function countUp(root){ if(!root) return; root.querySelectorAll('.stats b, b.cu').forEach((b,i)=>{ const txt=b.textContent, m=txt.match(/^(\+?)(\d+)(.*)$/); if(!m) return; const n=+m[2], t0=performance.now()+i*40, D=700;
+  b.textContent=m[1]+'0'+m[3]; (function f(now){ const k=Math.max(0,Math.min(1,(now-t0)/D)), e=1-Math.pow(1-k,3); b.textContent=m[1]+Math.round(n*e)+m[3]; if(k<1) requestAnimationFrame(f) })(performance.now()) }) }
 const fmtDT=t=>{const d=new Date(t),z=n=>String(n).padStart(2,'0');return `${d.getFullYear()}/${z(d.getMonth()+1)}/${z(d.getDate())} ${z(d.getHours())}:${z(d.getMinutes())}`};
 function popTag(u,txt,cls){const f=$('#f-'+u.side+u.i); if(!f) return; const d=document.createElement('div'); d.className='ptag '+cls; d.textContent=txt; f.appendChild(d); setTimeout(()=>d.remove(),1000)}
 // 通常攻撃：相手に向かって踏み込む
@@ -4437,13 +4598,15 @@ const HELP=[
   <li><b>スキル</b>：カード右下が<b>「SKILL」</b>に光ったら使える。数字（CT）は使えるまでの残りターン。キャラごとに<b>発動条件</b>があります</li>
   <li><b>覚醒</b>：Lv30で解放される2つ目のスキル</li>
   <li><b>防御</b>：そのターン受けるダメージ半分</li>
-  <li><b>連携</b>：自分の駒をタップ（または「連携」）すると、<b>上下左右の組める味方</b>が緑に光る。選ぶと2人の<b>連携技</b>。組んだ味方は次の行動を休む</li>
+  <li><b>バフキャラ</b>（駒に「BUFF」）：攻撃力・速さ・防御・会心率アップや状態異常の解除で味方を強くする支援役。アタッカーと組み合わせよう</li>
+  <li><b>連携</b>：自分の駒をタップ（または「連携」）すると、<b>上下左右の組める味方</b>が緑に光る。選ぶと、そのキャラに決まっている<b>連携技</b>を2人で出す。★の味方と組むと<b>共鳴</b>で威力1.5倍（条件はキャラ画面の「連携技」に書いてあります）。組んだ味方は次の行動を休む</li>
   <li><b>コンボスキル</b>：行動したキャラの<b>上下左右の味方</b>が自動で追撃・応援</li>
   <li><b>奥義</b>：Lv50で解放。HP50%以下か5ターン目に自動で発動</li></ul>
   <p>相手を全員倒せば勝ち。<b>AUTO</b>で全部おまかせにもできます。</p>`},
  {t:'④ 属性の相性',h:`<p>有利な相手には<b>1.5倍</b>（WEAK!）、不利だと0.7倍。</p>
   <div class="hring">🔥炎 → 🌪風 → ⛰地 → ⚡雷 → 💧水 → 🔥炎</div>
   <p>✨光 と 🌑闇 はお互いに1.5倍。⚙鋼 は有利も不利もなし。</p>
+  <p><b>属性ごとの特性</b>（自動で発動）</p><ul class="eltl">${Object.keys(ELTRAIT).map(k=>`<li>${EL[k]}<b>${ELNAME[k]}「${ELTRAIT[k].n}」</b>：${ELTRAIT[k].d}</li>`).join('')}</ul>
   <p class="muted">会心（CRITICAL!）は1.6倍。カード左上の文字はランク、Lはリーダー。</p>`},
  {t:'⑤ 育てる',h:`<ul><li>勝つと<b>経験値</b>。キャラはLv50まで上がり、<b>Lv10 特性／Lv20 スキル強化／Lv30 覚醒スキル／Lv40 特性／Lv50 奥義</b>が解放</li>
   <li>勝つほど<b>チームLv</b>が上がり、パーティー全員が強くなります（HP・攻撃・防御アップ、会心、コンボ率、バリアなど）</li>
