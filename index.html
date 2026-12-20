@@ -146,7 +146,7 @@ input.code{width:100%;font-size:22px;letter-spacing:.15em;text-align:center;padd
 #cut.R .band{transform:skewY(8deg);animation-name:bandR}
 @keyframes bandL{0%{transform:skewY(-8deg) translateX(-110%)}100%{transform:skewY(-8deg)}}
 @keyframes bandR{0%{transform:skewY(8deg) translateX(110%)}100%{transform:skewY(8deg)}}
-#cut img{position:absolute;top:24%;width:56%;aspect-ratio:1;object-fit:cover;left:-3%;border-radius:12px;animation:imgL .45s cubic-bezier(.2,1.2,.3,1) both;box-shadow:0 0 30px var(--c);border:3px solid #fff}
+#cut img{object-position:50% 20%;position:absolute;top:24%;width:56%;aspect-ratio:1;object-fit:cover;left:-3%;border-radius:12px;animation:imgL .45s cubic-bezier(.2,1.2,.3,1) both;box-shadow:0 0 30px var(--c);border:3px solid #fff}
 #cut.R img{left:auto;right:-4%;animation-name:imgR}
 @keyframes imgL{0%{transform:translateX(-120%) rotate(-6deg)}100%{transform:rotate(-3deg)}}
 @keyframes imgR{0%{transform:translateX(120%) rotate(6deg)}100%{transform:rotate(3deg)}}
@@ -178,7 +178,7 @@ input.code{width:100%;font-size:22px;letter-spacing:.15em;text-align:center;padd
 @keyframes sl{0%,100%{top:30%}50%{top:70%}}
 /* card */
 .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
-.mini{position:relative;border-radius:10px;overflow:hidden;aspect-ratio:3/4;background:#000;border:2px solid #444}
+.mini{position:relative;border-radius:10px;overflow:hidden;aspect-ratio:1;background:#000;border:2px solid #444}
 .mini img{width:100%;height:100%;object-fit:cover;display:block}
 .mini .lv{position:absolute;left:0;right:0;bottom:0;background:linear-gradient(transparent,#000c);font-size:10px;padding:14px 4px 3px;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .mini .rar{position:absolute;top:3px;left:3px;font-size:10px;font-weight:900;padding:1px 5px;border-radius:5px;background:#000a}
@@ -248,9 +248,9 @@ input.code{width:100%;font-size:22px;letter-spacing:.15em;text-align:center;padd
 .rcap .full{color:#ff8a8a}
 .party .slot .rk.sm{top:2px;left:2px}
 /* modal */
-.modal{position:fixed;inset:0;background:#000d;z-index:50;display:none;align-items:center;justify-content:center;padding:14px;overflow:auto}
+.modal{position:fixed;inset:0;background:#000d;z-index:50;display:none;justify-content:center;padding:calc(14px + env(safe-area-inset-top)) 14px calc(24px + env(safe-area-inset-bottom));overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
 .modal.on{display:flex}
-.modal .in{width:100%;max-width:420px}
+.modal .in{width:100%;max-width:420px;margin:auto 0}
 .summon{animation:pop .7s cubic-bezier(.2,1.6,.4,1)}
 @keyframes pop{0%{transform:scale(.2) rotate(-8deg);opacity:0}100%{transform:none;opacity:1}}
 .flash{position:fixed;inset:0;background:#fff;z-index:60;pointer-events:none;opacity:0}
@@ -264,7 +264,7 @@ input.code{width:100%;font-size:22px;letter-spacing:.15em;text-align:center;padd
 .fighter{position:relative;transition:transform .2s;min-width:0}
 .fighter.empty{visibility:hidden}
 .fighter .pic{border-radius:8px;overflow:hidden;aspect-ratio:16/10;border:2px solid #444;background:#000;position:relative}
-.fighter img{width:100%;height:100%;object-fit:cover;display:block}
+.fighter img{width:100%;height:100%;object-fit:cover;object-position:50% 22%;display:block}
 .fighter .n{font-size:9.5px;line-height:1.3;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:2px}
 .bar{height:5px;background:#300;border-radius:3px;overflow:hidden;margin-top:2px}
 .bar i{display:block;height:100%;background:linear-gradient(90deg,#3dff8a,#b6ff3d);transition:width .3s}
