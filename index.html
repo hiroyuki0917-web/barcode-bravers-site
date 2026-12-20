@@ -346,6 +346,47 @@ input.code{width:100%;font-size:22px;letter-spacing:.15em;text-align:center;padd
 .toast{position:fixed;left:50%;top:20px;transform:translateX(-50%);background:#000d;border:1px solid var(--acc);padding:10px 16px;border-radius:12px;z-index:70;font-size:13px;display:none;max-width:90%}
 .chart{display:flex;flex-wrap:wrap;gap:4px;justify-content:center;font-size:11px;color:var(--sub)}
 .chart span{background:#0b1024;border-radius:6px;padding:2px 6px}
+
+/* 封印台帳 */
+.finder{margin:8px 0 2px;padding:7px 10px;border-radius:10px;background:linear-gradient(90deg,#ffd25a22,#ffd25a08);border:1px solid #ffd25a55;font-size:13px}
+.finder small{float:right;color:var(--sub);font-size:11px;margin-top:2px}
+.rcode{display:inline-block;font-family:ui-monospace,Menlo,monospace;letter-spacing:.18em;background:#000;padding:2px 10px;border-radius:8px;color:#ffd25a}
+.dots::after{content:'';animation:dots 1.2s steps(4) infinite}
+@keyframes dots{0%{content:''}25%{content:'.'}50%{content:'..'}75%{content:'...'}}
+.fighter.think .pic{animation:think 1s ease-in-out infinite}
+@keyframes think{50%{filter:brightness(1.35);box-shadow:0 0 14px #ff6a6a}}
+.tmr{position:relative;height:16px;margin-top:6px;border-radius:8px;background:#ffffff14;overflow:hidden}
+.tmr i{position:absolute;left:0;top:0;bottom:0;width:100%;background:linear-gradient(90deg,#4fe0a0,#4fa3ff);transition:width .2s linear}
+.tmr i.low{background:linear-gradient(90deg,#ff5a5a,#ff9a3d)}
+.tmr span{position:absolute;right:8px;top:0;font-size:11px;line-height:16px;font-weight:800}
+/* 対戦前の演出 */
+#vsi{position:fixed;inset:0;z-index:60;display:none;overflow:hidden;pointer-events:none}
+#vsi.on{display:block}
+#vsi .vsbg{position:absolute;inset:0;background:radial-gradient(circle at 50% 50%,#2a0d3a,#05060f 70%);animation:fin .3s both}
+#vsi .vsbg::after{content:'';position:absolute;left:-20%;right:-20%;top:calc(50% - 3px);height:6px;background:linear-gradient(90deg,transparent,#fff,transparent);transform:rotate(-12deg);box-shadow:0 0 30px #fff,0 0 60px #ff5ac8;animation:vsl .5s .7s both}
+@keyframes vsl{from{transform:rotate(-12deg) scaleX(0)}to{transform:rotate(-12deg) scaleX(1)}}
+#vsi .vsp{position:absolute;left:0;right:0;height:50%;display:flex;align-items:center;gap:14px;padding:0 18px}
+#vsi .vsp.top{top:0;flex-direction:row-reverse;text-align:right;animation:vsR .55s .15s cubic-bezier(.2,1.4,.4,1) both}
+#vsi .vsp.bot{bottom:0;animation:vsLft .55s .35s cubic-bezier(.2,1.4,.4,1) both}
+@keyframes vsR{from{transform:translateX(110%)}to{transform:none}}
+@keyframes vsLft{from{transform:translateX(-110%)}to{transform:none}}
+#vsi .pic{width:44vw;max-width:260px;aspect-ratio:1;border-radius:18px;overflow:hidden;border:3px solid var(--c);box-shadow:0 0 30px var(--c),0 0 80px var(--c);flex:none}
+#vsi .pic img{width:100%;height:100%;object-fit:cover}
+#vsi .who{display:flex;flex-direction:column;gap:3px;min-width:0}
+#vsi .who small{color:var(--c);font-weight:900;letter-spacing:.2em;font-size:11px}
+#vsi .who b{font-size:22px;font-weight:900;text-shadow:0 0 12px var(--c);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#vsi .who span{font-size:12px;color:#cfd6ff}
+#vsi .vsx{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font-size:76px;font-weight:900;font-style:italic;color:#fff;
+  text-shadow:0 0 10px #ff5ac8,0 0 30px #ff5ac8,4px 4px 0 #7a1aff;animation:vsx .5s .8s cubic-bezier(.2,1.6,.4,1) both}
+@keyframes vsx{from{transform:translate(-50%,-50%) scale(4);opacity:0}to{transform:translate(-50%,-50%) scale(1);opacity:1}}
+#vsi.p2 .vsx{animation:none;opacity:0;transition:opacity .3s}
+#vsi.p2 .vsp{filter:brightness(.45);transition:filter .4s}
+#vsi .vsc{position:absolute;left:0;right:0;top:50%;transform:translateY(-50%);text-align:center;font-weight:900;font-style:italic;color:#fff;opacity:0}
+#vsi .vsc.go{animation:vsc .65s cubic-bezier(.2,1.5,.4,1) both}
+#vsi .vsc.rd{font-size:56px;letter-spacing:.1em;text-shadow:0 0 20px #4fa3ff,0 0 40px #4fa3ff}
+#vsi .vsc.n{font-size:120px;text-shadow:0 0 20px #ffd25a,0 0 50px #ff8a3d}
+#vsi .vsc.ft{font-size:84px;color:#ffe9a0;text-shadow:0 0 20px #ff5a3a,0 0 60px #ff3a3a,4px 4px 0 #a01a1a}
+@keyframes vsc{0%{opacity:0;transform:translateY(-50%) scale(2.6)}55%{opacity:1;transform:translateY(-50%) scale(.92)}100%{opacity:1;transform:translateY(-50%) scale(1)}}
 </style>
 </head>
 <body>
@@ -419,10 +460,12 @@ input.code{width:100%;font-size:22px;letter-spacing:.15em;text-align:center;padd
     <button class="btn red" id="bTower">⚔ 挑戦する</button>
   </div>
   <div class="box">
-    <div style="font-weight:800">近くの人と対戦（QR）</div>
-    <div class="muted">相手と画面を見せ合って対戦。自分のパーティーをQRコードにして、相手に読み取ってもらいます。</div>
-    <input class="code" id="pName" maxlength="12" placeholder="プレイヤー名" style="font-size:16px;letter-spacing:.05em;margin-top:6px">
-    <div class="row2" style="margin-top:8px"><button class="btn" id="bMyQR">自分の対戦QR</button><button class="btn red" id="bReadQR">相手のQRを読む</button></div>
+    <div style="font-weight:800">近くの人と通信対戦</div>
+    <div class="muted">片方が部屋を作ってQRを出し、もう片方が読み取ると、2人の画面に同じバトルが始まります。行動は自分で選ぶ手動バトル（1手30秒）。</div>
+    <input class="code" id="pName" maxlength="12" placeholder="プレイヤー名（第一発見者にも表示）" style="font-size:16px;letter-spacing:.05em;margin-top:6px">
+    <div class="row2" style="margin-top:8px"><button class="btn" id="bRoom">対戦部屋をつくる</button><button class="btn red" id="bReadQR">相手のQRを読む</button></div>
+    <div class="row" style="margin-top:6px"><input class="code" id="iRoom" maxlength="6" placeholder="部屋番号で入る" autocapitalize="characters" style="font-size:16px;flex:1;letter-spacing:.2em"><button class="btn sub" id="bRoomIn" style="flex:.5">入る</button></div>
+    <div style="margin-top:8px;text-align:right"><a href="javascript:void 0" id="bMyQR" style="color:var(--sub);font-size:12px">通信なしで戦う（パーティーQR）</a></div>
   </div>
   <div class="box">
     <div style="font-weight:800">バーコード対決</div>
@@ -471,6 +514,7 @@ input.code{width:100%;font-size:22px;letter-spacing:.15em;text-align:center;padd
   <div id="log"></div>
   <div id="cmd"></div>
   <canvas id="bfx"></canvas>
+  <div id="vsi"></div>
   <div id="cut"><div class="dim"></div><div class="rays"></div><div class="band"></div><img alt=""><div class="txt"><div class="lb"></div><div class="nm"></div><div class="who"></div></div></div>
   <div id="combo"></div>
 </div>
@@ -2857,7 +2901,8 @@ function makeChar(code, opts={}){
   if(maxRun>=4 && RORD[rar.r]<3){ rar = RAR[Math.min(4,RORD[rar.r]+1)]; bonus='ゾロ目ボーナス'; }
   const valid = validEAN(digits);
   const shiny = R()<0.02;                 // 色違い（50本に1本）
-  const entry = pickEntry(type.id, rar.r, R, opts.kinds);
+  let entry = pickEntry(type.id, rar.r, R, opts.kinds);
+  if(opts.img){ const f=CATALOG.find(e=>e.id===opts.img&&e.type===type.id); if(f) entry=f }  // 封印台帳に記録された絵を使う
   const base = (1 + (valid?0.05:0) + (shiny?0.08:0)) * (KMUL[(entry&&entry.kind)||'hero']||1);
   const g = ()=>0.75+R()*0.5;            // 個体差
   const st = {
@@ -2953,6 +2998,7 @@ function bigCard(c, withBtns=true){
         <div>防御<b>${lvStat(c,'def')}</b></div><div>速さ<b>${lvStat(c,'spd')}</b></div>
         <div>会心<b>${c.st.crt}%</b></div><div>戦力<b>${power(c)}</b></div>
       </div>
+      ${finderHTML(c)}
       ${skillHTML(c)}
       ${growthHTML(c)}
       ${E(c)&&E(c).motif?`<div class="muted" style="margin-top:6px">${E(c).motif}</div>`:''}
@@ -2969,11 +3015,15 @@ async function summon(raw){
   if(code.length<6){toast('番号が短すぎます（6桁以上）');return}
   const ex=S.chars.find(c=>c.code===code);
   if(ex){ $('#modalIn').innerHTML=`<div class="muted" style="text-align:center;margin-bottom:8px">この封印はすでに解放済み</div>`+bigCard(ex); $('#modal').classList.add('on'); return }
-  const c=makeChar(code);
+  let c=makeChar(code);
+  // 封印台帳に問い合わせ：先に誰かが解放していれば、その人と同じキャラになる
+  const ck=claimChar(c);
+  const sumP=playSummon(c);           // 演出は先に始めておく
+  c=applyClaim(c,await ck);
   S.chars.push(c);
   if(S.party.length<PMAX&&canJoin(code,S.party)) S.party.push(code);
   save(); hdr();
-  await playSummon(c);
+  await sumP;
   $('#modalIn').innerHTML=`<div class="sumttl" style="color:${RAR.find(x=>x.r===c.rar).col}">${c.rar==='UR'?'★★★ 伝説の封印が解かれた ★★★':c.rar==='SSR'?'★ SSR ブレイバー解放！ ★':'新しいブレイバーが目覚めた！'}</div><div class="summon">${bigCard(c)}</div>`;
   $('#modal').classList.add('on'); renderRecent();
 }
@@ -3351,7 +3401,7 @@ async function doUlt(u){
   const fs=foesOf(u), ms=matesAlive(u);
   if(t==='blaze') fs.forEach(x=>{x.burn=3;upd(x)});
   if(t==='aqua') ms.forEach(x=>healU(x,eff(u,'atk')*.9*p));
-  if(t==='volt') fs.sort(()=>Math.random()-.5).slice(0,2).forEach(x=>{x.stun=1;popNum(x,'STUN','crit');upd(x)});
+  if(t==='volt') shuffleR(fs).slice(0,2).forEach(x=>{x.stun=1;popNum(x,'STUN','crit');upd(x)});
   if(t==='gale') ms.forEach(x=>{x.buf.spd={m:1.5,t:2};aBurst(x,'#5affb0');upd(x)});
   if(t==='terra') ms.forEach(x=>{x.barrier+=Math.round(x.mhp*.2);aShield(x);upd(x)});
   if(t==='noctis') fs.forEach(x=>{x.poison={t:3,d:Math.round(x.mhp*.07)};aPoison(x);upd(x)});
@@ -3373,6 +3423,11 @@ function skillHTML(c){
 // バトル
 // ===================================================================
 let B=null;
+// バトルの乱数。通信対戦では両方の端末で同じ種から同じ乱数を出し、同じ結果になるようにする
+function RND(){return B&&B.rng?B.rng():Math.random()}
+function shuffleR(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(RND()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+// 両方の端末で共通の並び（部屋を作った側→参加した側）
+function canon(){return B&&B.pvp&&!B.pvp.host?[...B.enemies,...B.allies]:[...B.allies,...B.enemies]}
 function mkUnit(c,side,i,tl){
   const sk=skillsOf(c), g=growthOf(c), tb=teamBonus(tl);
   const u={c, side, i, name:c.name, el:T(c).el, t:T(c), sk, tb,
@@ -3401,14 +3456,21 @@ function applyLeader(list){
   }
   return L;
 }
-async function startBattle(enemies, mode, etl, vsName){
-  if(fixParty()){save();toast('ランクの上限を超えたキャラを外しました')}
-  const party=S.party.map(code=>S.chars.find(c=>c.code===code)).filter(Boolean);
+async function startBattle(enemies, mode, etl, vsName, opt={}){
+  let party, mtl=S.tlv||0;
+  if(opt.pvp){ party=opt.pvp.mine; mtl=opt.pvp.me.tlv }
+  else{
+    if(fixParty()){save();toast('ランクの上限を超えたキャラを外しました')}
+    party=S.party.map(code=>S.chars.find(c=>c.code===code)).filter(Boolean);
+  }
   if(!party.length){toast('編成でパーティーを組んでください');go('party');return}
-  B={mode, allies:party.map((c,i)=>mkUnit(c,'a',i,S.tlv||0)), enemies:enemies.map((c,i)=>mkUnit(c,'e',i,etl!=null?etl:(mode==='tower'?Math.floor(S.floor*.8):(S.tlv||0)))), turn:0, queue:[], busy:false, auto:S.auto!==false};
-  $('#bTitle').textContent=mode==='tower'?`バーコードタワー ${S.floor}F${S.floor%5===0?'（ボス戦）':''}`:vsName?`VS ${vsName}`:'バーコード対決';
+  B={mode, allies:party.map((c,i)=>mkUnit(c,'a',i,mtl)), enemies:enemies.map((c,i)=>mkUnit(c,'e',i,etl!=null?etl:(mode==='tower'?Math.floor(S.floor*.8):(S.tlv||0)))), turn:0, queue:[], busy:false, auto:S.auto!==false};
+  if(opt.pvp){ B.pvp=opt.pvp; B.auto=false; B.rng=rng(opt.pvp.seed>>>0); B.seq=1; B.inbox={}; }
+  $('#bTitle').textContent=mode==='tower'?`バーコードタワー ${S.floor}F${S.floor%5===0?'（ボス戦）':''}`:mode==='pvp'?`通信対戦 VS ${vsName}`:vsName?`VS ${vsName}`:'バーコード対決';
   $('#log').innerHTML=''; $('#battle').classList.add('on'); hideCmd();
-  drawSides(); log('バトル開始！');
+  drawSides();
+  if(opt.pvp) await vsIntro(B.allies[0].c, opt.pvp.me, B.enemies[0].c, opt.pvp.opp);
+  log('バトル開始！');
   const LA=applyLeader(B.allies), LE=applyLeader(B.enemies);
   [...B.allies,...B.enemies].forEach(upd);
   await wait(350);
@@ -3509,12 +3571,12 @@ async function hit(u,t,mul,o={}){
   if(!t||t.hp<=0||!B) return 0;
   const aff=affinity(u.el,t.el);
   let base=eff(u,'atk')*mul*(100/(100+eff(t,'def')*0.9))*2.2;
-  const crit=o.crit||Math.random()*100<u.crt; if(crit) base*=1.6;
+  const crit=o.crit||RND()*100<u.crt; if(crit) base*=1.6;
   if(t.guard) base*=.5;
   if(!o.pierce){const rf=[1,.9,.8][rowOf(t.i)]; base*=u.pas&&u.pas.has('pierce')?1-(1-rf)*.5:rf}
   if(u.pas&&u.pas.has('affin')&&affinity(u.el,t.el)>1) base*=1.2;
   if(u.pas&&u.pas.has('last')&&u.hp/u.mhp<=.3) base*=1.4;
-  base*=aff*(.92+Math.random()*.16);
+  base*=aff*(.92+RND()*.16);
   let d=Math.max(1,Math.round(base)), ab=0;
   if(t.barrier>0){ab=Math.min(t.barrier,d);t.barrier-=ab;d-=ab}
   if(t.hp-d<=0&&t.pas&&t.pas.has('guts')&&!t.gutsUsed){t.gutsUsed=true;d=t.hp-1;log(`<b>${t.name} は根性で耐えた！</b>`)}
@@ -3526,7 +3588,7 @@ async function hit(u,t,mul,o={}){
   log(`${u.name} → ${t.name}　<b>${d}</b>${crit?' <span class="cr">会心！</span>':''}${aff>1?' <span style="color:#ffd25a">効果ばつぐん</span>':aff<1?' いまひとつ':''}`);
   if(t.hp<=0){log(`<span style="color:#ff8a8a">${t.name} は倒れた</span>`);aBurst(t,'#ffffff',true)}
   upd(t);
-  if(t.hp>0&&(t.counter>0||(t.pas&&t.pas.has('thorns')&&Math.random()<.25))&&!o.noCounter&&!o.multi&&u.hp>0){await wait(160);log(`<b>${t.name} の反撃！</b>`);await hit(t,u,.6,{noCounter:1})}
+  if(t.hp>0&&(t.counter>0||(t.pas&&t.pas.has('thorns')&&RND()<.25))&&!o.noCounter&&!o.multi&&u.hp>0){await wait(160);log(`<b>${t.name} の反撃！</b>`);await hit(t,u,.6,{noCounter:1})}
   await wait(o.multi?130:240);
   return d;
 }
@@ -3534,11 +3596,11 @@ function healU(x,h){if(x.hp<=0)return;h=Math.max(1,Math.round(h));x.hp=Math.min(
 
 // ---------- スキル効果の実行 ----------
 const RUN={
-  strike:async(u,t,p)=>{await hit(u,t,1.9*p,{crit:Math.random()<.25})},
+  strike:async(u,t,p)=>{await hit(u,t,1.9*p,{crit:RND()<.25})},
   pierce:async(u,t,p)=>{await hit(u,t,1.7*p,{pierce:1,anim:(a,x)=>aBeam(a,x,'#ffffff')})},
   row:async(u,t,p)=>{const fs=foesOf(u),r=Math.min(...fs.map(x=>rowOf(x.i)));for(const x of fs.filter(x=>rowOf(x.i)===r))await hit(u,x,1.25*p,{multi:1})},
   all:async(u,t,p)=>{shake(1);for(const x of foesOf(u))await hit(u,x,.85*p,{multi:1})},
-  multi:async(u,t,p,s)=>{for(let i=0;i<s.n;i++){const a=foesOf(u);if(!a.length)break;await hit(u,a[Math.floor(Math.random()*a.length)],.55*p,{multi:1})}},
+  multi:async(u,t,p,s)=>{for(let i=0;i<s.n;i++){const a=foesOf(u);if(!a.length)break;await hit(u,a[Math.floor(RND()*a.length)],.55*p,{multi:1})}},
   drain:async(u,t,p)=>{const d=await hit(u,t,1.5*p,{anim:(a,x)=>{aSlash(x,'#ff3b7a');aPoison(x)}});healU(u,d*.5)},
   finisher:async(u,t,p)=>{await hit(u,t,1.3*p*(1+Math.min(1.5,(1-t.hp/t.mhp)*1.9)),{crit:t.hp/t.mhp<.3})},
   bomb:async(u,t,p)=>{await hit(u,t,.4*p);if(t.hp>0){t.bombs.push({t:2,mul:3.2*p,src:u});popNum(t,'💣 SET');log(`${t.name} に爆弾！（2ターン後に爆発）`);upd(t)}},
@@ -3572,14 +3634,14 @@ function nextRound(){
   if(checkEnd()) return;
   B.turn++;
   for(const x of [...B.allies,...B.enemies]) x.comboUsed=false;
-  const all=[...alive(B.allies),...alive(B.enemies)];
-  const sp=u=>eff(u,'spd')*(B.turn===1&&u.pas&&u.pas.has('first')?5:1)*(0.9+Math.random()*0.2);
-  B.queue=all.sort((a,b)=>sp(b)-sp(a));
+  const all=alive(canon());
+  const key=new Map(all.map(u=>[u,eff(u,'spd')*(B.turn===1&&u.pas&&u.pas.has('first')?5:1)*(0.9+RND()*0.2)]));
+  B.queue=all.sort((a,b)=>key.get(b)-key.get(a));
   log(`<span class="tn">― ${B.turn}ターン目 ―</span>`);
   nextActor();
 }
 async function endOfRound(){
-  for(const x of [...B.allies,...B.enemies]){
+  for(const x of canon()){
     for(const k in x.buf){x.buf[k].t--; if(x.buf[k].t<=0) delete x.buf[k]}
     if(x.taunt) x.taunt--; if(x.counter) x.counter--;
     if(x.hp>0&&x.poison){const d=x.poison.d;x.hp=Math.max(0,x.hp-d);aPoison(x);popNum(x,d);log(`${x.name} は毒で ${d} ダメージ`);if(--x.poison.t<=0)x.poison=null;if(x.hp<=0)log(`<span style="color:#ff8a8a">${x.name} は倒れた</span>`)}
@@ -3587,7 +3649,7 @@ async function endOfRound(){
     if(x.hp>0&&x.burn){const d=Math.round(x.mhp*0.06);x.hp=Math.max(0,x.hp-d);x.burn--;popNum(x,d);log(`${x.name} はやけどで ${d} ダメージ`)}
     upd(x);
   }
-  for(const x of [...B.allies,...B.enemies]){
+  for(const x of canon()){
     if(x.hp<=0||!x.bombs.length) continue;
     for(const bm of x.bombs) bm.t--;
     const boom=x.bombs.filter(bm=>bm.t<=0); x.bombs=x.bombs.filter(bm=>bm.t>0);
@@ -3606,17 +3668,28 @@ async function nextActor(){
   if(u.cd>0) u.cd--; if(u.cd2>0) u.cd2--; upd(u);
   if(u.ult&&!u.ultUsed&&u.stun<=0&&(u.hp/u.mhp<=.5||B.turn>=5)){ hideCmd(); await doUlt(u); return nextActor() }
   if(u.stun>0){u.stun--;popNum(u,'💫');log(`${u.name} は動けない！`);upd(u);await wait(350);return nextActor()}
+  if(B.pvp){
+    if(u.side==='a') return showCmd(u);
+    hideCmd('opp'); $('#f-'+u.side+u.i)?.classList.add('think');
+    const d=await recvAct(); $('#f-'+u.side+u.i)?.classList.remove('think');
+    if(!B) return;
+    if(!d){ pvpLost(); return }
+    if(d.u!==u.i) log('<span style="color:#ff8a8a">（同期のずれを検出）</span>');
+    await perform(u,d.a,refUnit(d.t)); return nextActor();
+  }
   if(u.side==='a' && !B.auto) showCmd(u);
   else { hideCmd(); await wait(B.allies.length+B.enemies.length>8?160:380); await aiAct(u); nextActor(); }
 }
-function hideCmd(){$('#cmd').innerHTML=`<div class="row"><button class="btn sub" style="flex:1" onclick="toggleAuto()">${B&&B.auto?'オート中（タップで手動に）':'相手のターン…'}</button><button class="btn sub" id="bFast" style="flex:.45" onclick="toggleFast()">${S.fast?'▶▶×2':'▶ふつう'}</button></div>`}
-window.toggleAuto=()=>{if(!B)return;B.auto=!B.auto;S.auto=B.auto;save();toast(B.auto?'オートバトル ON':'オート OFF（次の味方から手動）');
+function hideCmd(w){
+  if(B&&B.pvp){$('#cmd').innerHTML=`<div class="row"><button class="btn sub" style="flex:1" disabled>${w==='opp'?'<span class="dots">相手が行動を選んでいます</span>':'…'}</button><button class="btn sub" id="bFast" style="flex:.45" onclick="toggleFast()">${S.fast?'▶▶×2':'▶ふつう'}</button></div>`;return}
+  $('#cmd').innerHTML=`<div class="row"><button class="btn sub" style="flex:1" onclick="toggleAuto()">${B&&B.auto?'オート中（タップで手動に）':'相手のターン…'}</button><button class="btn sub" id="bFast" style="flex:.45" onclick="toggleFast()">${S.fast?'▶▶×2':'▶ふつう'}</button></div>`}
+window.toggleAuto=()=>{if(!B||B.pvp)return;B.auto=!B.auto;S.auto=B.auto;save();toast(B.auto?'オートバトル ON':'オート OFF（次の味方から手動）');
   if(B.auto&&B.cur&&!B.busy){const u=B.cur;B.cur=null;hideCmd();aiAct(u).then(nextActor)} else hideCmd()};
-function chooseTarget(u){
+function chooseTarget(u,r=RND){
   const foes=foesOf(u); if(!foes.length) return null;
   const tau=foes.filter(f=>f.taunt); if(tau.length) return tau[0];
   const front=Math.min(...foes.map(f=>rowOf(f.i)));
-  const pool=foes.filter(f=>rowOf(f.i)===front||Math.random()<.18);
+  const pool=foes.filter(f=>rowOf(f.i)===front||r()<.18);
   return pool.slice().sort((a,b)=>(affinity(u.el,b.el)*1000-b.hp/b.mhp*500)-(affinity(u.el,a.el)*1000-a.hp/a.mhp*500))[0];
 }
 function skillReady(u,t){const s=u.sk.skill;return u.cd<=0&&COND[s.c].ok(u,t)}
@@ -3629,11 +3702,21 @@ function showCmd(u){
   <button class="btn ${ok?'skl':''}" style="flex:1.5" id="cS" ${ok?'':'disabled'}>スキル</button>
   ${u.sk2?`<button class="btn ${ok2?'skl':''}" style="flex:1.2" id="cS2" ${ok2?'':'disabled'}>覚醒${u.cd2>0?'('+u.cd2+')':''}</button>`:''}
   <button class="btn sub" style="flex:.8" id="cG">防御</button>
-  <button class="btn sub" style="flex:.7" onclick="toggleAuto()">AUTO</button></div>`;
-  if(u.sk2){const s2=u.sk2;$('#cS2').onclick=()=>{ if(EFF[s2.e].tg==='one'||COND[s2.c].tg) pickTarget(u,'skill2',COND[s2.c].tg?(t=>COND[s2.c].ok(u,t)):null); else doAct(u,'skill2',chooseTarget(u)) }}
+  ${B.pvp?`<button class="btn sub" style="flex:.8" id="cO">おまかせ</button>`:`<button class="btn sub" style="flex:.7" onclick="toggleAuto()">AUTO</button>`}</div>
+  ${B.pvp?`<div class="tmr"><i id="tmrBar"></i><span id="tmrTx"></span></div>`:''}`;
+  if(u.sk2){const s2=u.sk2;$('#cS2').onclick=()=>{ if(EFF[s2.e].tg==='one'||COND[s2.c].tg) pickTarget(u,'skill2',COND[s2.c].tg?(t=>COND[s2.c].ok(u,t)):null); else doAct(u,'skill2',chooseTarget(u,Math.random)) }}
   $('#cA').onclick=()=>pickTarget(u,'atk',null);
-  $('#cS').onclick=()=>{ if(tgNeed||condTg) pickTarget(u,'skill',condTg?(t=>COND[s.c].ok(u,t)):null); else doAct(u,'skill',chooseTarget(u)) };
+  $('#cS').onclick=()=>{ if(tgNeed||condTg) pickTarget(u,'skill',condTg?(t=>COND[s.c].ok(u,t)):null); else doAct(u,'skill',chooseTarget(u,Math.random)) };
   $('#cG').onclick=()=>doAct(u,'guard',null);
+  if(B.pvp){
+    const omakase=()=>{const d=decide(u,Math.random)||{act:'guard',tgt:null};doAct(u,d.act,d.tgt)};
+    $('#cO').onclick=omakase;
+    if(!B.tmr||B.tmr.u!==u){ clearInterval(B.tmr&&B.tmr.id); const t0=Date.now(), LIM=30000;
+      B.tmr={u,id:setInterval(()=>{ if(!B||B.cur!==u){return}
+        const left=LIM-(Date.now()-t0), b=$('#tmrBar'), tx=$('#tmrTx');
+        if(b){b.style.width=Math.max(0,left/LIM*100)+'%';b.classList.toggle('low',left<8000)} if(tx) tx.textContent=Math.max(0,Math.ceil(left/1000))+'秒';
+        if(left<=0){ toast('時間切れ：おまかせで行動します'); omakase() } },200)} }
+  }
 }
 function pickTarget(u,act,filter){
   let es=foesOf(u); if(filter) es=es.filter(filter);
@@ -3646,25 +3729,29 @@ function pickTarget(u,act,filter){
   es.forEach(e=>{const f=$('#f-e'+e.i); f.classList.add('tgt'); f.onclick=()=>{clearT();doAct(u,act,e)}});
 }
 async function doAct(u,act,tgt){
-  if(B.busy) return; B.busy=true; B.cur=null; hideCmd();
+  if(!B||B.busy) return; B.busy=true; B.cur=null; hideCmd();
+  document.querySelectorAll('.fighter.tgt').forEach(f=>{f.classList.remove('tgt');f.onclick=null});
+  if(B.pvp){ clearInterval(B.tmr&&B.tmr.id); B.tmr=null; sendAct({u:u.i,a:act,t:unitRef(tgt)}) }
   await perform(u,act,tgt); B.busy=false; nextActor();
 }
-async function aiAct(u){
-  if(!foesOf(u).length) return;
-  const s=u.sk.skill; let t=chooseTarget(u);
+// 行動を決める（r：乱数。通信対戦では自分の端末だけで決めて相手に送る）
+function decide(u,r=RND){
+  if(!foesOf(u).length) return null;
+  const s=u.sk.skill; let t=chooseTarget(u,r);
   if(u.cd<=0){
-    if(COND[s.c].tg){const ok=foesOf(u).filter(x=>COND[s.c].ok(u,x)); if(ok.length) return perform(u,'skill',ok.sort((a,b)=>a.hp/a.mhp-b.hp/b.mhp)[0])}
+    if(COND[s.c].tg){const ok=foesOf(u).filter(x=>COND[s.c].ok(u,x)); if(ok.length) return {act:'skill',tgt:ok.sort((a,b)=>a.hp/a.mhp-b.hp/b.mhp)[0]}}
     else if(COND[s.c].ok(u,t)){
-      if(s.e==='heal'&&!matesAlive(u).some(x=>x.hp/x.mhp<.8)) {} else return perform(u,'skill',t);
+      if(s.e==='heal'&&!matesAlive(u).some(x=>x.hp/x.mhp<.8)) {} else return {act:'skill',tgt:t};
     }
   }
   if(u.sk2&&u.cd2<=0){const s2=u.sk2;
-    if(COND[s2.c].tg){const ok=foesOf(u).filter(x=>COND[s2.c].ok(u,x)); if(ok.length) return perform(u,'skill2',ok[0])}
-    else if(COND[s2.c].ok(u,t)) return perform(u,'skill2',t);
+    if(COND[s2.c].tg){const ok=foesOf(u).filter(x=>COND[s2.c].ok(u,x)); if(ok.length) return {act:'skill2',tgt:ok[0]}}
+    else if(COND[s2.c].ok(u,t)) return {act:'skill2',tgt:t};
   }
-  if(u.hp/u.mhp<.22&&Math.random()<.25) return perform(u,'guard');
-  return perform(u,'atk',t);
+  if(u.hp/u.mhp<.22&&r()<.25) return {act:'guard',tgt:null};
+  return {act:'atk',tgt:t};
 }
+async function aiAct(u){const d=decide(u,RND); if(d) return perform(u,d.act,d.tgt)}
 async function perform(u,act,tgt){
   if(!B) return;
   if(tgt&&tgt.hp<=0) tgt=chooseTarget(u);
@@ -3695,7 +3782,7 @@ async function combos(a,tgt){
   let n=0;
   for(const m of ms){
     if(n>=2) break; const cb=m.sk.combo;
-    const ok=cb.c==='sameEl'?a.el===m.el:cb.c==='kind'?(a.c.kind||'hero')===(m.c.kind||'hero'):Math.random()<.45+(m.tb?m.tb.combo:0);
+    const ok=cb.c==='sameEl'?a.el===m.el:cb.c==='kind'?(a.c.kind||'hero')===(m.c.kind||'hero'):RND()<.45+(m.tb?m.tb.combo:0);
     if(!ok) continue;
     m.comboUsed=true; n++;
     comboBanner(n);
@@ -3716,6 +3803,7 @@ function checkEnd(){
 }
 function endBattle(win){
   const b=B; B=null;
+  if(b.pvp){ clearInterval(b.tmr&&b.tmr.id); b.pvp.done=true; ROOM=null }
   let html='';
   if(win){
     S.wins++;
@@ -3811,26 +3899,163 @@ function sfxParticles(col,ro,phase){
 function sfxStop(){SP.on=false;SP.ps=[];const c=$('#sfxC');c.getContext('2d').clearRect(0,0,c.width,c.height)}
 
 renderRecent();
-// ===== 近くの人と対戦（QR） =====
+// ===================================================================
+// サーバー（封印台帳・通信対戦）
+// ===================================================================
+const API='https://barcode-bravers-api.shiko-games.workers.dev';
+async function api(path,body,ms=8000){
+  const ctl=new AbortController(), tm=setTimeout(()=>ctl.abort(),ms);
+  try{
+    const r=await fetch(API+path,body?{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body),signal:ctl.signal}:{signal:ctl.signal,cache:'no-store'});
+    const j=await r.json(); if(!r.ok) throw new Error(j.error||('HTTP '+r.status)); return j;
+  } finally { clearTimeout(tm) }
+}
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+const pname=()=>(S.pname||'').trim()||'名もなき解放者';
+
+// ---------- 封印台帳：同じバーコードからは、誰が読んでも同じキャラ ----------
+async function claimChar(c){
+  try{ return await api('/claim',{code:c.code,img:c.img||c.type,finder:pname()},2500) }catch(e){ return null }
+}
+function applyClaim(c,r){
+  if(!r||!r.img) return c;
+  if(r.img!==c.img && CATALOG.some(e=>e.id===r.img)){ const n=makeChar(c.code,{img:r.img}); n.t=c.t; c=n }
+  c.finder=r.finder; c.foundAt=r.at; c.first=!!r.first; c.claimed=1; if(r.total) S.claimTotal=r.total;
+  return c;
+}
+function finderHTML(c){
+  if(!c.finder) return '';
+  const d=c.foundAt?new Date(c.foundAt).toLocaleDateString('ja-JP'):'';
+  return `<div class="finder">${c.first?'👑 <b>あなたが世界で最初にこの封印を解いた！</b>':`第一発見者：<b>${esc(c.finder)}</b>`}<small>${d}</small></div>`;
+}
+const esc=t=>String(t).replace(/[&<>"]/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'})[m]);
+// すでに持っているキャラも台帳に登録しておく（最初の人の結果を守るため）
+(async function backfill(){
+  await sleep(4000);
+  const todo=S.chars.filter(c=>!c.claimed).slice(0,60);
+  for(const c of todo){
+    const r=await claimChar(c); if(!r) return;
+    c.claimed=1; if(!c.finder){c.finder=r.finder;c.foundAt=r.at;c.first=r.img===(c.img||c.type)&&r.finder===pname()} if(r.total) S.claimTotal=r.total;
+    save(); await sleep(250);
+  }
+})();
+
+// ---------- 通信対戦：部屋を作る／QRで入る ----------
+let ROOM=null;
+function myTeam(){
+  fixParty(); save();
+  const mine=S.party.map(code=>S.chars.find(c=>c.code===code)).filter(Boolean);
+  const party=mine.map(c=>{const o=Object.assign({},c);delete o._sk;delete o._gr;return o});
+  return {mine, me:{name:(S.pname||'ブレイバー').slice(0,12), tlv:S.tlv||0, party}};
+}
+function roomModal(html){ $('#modalIn').innerHTML=html; $('#modal').classList.add('on') }
+async function createRoom(){
+  const {mine,me}=myTeam(); if(!mine.length){toast('先にパーティーを組んでください');return}
+  roomModal(`<div class="box" style="text-align:center"><div class="dots">対戦部屋を作っています</div></div>`);
+  let r; try{ r=await api('/room',{host:me}) }catch(e){ roomModal(`<div class="box">部屋を作れませんでした（${esc(e.message)}）<br>電波の良いところでもう一度試してください。</div><button class="btn sub" onclick="closeModal()">閉じる</button>`); return }
+  const room=ROOM={code:r.code, seed:r.seed, host:true, me, mine, stop:false};
+  const q=qrcode(0,'M'); q.addData('BBR|'+r.code); q.make();
+  roomModal(`<div class="box" style="text-align:center">
+     <div style="font-weight:900;font-size:18px">対戦部屋 <span class="rcode">${r.code}</span></div>
+     <div class="muted">相手に「相手のQRを読む」でこのQRを読んでもらおう</div>
+     <div class="qrw">${q.createSvgTag({cellSize:6,margin:3,scalable:true})}</div>
+     <div class="dots" id="roomWait">相手を待っています</div>
+     <div class="muted" style="margin-top:4px">読み取りが難しいときは、相手に部屋番号 <b>${r.code}</b> を入力してもらってもOK</div></div>
+     <button class="btn sub" id="bRoomX">やめる</button>`);
+  $('#bRoomX').onclick=()=>{room.stop=true;ROOM=null;closeModal()};
+  const t0=Date.now();
+  while(!room.stop&&Date.now()-t0<15*60000){
+    await sleep(1200); if(room.stop) return;
+    let g=null; try{ g=await api('/room/'+r.code) }catch(e){}
+    if(g&&g.guest){
+      $('#roomWait').textContent=`${g.guest.name} が入室！`;
+      for(let k=0;k<5;k++){ try{ await api(`/room/${r.code}/act`,{seq:0,data:{go:1}}); break }catch(e){ await sleep(800) } }
+      closeModal(); return startPvP(room,g.guest);
+    }
+  }
+  if(!room.stop){ ROOM=null; roomModal(`<div class="box">時間切れになりました。もう一度部屋を作ってください。</div><button class="btn sub" onclick="closeModal()">閉じる</button>`) }
+}
+async function joinRoom(code){
+  code=String(code||'').toUpperCase().replace(/[^A-Z0-9]/g,'');
+  if(code.length!==6){toast('部屋番号は6文字です');return}
+  const {mine,me}=myTeam(); if(!mine.length){toast('先にパーティーを組んでください');go('party');return}
+  go('battle');
+  roomModal(`<div class="box" style="text-align:center"><div class="dots">部屋 ${code} に接続しています</div></div>`);
+  let r; try{ r=await api(`/room/${code}/join`,{guest:me}) }catch(e){ roomModal(`<div class="box">入れませんでした：${esc(e.message)}</div><button class="btn sub" onclick="closeModal()">閉じる</button>`); return }
+  const room=ROOM={code, seed:r.seed, host:false, me, mine};
+  const t0=Date.now();
+  while(Date.now()-t0<30000){
+    try{ const a=await api(`/room/${code}/acts?since=0`); if(a.acts.some(x=>x.seq===0)){ closeModal(); return startPvP(room,r.host) } }catch(e){}
+    await sleep(700);
+  }
+  ROOM=null; roomModal(`<div class="box">相手の応答がありませんでした。</div><button class="btn sub" onclick="closeModal()">閉じる</button>`);
+}
+function startPvP(room,opp){
+  const es=(opp.party||[]).slice(0,9).map(o=>Object.assign({},o));
+  if(!es.length){toast('相手のパーティーが空でした');return}
+  go('battle');
+  startBattle(es,'pvp',opp.tlv||0,opp.name||'相手',{pvp:{code:room.code,seed:room.seed,host:room.host,me:room.me,mine:room.mine,opp}});
+}
+// 行動の送受信（両方の端末が同じ順番で同じ行動を処理する）
+function unitRef(t){ if(!t||!B) return null; const mine=B.pvp.host?'H':'G'; return {r:t.side==='a'?mine:(mine==='H'?'G':'H'), i:t.i} }
+function refUnit(ref){ if(!ref||!B) return null; const mine=B.pvp.host?'H':'G'; return (ref.r===mine?B.allies:B.enemies).find(x=>x.i===ref.i)||null }
+async function sendAct(data){
+  const pv=B.pvp, seq=B.seq++;
+  for(let k=0;k<8&&!pv.done;k++){ try{ await api(`/room/${pv.code}/act`,{seq,data}); return }catch(e){ await sleep(700+k*400) } }
+}
+async function recvAct(){
+  const pv=B.pvp, seq=B.seq, t0=Date.now();
+  while(B&&B.pvp===pv&&!pv.done){
+    if(B.inbox[seq]){ const d=B.inbox[seq]; delete B.inbox[seq]; B.seq++; return d }
+    try{ const a=await api(`/room/${pv.code}/acts?since=${seq}`,null,6000); for(const x of a.acts) if(x.seq>=seq&&B) B.inbox[x.seq]=x.data }catch(e){}
+    if(B&&B.inbox[seq]) continue;
+    if(Date.now()-t0>80000) return null;
+    await sleep(800);
+  }
+  return null;
+}
+function pvpLost(){ toast('相手との通信が切れました'); log('<b>相手との通信が切れたため、あなたの勝ちです</b>'); endBattle(true) }
+
+// ---------- 対戦前の演出 ----------
+async function vsIntro(myL,me,opL,op){
+  const el=$('#vsi'), pw=t=>(t.party||[]).reduce((a,c)=>a+power(c),0).toLocaleString();
+  el.innerHTML=`<div class="vsbg"></div>
+    <div class="vsp top" style="--c:${T(opL).col}"><div class="pic">${imgTag(opL)}</div><div class="who"><small>CHALLENGER</small><b>${esc(op.name||'相手')}</b><span>チームLv ${op.tlv||0} ／ 戦力 ${pw(op)}</span></div></div>
+    <div class="vsp bot" style="--c:${T(myL).col}"><div class="pic">${imgTag(myL)}</div><div class="who"><small>YOU</small><b>${esc(me.name)}</b><span>チームLv ${me.tlv||0} ／ 戦力 ${pw(me)}</span></div></div>
+    <div class="vsx">VS</div><div class="vsc" id="vsc"></div>`;
+  el.className='on'; if(navigator.vibrate) navigator.vibrate(40);
+  const c=$('#vsc'); const say=async(t,cls,ms)=>{c.className='vsc';void c.offsetWidth;c.textContent=t;c.className='vsc go '+cls;await sleep(ms)};
+  await sleep(1900); el.classList.add('p2');
+  await say('READY','rd',1100);
+  for(const n of ['3','2','1']){ beep(); await say(n,'n',700) }
+  if(navigator.vibrate) navigator.vibrate([80,40,160]);
+  await say('FIGHT!','ft',900);
+  el.className=''; el.innerHTML='';
+}
+
+// ===== 近くの人と対戦 =====
 (function(){
   const n=$('#pName'); n.value=S.pname||''; n.onchange=()=>{S.pname=n.value.trim().slice(0,12);save()};
+  $('#bRoom').onclick=createRoom;
+  $('#bReadQR').onclick=()=>{ go('scan'); window.__qrMode=true; $('#bCam').click(); setTimeout(()=>{$('#scanMsg').innerHTML='相手の<b>対戦QR</b>を枠の中に入れてください'},200) };
+  $('#bRoomIn').onclick=()=>{const v=$('#iRoom').value;$('#iRoom').value='';joinRoom(v)};
   $('#bMyQR').onclick=()=>{
     fixParty(); const ps=S.party.map(c=>S.chars.find(x=>x.code===c)).filter(Boolean);
     if(!ps.length){toast('先にパーティーを組んでください');return}
     const name=(S.pname||'ブレイバー').replace(/[|,]/g,'');
     const data='BB1|'+encodeURIComponent(name)+'|'+(S.tlv||0)+'|'+ps.map(c=>`${c.code}.${c.lv}.${c.img||''}`).join(',');
     const q=qrcode(0,'M'); q.addData(data); q.make();
-    $('#modalIn').innerHTML=`<div class="box" style="text-align:center"><div style="font-weight:900;font-size:18px">${name} の対戦QR</div>
-      <div class="muted">相手に「相手のQRを読む」で読み取ってもらおう</div>
+    $('#modalIn').innerHTML=`<div class="box" style="text-align:center"><div style="font-weight:900;font-size:18px">${esc(name)} のパーティーQR</div>
+      <div class="muted">通信なしで、相手の端末があなたのパーティー（AI操作）と戦えます</div>
       <div class="qrw">${q.createSvgTag({cellSize:6,margin:3,scalable:true})}</div>
       <div class="muted">チームLv ${S.tlv||0} ／ ${ps.length}人 ／ 戦力 ${ps.reduce((a,c)=>a+power(c),0).toLocaleString()}</div></div>
       <button class="btn sub" onclick="closeModal()">閉じる</button>`;
     $('#modal').classList.add('on');
   };
-  $('#bReadQR').onclick=()=>{ go('scan'); window.__qrMode=true; $('#bCam').click(); setTimeout(()=>{$('#scanMsg').innerHTML='相手の<b>対戦QR</b>を枠の中に入れてください'},200) };
 })();
 function handleCode(t){
   t=String(t||'').trim();
+  if(t.startsWith('BBR|')){ window.__qrMode=false; return joinRoom(t.slice(4)) }
   if(t.startsWith('BB1|')) return startVsQR(t);
   if(window.__qrMode&&!/^\d{6,}$/.test(t)){window.__qrMode=false;toast('ゲームの対戦QRではありません');return}
   window.__qrMode=false; summon(t);
