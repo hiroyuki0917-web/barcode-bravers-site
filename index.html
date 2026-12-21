@@ -2983,7 +2983,7 @@ var qrcode = function() {
 </script>
 <script>
 /*__DATA__*/
-window.VO=["title"];
+window.VO=["awaken", "boss", "catch", "combo", "crit", "fight", "first", "ko", "leader", "levelup", "lose", "newchar", "one", "ready", "skill", "sr", "ssr", "start", "three", "title", "two", "ult", "unseal", "ur", "vs", "weak", "win", "yourturn"];
 // ===================================================================
 // サウンド：効果音（WebAudioでその場で合成）とボイス（Geminiで生成した ui/vo/*.mp3）
 // ===================================================================
@@ -4284,7 +4284,7 @@ function endBattle(win){
   save();
   banner(win?'VICTORY!':'DEFEAT…',win?'win':'lose',1500,()=>{ sfx(win?'win':'lose'); voice(win?'win':'lose'); if(win) confetti() });
   setTimeout(()=>{
-    if(html.includes('レベルアップ')) sfx('levelup');
+    if(html.includes('レベルアップ')){ sfx('levelup'); if(win) setTimeout(()=>voice('levelup'),900) }
     $('#modalIn').innerHTML=`<div class="rpanel ${win?'win':'lose'}">`+html+`</div><button class="btn rrow" id="bEnd">OK</button>${win&&b.mode==='tower'?'<button class="btn red" id="bNext">続けて次の階へ</button>':''}`;
     $('#modal').classList.add('on'); countUp($('#modalIn'));
     $('#bEnd').onclick=()=>{closeModal();$('#battle').classList.remove('on');go('battle')};
@@ -4652,7 +4652,7 @@ document.addEventListener('click',e=>{ if(e.target.closest('.btn,nav button,.hb'
     requestAnimationFrame(loop)})(0);
   // スタート音（端末が許す場合のみ）
   function chime(){try{const A=new (window.AudioContext||window.webkitAudioContext)();[523,659,784,1047].forEach((f,i)=>{const o=A.createOscillator(),v=A.createGain();o.type='triangle';o.frequency.value=f;v.gain.setValueAtTime(0,A.currentTime+i*.07);v.gain.linearRampToValueAtTime(.12,A.currentTime+i*.07+.02);v.gain.exponentialRampToValueAtTime(.001,A.currentTime+i*.07+.6);o.connect(v);v.connect(A.destination);o.start(A.currentTime+i*.07);o.stop(A.currentTime+i*.07+.7)})}catch(e){}}
-  t.onclick=()=>{ if(SND.on){ sfx('start'); voiceSoon('title',120) } else chime(); setTimeout(()=>{ if(!S.seenHelp){ S.seenHelp=1; save(); showHelp(0) } },900); const f=$('#flash'); f.classList.remove('go'); void f.offsetWidth; f.classList.add('go'); t.classList.add('out'); setTimeout(()=>{run=false;t.style.display='none'},700); };
+  t.onclick=()=>{ if(SND.on){ sfx('start'); voiceSoon('title',120); voiceSoon('catch',2100) } else chime(); setTimeout(()=>{ if(!S.seenHelp){ S.seenHelp=1; save(); showHelp(0) } },900); const f=$('#flash'); f.classList.remove('go'); void f.offsetWidth; f.classList.add('go'); t.classList.add('out'); setTimeout(()=>{run=false;t.style.display='none'},700); };
 })();
 
 // 初期表示
