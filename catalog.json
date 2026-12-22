@@ -16108,5 +16108,535 @@
   "gender": "女",
   "motif": "スノードームの杖を持つ氷の魔導士の少女。水色のケープ。好奇心いっぱい",
   "added": "2026-12-22"
+ },
+ {
+  "id": "volt_202",
+  "type": "volt",
+  "tier": "UR",
+  "kind": "monster",
+  "name": "ライジン・サンダーバード",
+  "gender": "",
+  "motif": "雷雲をまとう巨大な神鳥。黄金の羽、尾は稲妻",
+  "added": "2026-12-23"
+ },
+ {
+  "id": "gale_202",
+  "type": "gale",
+  "tier": "UR",
+  "kind": "monster",
+  "name": "フウジン・テンペストウルフ",
+  "gender": "",
+  "motif": "翡翠色の毛並みの巨大な神狼。竜巻をまとい、首に風袋",
+  "added": "2026-12-23"
+ },
+ {
+  "id": "terra_201",
+  "type": "terra",
+  "tier": "UR",
+  "kind": "hero",
+  "name": "グランデ・オーバーロード",
+  "gender": "男",
+  "motif": "金の大地の皇帝。黄金の巨大斧と岩山のような重鎧、マントは砂金",
+  "added": "2026-12-23"
+ },
+ {
+  "id": "noctis_199",
+  "type": "noctis",
+  "tier": "UR",
+  "kind": "monster",
+  "name": "ニーズヘッグ・オブシディアン",
+  "gender": "",
+  "motif": "黒曜石の鱗を持つ三つ首の冥竜。紫の炎を吐き、翼に星空",
+  "added": "2026-12-23"
+ },
+ {
+  "id": "aqua_203",
+  "type": "aqua",
+  "tier": "UR",
+  "kind": "hero",
+  "name": "リヴァイアス・オーシャンロード",
+  "gender": "男",
+  "motif": "深海の王冠と三叉の杖を持つ海王の青年。真珠と珊瑚の鎧、背後に大渦",
+  "added": "2026-12-23"
+ },
+ {
+  "id": "lumina_201",
+  "type": "lumina",
+  "tier": "UR",
+  "kind": "hero",
+  "name": "セラフィナ・ルクスエンジェル",
+  "gender": "女",
+  "motif": "六枚の白金の翼を持つ大天使の聖女。光の大鐘を掲げる",
+  "role": "buff",
+  "added": "2026-12-23"
+ },
+ {
+  "id": "blaze_205",
+  "type": "blaze",
+  "tier": "UR",
+  "kind": "hero",
+  "name": "カグラ・ホムラヒメ",
+  "gender": "女",
+  "motif": "炎の天女の舞姫。燃える羽衣と大きな金の扇、背に炎の光輪。花火がモチーフ",
+  "role": "buff",
+  "added": "2026-12-23"
+ },
+ {
+  "id": "mecha_199",
+  "type": "mecha",
+  "tier": "UR",
+  "kind": "monster",
+  "name": "オメガ・マキナドラグーン",
+  "gender": "",
+  "motif": "巨大な機械の竜神。銀の装甲とシアンの光るジェットの翼、胸に回転する炉心",
+  "added": "2026-12-23"
+ },
+ {
+  "id": "lumina_202",
+  "type": "lumina",
+  "tier": "SSR",
+  "kind": "hero",
+  "name": "アポロ・サンプリースト",
+  "gender": "男",
+  "motif": "太陽の円盤の杖を持つ光の大神官。白と金の法衣",
+  "added": "2026-12-23"
+ },
+ {
+  "id": "aqua_204",
+  "type": "aqua",
+  "tier": "SSR",
+  "kind": "monster",
+  "name": "クラーケン・アビス",
+  "gender": "",
+  "motif": "巨大な青い大ダコの海魔。触手に船の錨",
+  "added": "2026-12-23"
+ },
+ {
+  "id": "blaze_206",
+  "type": "blaze",
+  "tier": "SSR",
+  "kind": "hero",
+  "name": "ガルド・フレイムブレイカー",
+  "gender": "男",
+  "motif": "溶岩の大剣を担ぐ大柄な炎の剣豪。肩に火山岩の装甲",
+  "added": "2026-12-23"
+ },
+ {
+  "id": "terra_202",
+  "type": "terra",
+  "tier": "SSR",
+  "kind": "hero",
+  "name": "ガイア・マザーオーク",
+  "gender": "女",
+  "motif": "大樹の杖を持つ大地の母なる女騎士。樫の葉の金の鎧",
+  "role": "buff",
+  "added": "2026-12-23"
+ },
+ {
+  "id": "gale_203",
+  "type": "gale",
+  "tier": "SSR",
+  "kind": "hero",
+  "name": "ハヤテ・カザキリ",
+  "gender": "男",
+  "motif": "風車の手裏剣を投げる忍者の青年。緑の忍装束",
+  "added": "2026-12-23"
+ },
+ {
+  "id": "mecha_200",
+  "type": "mecha",
+  "tier": "SSR",
+  "kind": "hero",
+  "name": "ギア・バーンハート",
+  "gender": "男",
+  "motif": "蒸気機関の腕を持つスチームパンクの機巧兵。歯車のゴーグル",
+  "added": "2026-12-23"
+ },
+ {
+  "id": "mecha_201",
+  "type": "mecha",
+  "tier": "SSR",
+  "kind": "hero",
+  "name": "アイギス・ホロギア",
+  "gender": "女",
+  "motif": "ホログラムの盾を展開する機巧の守護姫。スマートウォッチがモチーフの腕甲",
+  "role": "buff",
+  "added": "2026-12-23"
+ },
+ {
+  "id": "gale_204",
+  "type": "gale",
+  "tier": "SSR",
+  "kind": "monster",
+  "name": "グリフォン・ストームクロウ",
+  "gender": "",
+  "motif": "鷲の頭とライオンの体の風の幻獣。翼で旋風",
+  "added": "2026-12-23"
+ },
+ {
+  "id": "noctis_200",
+  "type": "noctis",
+  "tier": "SSR",
+  "kind": "hero",
+  "name": "クロウ・ナイトレイヴン",
+  "gender": "男",
+  "motif": "カラスの羽のマントと双短剣の暗殺者",
+  "added": "2026-12-23"
+ },
+ {
+  "id": "aqua_205",
+  "type": "aqua",
+  "tier": "SSR",
+  "kind": "hero",
+  "name": "ネプト・アクアリウム",
+  "gender": "男",
+  "motif": "水槽を背負った海洋学者の魔導士。泳ぐ魚の群れを操る",
+  "added": "2026-12-23"
+ },
+ {
+  "id": "gale_205",
+  "type": "gale",
+  "tier": "SSR",
+  "kind": "hero",
+  "name": "ソラ・スカイダンサー",
+  "gender": "女",
+  "motif": "パラグライダーをモチーフにした翼のケープの弓使いの少女",
+  "added": "2026-12-23"
+ },
+ {
+  "id": "volt_203",
+  "type": "volt",
+  "tier": "SSR",
+  "kind": "hero",
+  "name": "ライカ・ボルテージ",
+  "gender": "女",
+  "motif": "ボクシンググローブにコイルが巻かれた雷拳の女王者。チャンピオンベルト風の金の帯",
+  "added": "2026-12-23"
+ },
+ {
+  "id": "blaze_207",
+  "type": "blaze",
+  "tier": "SSR",
+  "kind": "monster",
+  "name": "イフリート・ボルケーノ",
+  "gender": "",
+  "motif": "溶岩の体を持つ炎の魔人。腕組みして見下ろす",
+  "added": "2026-12-23"
+ },
+ {
+  "id": "volt_204",
+  "type": "volt",
+  "tier": "SSR",
+  "kind": "hero",
+  "name": "ジン・ライトニングフィスト",
+  "gender": "男",
+  "motif": "雷をまとうカンフーの青年拳士。中華風の黄色い道着、ヌンチャク",
+  "added": "2026-12-23"
+ },
+ {
+  "id": "mecha_202",
+  "type": "mecha",
+  "tier": "SSR",
+  "kind": "monster",
+  "name": "タイタン・ガードロイド",
+  "gender": "",
+  "motif": "巨大な警備ロボットの魔物。銀の装甲と赤い単眼",
+  "added": "2026-12-23"
+ },
+ {
+  "id": "terra_203",
+  "type": "terra",
+  "tier": "SSR",
+  "kind": "hero",
+  "name": "ボルグ・アイアンロック",
+  "gender": "男",
+  "motif": "岩の大盾を構えるドワーフ風の老騎士。金の髭",
+  "added": "2026-12-23"
+ },
+ {
+  "id": "noctis_201",
+  "type": "noctis",
+  "tier": "SSR",
+  "kind": "monster",
+  "name": "ナイトメア・キマイラ",
+  "gender": "",
+  "motif": "獅子・蛇・山羊の頭を持つ闇の合成獣。紫の瘴気",
+  "added": "2026-12-23"
+ },
+ {
+  "id": "volt_205",
+  "type": "volt",
+  "tier": "SSR",
+  "kind": "monster",
+  "name": "ボルテックス・ライガー",
+  "gender": "",
+  "motif": "稲妻の縞模様の巨大な雷虎",
+  "added": "2026-12-23"
+ },
+ {
+  "id": "blaze_208",
+  "type": "blaze",
+  "tier": "SSR",
+  "kind": "hero",
+  "name": "ベニ・カエンジシ",
+  "gender": "女",
+  "motif": "獅子舞をモチーフにした炎の槍使いの少女。赤い獅子の頭飾り",
+  "role": "buff",
+  "added": "2026-12-23"
+ },
+ {
+  "id": "lumina_203",
+  "type": "lumina",
+  "tier": "SSR",
+  "kind": "hero",
+  "name": "マリエル・カンパネラ",
+  "gender": "女",
+  "motif": "金のハンドベルを鳴らす聖歌隊の指揮者の少女",
+  "role": "buff",
+  "added": "2026-12-23"
+ },
+ {
+  "id": "terra_204",
+  "type": "terra",
+  "tier": "SSR",
+  "kind": "monster",
+  "name": "ギガロック・トータス",
+  "gender": "",
+  "motif": "背中に金鉱の山を背負った巨大な亀。バーコード模様の亀裂から金色の光",
+  "added": "2026-12-23"
+ },
+ {
+  "id": "aqua_206",
+  "type": "aqua",
+  "tier": "SSR",
+  "kind": "hero",
+  "name": "ミズハ・ナギサ",
+  "gender": "女",
+  "motif": "巫女装束の水の魔導士。水晶の鈴と水の龍を従える",
+  "added": "2026-12-23"
+ },
+ {
+  "id": "volt_206",
+  "type": "volt",
+  "tier": "SSR",
+  "kind": "hero",
+  "name": "エレキ・ディーヴァ",
+  "gender": "女",
+  "motif": "エレキギターを鳴らす雷のロック歌姫",
+  "role": "buff",
+  "added": "2026-12-23"
+ },
+ {
+  "id": "gale_206",
+  "type": "gale",
+  "tier": "SSR",
+  "kind": "hero",
+  "name": "シルフィード・アローウィング",
+  "gender": "男",
+  "motif": "鷹の翼の弓を持つ風の射手の貴公子。緑のロングコート",
+  "added": "2026-12-23"
+ },
+ {
+  "id": "lumina_204",
+  "type": "lumina",
+  "tier": "SSR",
+  "kind": "monster",
+  "name": "ルミナス・ユニコーンロード",
+  "gender": "",
+  "motif": "金のたてがみの巨大な聖なる一角獣。光の翼",
+  "added": "2026-12-23"
+ },
+ {
+  "id": "noctis_202",
+  "type": "noctis",
+  "tier": "SSR",
+  "kind": "hero",
+  "name": "リリス・ムーンシャドウ",
+  "gender": "女",
+  "motif": "三日月の鎌を持つ夜の魔女。蝙蝠の髪飾り",
+  "added": "2026-12-23"
+ },
+ {
+  "id": "lumina_205",
+  "type": "lumina",
+  "tier": "SR",
+  "kind": "monster",
+  "name": "ペガサス・ホワイトウィング",
+  "gender": "",
+  "motif": "白金の翼の天馬",
+  "added": "2026-12-23"
+ },
+ {
+  "id": "noctis_203",
+  "type": "noctis",
+  "tier": "SR",
+  "kind": "hero",
+  "name": "ヴラド・ブラッドムーン",
+  "gender": "男",
+  "motif": "老紳士の吸血鬼の伯爵。ステッキに仕込み剣",
+  "added": "2026-12-23"
+ },
+ {
+  "id": "aqua_207",
+  "type": "aqua",
+  "tier": "R",
+  "kind": "hero",
+  "name": "ジョウロ・ガーデナー",
+  "gender": "男",
+  "motif": "じょうろの杖を持つ庭師の老人",
+  "added": "2026-12-23"
+ },
+ {
+  "id": "terra_205",
+  "type": "terra",
+  "tier": "SR",
+  "kind": "hero",
+  "name": "クルミ・ナッツガード",
+  "gender": "女",
+  "motif": "クルミの殻の盾と木槌を持つリスの獣人の少女騎士",
+  "added": "2026-12-23"
+ },
+ {
+  "id": "terra_206",
+  "type": "terra",
+  "tier": "SR",
+  "kind": "monster",
+  "name": "ゴーレム・ブリックス",
+  "gender": "",
+  "motif": "レンガで組まれた巨大なゴーレム。金の目",
+  "added": "2026-12-23"
+ },
+ {
+  "id": "lumina_206",
+  "type": "lumina",
+  "tier": "R",
+  "kind": "monster",
+  "name": "カガミ・ルミナリア",
+  "gender": "",
+  "motif": "鏡から抜け出た光の精霊",
+  "added": "2026-12-23"
+ },
+ {
+  "id": "mecha_203",
+  "type": "mecha",
+  "tier": "SR",
+  "kind": "hero",
+  "name": "ミオ・ドローンオペレーター",
+  "gender": "女",
+  "motif": "小型ドローンを従える少女オペレーター。ヘッドセット",
+  "role": "buff",
+  "added": "2026-12-23"
+ },
+ {
+  "id": "terra_207",
+  "type": "terra",
+  "tier": "SR",
+  "kind": "monster",
+  "name": "マンドラゴラ・キング",
+  "gender": "",
+  "motif": "巨大な根っこの魔物の王。金の王冠",
+  "added": "2026-12-23"
+ },
+ {
+  "id": "gale_207",
+  "type": "gale",
+  "tier": "R",
+  "kind": "hero",
+  "name": "ヨシノ・サクラアロー",
+  "gender": "女",
+  "motif": "桜の枝の弓を持つ和装の少女",
+  "added": "2026-12-23"
+ },
+ {
+  "id": "gale_208",
+  "type": "gale",
+  "tier": "SR",
+  "kind": "hero",
+  "name": "フェザー・リーフ",
+  "gender": "女",
+  "motif": "葉っぱの弓と鳥の羽の帽子のエルフの狩人",
+  "added": "2026-12-23"
+ },
+ {
+  "id": "lumina_207",
+  "type": "lumina",
+  "tier": "SR",
+  "kind": "hero",
+  "name": "オルガ・パイプオルガン",
+  "gender": "女",
+  "motif": "背中にパイプオルガンを背負う聖楽師の大人の女性",
+  "role": "buff",
+  "added": "2026-12-23"
+ },
+ {
+  "id": "blaze_209",
+  "type": "blaze",
+  "tier": "R",
+  "kind": "hero",
+  "name": "カエン・マッチボーイ",
+  "gender": "男",
+  "motif": "マッチ棒の剣を持つ少年剣士",
+  "added": "2026-12-23"
+ },
+ {
+  "id": "lumina_208",
+  "type": "lumina",
+  "tier": "SR",
+  "kind": "hero",
+  "name": "ホーリー・ナース",
+  "gender": "女",
+  "motif": "白衣の天使のような回復役の看護師。巨大な注射器型の杖",
+  "added": "2026-12-23"
+ },
+ {
+  "id": "lumina_209",
+  "type": "lumina",
+  "tier": "SR",
+  "kind": "hero",
+  "name": "ノエル・キャンドルライト",
+  "gender": "女",
+  "motif": "ろうそくの燭台の杖を持つシスター",
+  "role": "buff",
+  "added": "2026-12-23"
+ },
+ {
+  "id": "noctis_204",
+  "type": "noctis",
+  "tier": "R",
+  "kind": "monster",
+  "name": "パンプキン・ナイトメア",
+  "gender": "",
+  "motif": "紫の炎が灯る巨大カボチャの魔物",
+  "added": "2026-12-23"
+ },
+ {
+  "id": "aqua_208",
+  "type": "aqua",
+  "tier": "SR",
+  "kind": "monster",
+  "name": "シーサーペント・ブルー",
+  "gender": "",
+  "motif": "青い鱗の大海蛇",
+  "added": "2026-12-23"
+ },
+ {
+  "id": "aqua_209",
+  "type": "aqua",
+  "tier": "SR",
+  "kind": "monster",
+  "name": "ミミック・ウォーターサーバー",
+  "gender": "",
+  "motif": "ウォーターサーバーが化けた怪物。タンクに牙",
+  "added": "2026-12-23"
+ },
+ {
+  "id": "aqua_210",
+  "type": "aqua",
+  "tier": "R",
+  "kind": "monster",
+  "name": "ケルピー・ポンド",
+  "gender": "",
+  "motif": "池に棲む水の馬の魔物",
+  "added": "2026-12-23"
  }
 ]

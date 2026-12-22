@@ -612,16 +612,11 @@ header .coins{font-size:11px;white-space:nowrap;overflow:hidden;text-overflow:el
     <div class="meter"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
   </div>
   <button class="btn scanbtn" id="bCam"><span class="ic">◉</span> 封印をスキャン</button>
-  <div class="row2"><button class="btn sub" id="bPhoto">🖼 写真から解放</button><button class="btn sub" id="bKey">⌨ 番号を入力</button></div>
+  <button class="btn sub" id="bPhoto">📷 撮影して解放（読み取りにくいとき）</button>
   <input type="file" id="fPhoto" accept="image/*" capture="environment" hidden>
-  <div class="box" id="keyBox" style="display:none">
-    <div class="muted" style="margin-bottom:6px">番号を入力（JAN 8桁・13桁など）</div>
-    <input class="code" id="iCode" inputmode="numeric" maxlength="14" placeholder="4901234567894">
-    <button class="btn sub" id="bManual">封印を解放する</button>
-  </div>
   <div class="muted" id="scanMsg" style="text-align:center"></div>
   <div id="recent"></div>
-  <div class="hero" id="hero"><div class="t">バーコードの封印を解放せよ<br><span style="font-size:13px">身の回りのバーコードからブレイバーを召喚</span><small>お菓子・飲み物・本・日用品…同じ番号からは必ず同じキャラ</small><span class="new" id="heroNew"></span></div></div>
+  <div class="hero" id="hero"><div class="t">バーコードの封印を解放せよ<br><span style="font-size:13px">身の回りのバーコードからブレイバーを召喚</span><small>お菓子・飲み物・本・日用品…同じバーコードからは必ず同じキャラ</small><span class="new" id="heroNew"></span></div></div>
 </section>
 
 <!-- BOX -->
@@ -3335,7 +3330,6 @@ async function summon(raw){
   countUp($('#modalIn'));
   voiceSoon(({UR:'ur',SSR:'ssr',SR:'sr'})[c.rar]||'newchar',250);
 }
-$('#bManual').onclick=()=>{summon($('#iCode').value);$('#iCode').value=''};
 
 // ===== カメラ読取（強化版：ZXing-C++ WASM ＋ 高解像度カメラ ＋ 枠内だけを読む） =====
 let stream=null, track=null, scanBusy=false, scanOn=false, scanN=0, lastHit='', hitCount=0;
@@ -3424,7 +3418,7 @@ $('#bCam').onclick=async()=>{
     if(caps.zoom) setZoom(Math.min(caps.zoom.max,2));
     if(!bdet&&!await zxOk) throw new Error('読み取り機能を読み込めませんでした（ネット接続を確認）');
     scanOn=true; scanN=0; hitCount=0; lastHit=''; scanLoop();
-  }catch(e){ stopCam(); $('#scanMsg').textContent='カメラを使えません：'+(e.message||e)+'　→「写真から解放」か番号入力をお使いください'; }
+  }catch(e){ stopCam(); $('#scanMsg').textContent='カメラを使えません：'+(e.message||e)+'　→ 設定でカメラを許可するか、「撮影して解放」をお使いください'; }
 };
 $('#bZoom').onclick=e=>{e.stopPropagation();const c=track&&track.getCapabilities?track.getCapabilities():{};if(!c.zoom)return;const z=+($('#bZoom').dataset.z||1);setZoom(z>=Math.min(c.zoom.max,3)-.1?Math.max(1,c.zoom.min):z+1)};
 let torchOn=false;
@@ -4341,7 +4335,6 @@ function endBattle(win){
     if(tk) tk.textContent=s.replace(/(.{4})/g,'$1 ');
     if(ck){const d=new Date();ck.textContent=d.toTimeString().slice(0,8)}
   },120);
-  $('#bKey').onclick=()=>{const b=$('#keyBox');b.style.display=b.style.display==='none'?'block':'none';if(b.style.display==='block')$('#iCode').focus()};
 })();
 function setScanState(t,live){const e=$('#scanState');if(e)e.textContent=t;$('#scanner').classList.toggle('live',!!live)}
 function renderRecent(){
