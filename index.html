@@ -546,6 +546,42 @@ header .coins{font-size:11px;white-space:nowrap;overflow:hidden;text-overflow:el
 .rolebf{display:inline-block;font-size:11.5px;font-weight:800;color:#2a1a00;background:linear-gradient(90deg,#ffd25a,#ff9d4f);border-radius:6px;padding:2px 8px;margin:0 0 6px}
 .bfi{position:absolute;left:1px;top:15px;z-index:2;font-size:7.5px;font-weight:900;padding:0 3px;border-radius:3px;background:linear-gradient(90deg,#ffd25a,#ff9d4f);color:#2a1a00}
 .ptag.tb{background:#ffd25a;color:#2a1a00;box-shadow:0 0 10px #ffb000}
+
+/* 第一発見者（大きく） */
+.finder{margin:0 0 8px;padding:9px 12px 8px;border-radius:12px;background:linear-gradient(135deg,#2a3355,#141a33);border:1.5px solid #6a7ab8;text-align:center;font-size:13px;position:relative}
+.finder .fl{display:block;font-size:11px;letter-spacing:.12em;color:#a8b8ff;font-weight:800}
+.finder b{display:block;font-size:22px;line-height:1.3;font-weight:900;color:#fff;word-break:break-all}
+.finder small{display:block;float:none;margin-top:1px;color:var(--sub);font-size:11px}
+.finder em{display:block;font-style:normal;font-size:12px;font-weight:800;color:#3a2000}
+.finder.none{opacity:.7}.finder.none b{font-size:15px;color:var(--sub)}
+.finder.first{background:linear-gradient(135deg,#ffe9a0,#ffb73a 55%,#ff8a3d);border-color:#fff3c0;box-shadow:0 0 18px #ffb000aa;overflow:hidden}
+.finder.first .fl{color:#6a3a00}.finder.first b{color:#2a1400;font-size:24px}.finder.first small{color:#5a3400}
+.finder.first::after{content:'';position:absolute;inset:0;background:linear-gradient(115deg,transparent 35%,#ffffffaa 50%,transparent 65%);transform:translateX(-120%);animation:sweep 2.6s ease-in-out infinite}
+/* 世界初の演出 */
+#fdx{position:fixed;inset:0;z-index:95;background:#05040c;display:flex;align-items:center;justify-content:center;overflow:hidden;animation:fin .2s both}
+#fdx.out{animation:fout .35s forwards}
+@keyframes fout{to{opacity:0}}
+#fdx .fdrays{position:absolute;inset:-60%;background:repeating-conic-gradient(from 0deg,#ffd25a55 0 7deg,transparent 7deg 18deg);animation:srot 9s linear infinite}
+#fdx .fdflash{position:absolute;inset:0;background:#fff;animation:fdfl .6s .05s both}
+@keyframes fdfl{0%{opacity:1}100%{opacity:0}}
+#fdx .fdin{position:relative;text-align:center;padding:20px}
+#fdx .fdcrown{font-size:64px;line-height:1;animation:fdcr .7s .1s cubic-bezier(.2,1.6,.4,1) both;filter:drop-shadow(0 0 16px #ffb000)}
+@keyframes fdcr{from{transform:translateY(-120px) rotate(-30deg);opacity:0}to{transform:none;opacity:1}}
+#fdx .fdstamp{display:inline-block;white-space:nowrap;margin-top:6px;font-size:38px;font-weight:900;font-style:italic;color:#ffe9a0;padding:2px 14px;border:4px solid #ffd25a;border-radius:10px;transform:rotate(-6deg);
+  text-shadow:0 0 14px #ffb000,3px 3px 0 #7a3a00;box-shadow:0 0 24px #ffb000,inset 0 0 14px #ffb00088;animation:fdst .5s .35s cubic-bezier(.2,1.8,.4,1) both}
+@keyframes fdst{from{transform:rotate(-6deg) scale(4);opacity:0}to{transform:rotate(-6deg);opacity:1}}
+#fdx .fdsub{margin-top:12px;font-size:20px;font-weight:900;color:#fff;text-shadow:0 0 10px #ff8a3d;animation:rowin .4s .7s both}
+#fdx .fdpic{width:150px;height:150px;margin:14px auto 8px;border-radius:50%;overflow:hidden;border:4px solid var(--rc);box-shadow:0 0 0 3px #fff,0 0 40px var(--rc);animation:fdpc .6s .8s cubic-bezier(.2,1.5,.4,1) both}
+#fdx .fdpic img{width:100%;height:100%;object-fit:cover}
+@keyframes fdpc{from{transform:scale(0) rotate(-90deg)}to{transform:none}}
+#fdx .fdname{font-size:17px;font-weight:800;color:#fff;animation:rowin .4s 1s both}
+#fdx .fdwho{margin-top:10px;font-size:14px;color:#ffd9a0;animation:rowin .4s 1.15s both}
+#fdx .fdwho b{display:block;font-size:30px;color:#fff;text-shadow:0 0 12px #ffb000;word-break:break-all}
+#fdx .fddate{font-size:12px;color:#c9b88a;animation:rowin .4s 1.3s both}
+#fdx .fdtap{margin-top:16px;font-size:12px;color:#ffffff90;animation:fin .4s 1.8s both, fdbob .8s 2s ease-in-out infinite alternate}
+@keyframes fdbob{to{transform:translateY(-4px)}}
+#fdx .fdc{position:absolute;top:-12px;width:8px;height:12px;border-radius:2px;animation:fdcf 2.6s var(--d) cubic-bezier(.3,.6,.6,1) forwards}
+@keyframes fdcf{0%{transform:translate(0,0) rotate(0)}100%{transform:translate(var(--x),110vh) rotate(720deg)}}
 </style>
 </head>
 <body>
@@ -3257,6 +3293,7 @@ function bigCard(c, withBtns=true){
     <div class="tag">${rankBadge(c,'lg')}<span class="rr2" style="color:${rr.col}">${c.rar}${c.shiny?' ★':''}</span></div><div class="aura a-${c.rar}"></div>
     <div class="bc">▥ ${c.code}</div>
     <div class="info">
+      ${finderHTML(c)}
       <div class="eltr el-${t.el}"><b>${EL[t.el]} ${ELNAME[t.el]}属性の特性「${ELTRAIT[t.el].n}」</b>${ELTRAIT[t.el].d}</div>
       ${isBuff(c)?'<div class="rolebf">🎺 バフキャラ（味方を強くする支援役）</div>':''}
       <div class="ttl">${EL[t.el]} ${ELNAME[t.el]}属性 ／ ${(c.kind&&c.kind!=='hero')?KIND[c.kind]+'（'+t.cls.replace(/^.の/,'')+'型）':t.cls}${c.bonus?' ／ '+c.bonus:''}${c.shiny?' ／ <b style="color:#5affd2">★色違い</b>':''}</div>
@@ -3266,7 +3303,7 @@ function bigCard(c, withBtns=true){
         <div>防御<b>${lvStat(c,'def')}</b></div><div>速さ<b>${lvStat(c,'spd')}</b></div>
         <div>会心<b>${c.st.crt}%</b></div><div>戦力<b>${power(c)}</b></div>
       </div>
-      ${finderHTML(c)}${c.t?`<div class="muted" style="font-size:11px;margin-top:2px">あなたが解放した日時：${fmtDT(c.t)}</div>`:''}
+      ${c.t?`<div class="muted" style="font-size:11px;margin-top:2px">あなたが解放した日時：${fmtDT(c.t)}</div>`:''}
       ${skillHTML(c)}
       ${growthHTML(c)}
       ${E(c)&&E(c).motif?`<div class="muted" style="margin-top:6px">${E(c).motif}</div>`:''}
@@ -3292,10 +3329,11 @@ async function summon(raw){
   if(S.party.length<PMAX&&canJoin(code,S.party)) S.party.push(code);
   save(); hdr();
   await sumP;
+  if(c.first) await firstDiscovery(c);
   $('#modalIn').innerHTML=`<div class="sumrays" style="--rc:${RAR.find(x=>x.r===c.rar).col}"></div><div class="sumttl" style="color:${RAR.find(x=>x.r===c.rar).col}">${c.rar==='UR'?'★★★ 伝説の封印が解かれた ★★★':c.rar==='SSR'?'★ SSR ブレイバー解放！ ★':'新しいブレイバーが目覚めた！'}</div><div class="summon reveal r-${c.rar}" style="--rc:${RAR.find(x=>x.r===c.rar).col}">${bigCard(c)}</div>`;
   $('#modal').classList.add('on'); renderRecent();
   countUp($('#modalIn'));
-  voiceSoon(c.first?'first':({UR:'ur',SSR:'ssr',SR:'sr'})[c.rar]||'newchar',250);
+  voiceSoon(({UR:'ur',SSR:'ssr',SR:'sr'})[c.rar]||'newchar',250);
 }
 $('#bManual').onclick=()=>{summon($('#iCode').value);$('#iCode').value=''};
 
@@ -4387,9 +4425,25 @@ function applyClaim(c,r){
   return c;
 }
 function finderHTML(c){
-  if(!c.finder) return '';
+  if(!c.finder) return `<div class="finder none"><span class="fl">第一発見者</span><b>記録なし</b><small>通信できなかったため未登録</small></div>`;
   const d=c.foundAt?fmtDT(c.foundAt):'';
-  return `<div class="finder">${c.first?'👑 <b>あなたが世界で最初にこの封印を解いた！</b>':`第一発見者：<b>${esc(c.finder)}</b>`}<small>${d}</small></div>`;
+  if(c.first) return `<div class="finder first"><span class="fl">👑 WORLD FIRST 👑</span><b>${esc(c.finder)}</b><em>あなたが世界で最初にこの封印を解いた！</em><small>${d} 発見</small></div>`;
+  return `<div class="finder"><span class="fl">🔍 このブレイバーの第一発見者</span><b>${esc(c.finder)}</b><small>${d} 発見</small></div>`;
+}
+// 世界初の発見の演出
+function firstDiscovery(c){
+  return new Promise(res=>{
+    const rc=RAR.find(x=>x.r===c.rar).col, el=document.createElement('div'); el.id='fdx';
+    el.innerHTML=`<div class="fdrays"></div><div class="fdflash"></div>
+      <div class="fdin"><div class="fdcrown">👑</div><div class="fdstamp">WORLD FIRST</div><div class="fdsub">世界初の封印解放！</div>
+      <div class="fdpic" style="--rc:${rc}">${imgTag(c)}</div><div class="fdname">${esc(c.name)}</div>
+      <div class="fdwho">第一発見者 <b>${esc(c.finder||pname())}</b></div><div class="fddate">${fmtDT(c.foundAt||Date.now())}</div>
+      <div class="fdtap">タップで続ける</div></div>`+Array.from({length:46},(_,i)=>`<i class="fdc" style="left:${Math.random()*100}%;--d:${(Math.random()*1.2).toFixed(2)}s;--x:${((Math.random()-.5)*120).toFixed(0)}px;background:${['#ffd25a','#ff5ac8','#4fd8ff','#7dffb0','#ff8a3d','#fff'][i%6]}"></i>`).join('');
+    document.body.appendChild(el);
+    sfx('slam'); setTimeout(()=>sfx('win'),350); voiceSoon('first',500); if(navigator.vibrate) navigator.vibrate([60,40,60,40,200]);
+    let done=false; const end=()=>{ if(done) return; done=true; el.classList.add('out'); setTimeout(()=>{el.remove();res()},350) };
+    setTimeout(()=>el.onclick=end,700); setTimeout(end,5200);
+  });
 }
 const esc=t=>String(t).replace(/[&<>"]/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'})[m]);
 // すでに持っているキャラも台帳に登録しておく（最初の人の結果を守るため）
