@@ -554,6 +554,7 @@ header .coins{font-size:11px;white-space:nowrap;overflow:hidden;text-overflow:el
 .finder small{display:block;float:none;margin-top:1px;color:var(--sub);font-size:11px}
 .finder em{display:block;font-style:normal;font-size:12px;font-weight:800;color:#3a2000}
 .finder.none{opacity:.7}.finder.none b{font-size:15px;color:var(--sub)}
+.nmin{font-size:20px;letter-spacing:.05em;margin-top:4px}.nmin::placeholder{font-size:14px;letter-spacing:0}
 .finder.first{background:linear-gradient(135deg,#ffe9a0,#ffb73a 55%,#ff8a3d);border-color:#fff3c0;box-shadow:0 0 18px #ffb000aa;overflow:hidden}
 .finder.first .fl{color:#6a3a00}.finder.first b{color:#2a1400;font-size:24px}.finder.first small{color:#5a3400}
 .finder.first::after{content:'';position:absolute;inset:0;background:linear-gradient(115deg,transparent 35%,#ffffffaa 50%,transparent 65%);transform:translateX(-120%);animation:sweep 2.6s ease-in-out infinite}
@@ -3279,7 +3280,7 @@ function go(p){
   hdr(); window.scrollTo(0,0);
 }
 function closeModal(){$('#modal').classList.remove('on')}
-$('#modal').onclick=e=>{if(e.target.id==='modal')closeModal()};
+$('#modal').onclick=e=>{if(e.target.id==='modal'&&!$('#fName'))closeModal()};
 
 function bigCard(c, withBtns=true){
   const t=T(c), rr=RAR.find(x=>x.r===c.r||x.r===c.rar);
@@ -3557,7 +3558,7 @@ function renderDex(){
 }
 $('#bReset').onclick=()=>{
   const m=$('#modalIn'); m.innerHTML=`<div class="box">本当に全データを消しますか？</div><button class="btn red" id="rsY">消す</button><button class="btn sub" onclick="closeModal()">やめる</button>`;
-  $('#modal').classList.add('on'); $('#rsY').onclick=()=>{S={chars:[],party:[],floor:1,best:1,wins:0};save();closeModal();go('scan')};
+  $('#modal').classList.add('on'); $('#rsY').onclick=()=>{S={chars:[],party:[],floor:1,best:1,wins:0};save();closeModal();go('scan');askName()};
 };
 
 // ===== バトル準備 =====
@@ -4405,11 +4406,35 @@ async function api(path,body,ms=8000){
   } finally { clearTimeout(tm) }
 }
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
-const pname=()=>(S.pname||'').trim()||'名もなき解放者';
+const NONAME='名もなき解放者';
+const pname=()=>S.pname||NONAME;
+const cleanName=v=>String(v||'').replace(/\s+/g,' ').trim().slice(0,12).trim();
+function setName(v){ S.pname=v; save(); $('#pName').value=v; syncLedger() }
+// 端末ごとの番号。第一発見者が本人かどうかの判定だけに使う（ほかの人には見えない）
+function whoami(){ if(!S.who){ S.who=Array.from(crypto.getRandomValues(new Uint8Array(12)),b=>b.toString(16).padStart(2,'0')).join(''); save() } return S.who }
+// 番号のない前の版は、名前のない人どうしだと二人目にも「世界で最初」を付けていた。台帳の発見より5秒以上あとに読んだものは外す（番号を作るときの1回だけ）
+if(!S.who){ S.chars.forEach(c=>{ if(c.first&&c.t-c.foundAt>5000) c.first=false }); whoami() }
+
+// ---------- 名前を聞く（最初の起動と、データを消したあと）。決めるまで閉じられない ----------
+function askName(then=()=>{}){
+  if(S.pname||S.noName) return then();
+  $('#pName').value='';
+  const mine=S.chars.filter(c=>c.first&&c.finder===NONAME).length;
+  roomModal(`<form class="box help" id="fName"><h3>あなたの名前は？</h3>
+    <p>世界で最初に封印を解くと<b>「第一発見者」</b>になり、名前と日時がずっと残ります。</p>
+    <div class="finder first"><span class="fl">👑 WORLD FIRST 👑</span><b id="nmPv">？？？</b><small>${fmtDT(Date.now())} 発見</small></div>
+    <input class="code nmin" id="iName" aria-label="名前" maxlength="12" autocomplete="off" enterkeyhint="done" placeholder="ニックネーム（12文字まで）">
+    <p class="muted">みんなに見えるので、本名は使わないでください。一度残った名前は、あとから変えられません。${mine?`<br><b style="color:var(--gold)">これまでに見つけた${mine}件にも、この名前が付きます。</b>`:''}</p></form>
+    <button class="btn" form="fName">この名前ではじめる</button>
+    <button class="btn sub" style="font-size:12px" id="bNoName">名前を出さずに遊ぶ<br><span class="muted">あとから「バトル」の画面で決められます</span></button>`);
+  $('#iName').oninput=e=>{ $('#nmPv').textContent=cleanName(e.target.value)||'？？？' };
+  $('#fName').onsubmit=e=>{ e.preventDefault(); const v=cleanName($('#iName').value); if(!v){ toast('名前を入れてください'); $('#iName').focus(); return } closeModal(); setName(v); then() };
+  $('#bNoName').onclick=()=>{ S.noName=1; save(); closeModal(); then() };
+}
 
 // ---------- 封印台帳：同じバーコードからは、誰が読んでも同じキャラ ----------
 async function claimChar(c){
-  try{ return await api('/claim',{code:c.code,img:c.img||c.type,finder:pname()},2500) }catch(e){ return null }
+  try{ return await api('/claim',{code:c.code,img:c.img||c.type,finder:pname(),who:whoami(),mine:c.first?1:0},2500) }catch(e){ return null }
 }
 function applyClaim(c,r){
   if(!r||!r.img) return c;
@@ -4439,16 +4464,20 @@ function firstDiscovery(c){
   });
 }
 const esc=t=>String(t).replace(/[&<>"]/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'})[m]);
-// すでに持っているキャラも台帳に登録しておく（最初の人の結果を守るため）
-(async function backfill(){
-  await sleep(4000);
-  const todo=S.chars.filter(c=>!c.claimed).slice(0,60);
-  for(const c of todo){
-    const r=await claimChar(c); if(!r) return;
-    c.claimed=1; if(!c.finder){c.finder=r.finder;c.foundAt=r.at;c.first=r.img===(c.img||c.type)&&r.finder===pname()} if(r.total) S.claimTotal=r.total;
-    save(); await sleep(250);
-  }
-})();
+// 持っているキャラを台帳と合わせる：未登録の分の登録（最初の人の結果を守るため）と、名前を決める前に自分が見つけた分への名前付け
+let syncing=false;
+async function syncLedger(){
+  if(syncing) return; syncing=true; let named=0;
+  try{
+    for(const c of S.chars.filter(c=>!c.claimed||(c.first&&c.finder===NONAME&&pname()!==NONAME)).slice(0,60)){
+      const r=await claimChar(c); if(!r||!r.img) return;
+      if(c.claimed&&r.finder===NONAME) continue;   // 名前を付けられなかった。次の起動でもう一度試す
+      if(c.claimed&&r.first) named++;
+      c.claimed=1; c.finder=r.finder; c.foundAt=r.at; c.first=!!r.first; if(r.total) S.claimTotal=r.total;
+      save(); await sleep(250);
+    }
+  } finally { syncing=false; if(named) toast(`これまでの発見${named}件に「${pname()}」の名前が付きました`) }
+}
 
 // ---------- 通信対戦：部屋を作る／QRで入る ----------
 let ROOM=null;
@@ -4546,7 +4575,7 @@ async function vsIntro(myL,me,opL,op){
 
 // ===== 近くの人と対戦 =====
 (function(){
-  const n=$('#pName'); n.value=S.pname||''; n.onchange=()=>{S.pname=n.value.trim().slice(0,12);save()};
+  const n=$('#pName'); n.value=S.pname||''; n.onchange=()=>setName(cleanName(n.value));
   $('#bRoom').onclick=createRoom;
   $('#bReadQR').onclick=()=>{ go('scan'); window.__qrMode=true; $('#bCam').click(); setTimeout(()=>{$('#scanMsg').innerHTML='相手の<b>対戦QR</b>を枠の中に入れてください'},200) };
   $('#bRoomIn').onclick=()=>{const v=$('#iRoom').value;$('#iRoom').value='';joinRoom(v)};
@@ -4699,7 +4728,7 @@ document.addEventListener('click',e=>{ if(e.target.closest('.btn,nav button,.hb'
     requestAnimationFrame(loop)})(0);
   // スタート音（端末が許す場合のみ）
   function chime(){try{const A=new (window.AudioContext||window.webkitAudioContext)();[523,659,784,1047].forEach((f,i)=>{const o=A.createOscillator(),v=A.createGain();o.type='triangle';o.frequency.value=f;v.gain.setValueAtTime(0,A.currentTime+i*.07);v.gain.linearRampToValueAtTime(.12,A.currentTime+i*.07+.02);v.gain.exponentialRampToValueAtTime(.001,A.currentTime+i*.07+.6);o.connect(v);v.connect(A.destination);o.start(A.currentTime+i*.07);o.stop(A.currentTime+i*.07+.7)})}catch(e){}}
-  t.onclick=()=>{ if(SND.on){ sfx('start'); voiceSoon('title',120); voiceSoon('catch',2100) } else chime(); setTimeout(()=>{ if(!S.seenHelp){ S.seenHelp=1; save(); showHelp(0) } },900); const f=$('#flash'); f.classList.remove('go'); void f.offsetWidth; f.classList.add('go'); t.classList.add('out'); setTimeout(()=>{run=false;t.style.display='none'},700); };
+  t.onclick=()=>{ if(SND.on){ sfx('start'); voiceSoon('title',120); voiceSoon('catch',2100) } else chime(); setTimeout(()=>askName(()=>{ setTimeout(syncLedger,4000); if(!S.seenHelp){ S.seenHelp=1; save(); showHelp(0) } }),900); const f=$('#flash'); f.classList.remove('go'); void f.offsetWidth; f.classList.add('go'); t.classList.add('out'); setTimeout(()=>{run=false;t.style.display='none'},700); };
 })();
 
 // 初期表示
