@@ -3380,7 +3380,8 @@ function bgmDuck(v,sec){ if(!BGM.bus) return; const t=SND.ctx.currentTime, g=BGM
 const EMBED = !!window.CATALOG;
 const IMG = window.IMG || {};          // id -> 画像
 const CATALOG = window.CATALOG || (()=>{try{const x=new XMLHttpRequest();x.open('GET','catalog.json?'+Date.now(),false);x.send();return JSON.parse(x.responseText)}catch(e){return []}})();
-if(!EMBED) CATALOG.forEach(e=>IMG[e.id]='chars/'+e.id+'.jpg');
+const IMGX='.webp';   // 公開サイトでは軽い絵の '.webp' になる（build.py --site が書きかえる）
+if(!EMBED) CATALOG.forEach(e=>IMG[e.id]='chars/'+e.id+IMGX);
 
 const UI = window.UI || {title:'ui/title.jpg', battle:'ui/battle_bg.jpg'};
 // ===== 8 タイプ =====
