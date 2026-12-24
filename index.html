@@ -241,8 +241,6 @@ input.code{width:100%;font-size:22px;letter-spacing:.15em;text-align:center;padd
 @keyframes rkb{to{background-position:300% 0}}
 .big .tag{background:none!important;padding:0!important;display:flex;align-items:center}
 .big .tag .rr2{font-size:12px;background:#000b;border-radius:6px;padding:2px 7px}
-.rcap{display:flex;flex-wrap:wrap;gap:4px 10px;justify-content:center;margin-top:10px;font-size:11px;color:var(--sub)}
-.rcap .full{color:#ff8a8a}
 .party .slot .rk.sm{top:2px;left:2px}
 .grw{margin-top:8px;background:#0b1024;border-radius:9px;padding:8px 9px}
 .grw .gh{font-size:11px;font-weight:900;color:#b28cff;letter-spacing:.1em;margin-bottom:4px}
@@ -687,9 +685,9 @@ header .coins{font-size:11px;white-space:nowrap;overflow:hidden;text-overflow:el
 #cut .who{font-size:11px;font-weight:700;color:#fff;opacity:.92;text-shadow:0 1px 3px #000;margin-top:2px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 #cut .ds{word-break:keep-all;overflow-wrap:anywhere;position:absolute;left:0;right:0;top:75.5%;padding:0 7%;text-align:center;font-size:12.5px;font-weight:700;line-height:1.5;color:#fff;text-shadow:0 0 6px #000,0 1px 2px #000;animation:fin .25s .12s both}
 #cut .rays{position:absolute;left:50%;top:50%;width:468px;height:468px;margin:-234px;opacity:0;background:repeating-conic-gradient(from 0deg,var(--c) 0 4deg,transparent 4deg 13deg);-webkit-mask-image:radial-gradient(circle,transparent 30px,#000 87px,transparent 230px);mask-image:radial-gradient(circle,transparent 30px,#000 87px,transparent 230px)}   /* 小さく作って3倍に広げる（大きいままだとスマホのメモリを使いすぎる） */
-#cut.t-SSR .rays,#cut.t-UR .rays,#cut.ult .rays,#cut.two .rays{opacity:.5;animation:rays 3s linear both}
+#cut.t-SSR .rays,#cut.t-UR .rays,#cut.t-MY .rays,#cut.ult .rays,#cut.two .rays{opacity:.5;animation:rays 3s linear both}
 @keyframes rays{from{transform:scale(3) rotate(0deg)}to{transform:scale(3) rotate(60deg)}}
-#cut.t-UR .edge{background:linear-gradient(90deg,#ff5ac8,#ffd25a,#5affd2,#5aa8ff,#ff5ac8);background-size:200% 100%;animation:csI .2s both,rkb 1s linear infinite}
+#cut.t-UR .edge,#cut.t-MY .edge{background:linear-gradient(90deg,#ff5ac8,#ffd25a,#5affd2,#5aa8ff,#ff5ac8);background-size:200% 100%;animation:csI .2s both,rkb 1s linear infinite}
 #cut.two .strip{background:linear-gradient(96deg,var(--c),#0a0e2a 50%,var(--c2))}
 #cut.two .strip .i1{left:0;right:auto;width:46%;-webkit-mask-image:linear-gradient(90deg,#000 70%,transparent);mask-image:linear-gradient(90deg,#000 70%,transparent);animation-name:ciL}
 #cut.two .strip .i2{display:block;left:auto;right:0;width:46%;-webkit-mask-image:linear-gradient(270deg,#000 70%,transparent);mask-image:linear-gradient(270deg,#000 70%,transparent);animation-name:ciR}
@@ -877,7 +875,7 @@ nav button.on svg{filter:drop-shadow(0 0 6px #ffb42a)}
 #p-scan.rush{position:fixed;inset:0;z-index:30;max-width:520px;margin:0 auto;display:flex;flex-direction:column;gap:9px;padding:calc(7px + env(safe-area-inset-top)) 11px calc(10px + env(safe-area-inset-bottom));overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none;}
 #p-scan.rush::before{content:'';position:fixed;inset:0;z-index:-1;background:radial-gradient(ellipse at 50% 0,#2a3a8c 0,#0f1538 48%,#070a1a 100%)}
 #p-scan.rush>*{flex:none;margin:0}
-#p-scan.rush>.btn,#p-scan.rush>#scanMsg,#p-scan.rush>#recent,#p-scan.rush>#hero{display:none}
+#p-scan.rush>.btn,#p-scan.rush>.newsb,#p-scan.rush>#scanMsg,#p-scan.rush>#recent,#p-scan.rush>#hero{display:none}
 #p-scan.rush .rtop{display:flex;align-items:center;justify-content:space-between;height:30px;padding:0 3px}
 .rtop h2{margin:0;font-size:18px;font-weight:900;font-style:italic;letter-spacing:.05em;background:linear-gradient(180deg,#fffbe0,#ffd98a 45%,#c98a34 60%,#ffe9b0);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 1px 1px #000)}
 #p-scan.rush .rfoot{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:0 3px}
@@ -1003,6 +1001,191 @@ nav button.on svg{filter:drop-shadow(0 0 6px #ffb42a)}
 @media (max-height:560px){#p-scan.rush{gap:6px}#p-scan.rush .rtop{height:25px}.rtop h2{font-size:15px}#p-scan.rush .bgm{flex-direction:row;gap:9px;min-height:26px}#p-scan.rush .bgm .jan{transform:scale(.72);margin:-8px -14px -8px -12px}.chn{top:5px;left:9px}.chn .cl b{font-size:28px}.chn .cl span{font-size:14px}.chn .tb{height:6px;margin-top:1px}.cgoal{top:4px}.cgoal svg{width:28px;height:24px}.cgoal span{font-size:10px;line-height:14px}
   .rstrip{height:42px;left:6px;right:6px;bottom:6px}.rstrip .rsp{width:33px;height:33px}.rstrip .rsn{line-height:1.2}.rstrip .rsn small{font-size:10.5px}.rstrip .rsn b{font-size:14px}.rstrip.msg{font-size:12.5px;line-height:1.35}.rring{width:42px;height:42px;margin:-21px 0 0 -21px;font-size:27px}.rchest>svg{width:70px;height:59px}.rchest b{font-size:23px;margin-top:-3px}.rfoot .btn{padding:7px 20px;font-size:15px}#p-scan.rush .camtools{bottom:52px}}
 @media (max-width:350px){.rstrip .rsm{font-size:11.5px}.bgh span{font-size:11px}.rfoot .rc0 b{font-size:16px;margin-right:6px}.rfoot .btn{min-width:92px}}
+/* ===================================================================
+   編成：総コスト
+   =================================================================== */
+.costb{position:sticky;top:calc(env(safe-area-inset-top) + 5px);z-index:12;margin:3px 3px 12px;padding:9px 11px 10px;border-radius:12px;background:linear-gradient(180deg,#2c387a,#11173c);box-shadow:0 0 0 1.5px #e9bd6c,0 0 0 3px #2c1606,0 8px 18px #000c}
+.cbh{display:flex;align-items:baseline;gap:5px;font-weight:900;line-height:28px;white-space:nowrap}
+.cbl{font-size:12.5px;color:#ffe6a8;letter-spacing:.04em}
+.cbn{font-size:28px;font-style:italic;color:#fff;font-variant-numeric:tabular-nums;text-shadow:0 0 12px #ffb42a;margin-left:3px}.cbn.up{animation:cbup .32s cubic-bezier(.2,1.7,.4,1)}
+@keyframes cbup{from{transform:scale(1.5);color:#ffe65a}}
+.cbh small{font-size:14px;color:#aeb9e6}
+.cbr{margin-left:5px;font-size:13px;color:#5affb0}.cbr b{font-size:17px}.cbr.z{color:#ffd25a}
+.cba{align-self:center;margin-left:auto;flex:none;border:0;border-radius:9px;padding:0 12px;height:28px;font:900 12.5px/28px inherit;font-family:inherit;color:#fff;text-shadow:0 1px 2px #0009;background:linear-gradient(180deg,#8fe4ff,#2f8cf5 46%,#1d55c8);box-shadow:inset 0 1px 0 #ffffff90,0 2px 0 #0b2a6a}
+.cba:active{transform:translateY(2px)}
+.cbg{display:flex;height:19px;margin-top:5px;border-radius:6px;overflow:hidden;background:repeating-linear-gradient(90deg,#0000 0 calc(10% - 1px),#ffffff24 calc(10% - 1px) 10%),#060a1e;box-shadow:0 0 0 1.3px #ffffff3a,inset 0 2px 4px #000}
+.cbg i{flex:none;display:grid;place-items:center;font-size:11px;font-weight:900;color:#fff;text-shadow:0 0 2px #000,0 1px 2px #000;background:linear-gradient(180deg,#ffffff80,#fff0 45%,#0004),var(--rk);box-shadow:inset -1.3px 0 0 #000b}
+.costb.ng{animation:cbng .4s}.costb.ng .cbg{animation:cbgr 1.6s ease-out}@keyframes cbgr{0%,55%{box-shadow:0 0 0 2px #ff4a4a,0 0 16px #ff2a2a}}
+@keyframes cbng{20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}
+.cst{position:absolute;left:calc(100% - 2px);top:-2px;min-width:18px;height:18px;padding:0 4px;border-radius:9px;display:grid;place-items:center;font-style:normal;font-size:11.5px;font-weight:900;line-height:1;letter-spacing:0;color:#3a1800;text-shadow:none;background:radial-gradient(circle at 40% 22%,#fffbe0,#ffc83a 58%,#c47a10);box-shadow:0 0 0 1.3px #4a2200,0 1px 3px #000}
+.mini.ov img{opacity:.3;filter:grayscale(.7)!important}.mini.ov .cst{color:#fff;background:radial-gradient(circle at 40% 22%,#ffb0a0,#e8303a 58%,#8a0c1c)}.mini.ov .rk{opacity:.75}
+.big .tag .rr2.co{margin-left:6px;color:#ffd25a}
+.pbox{padding:11px 12px}.ppow{margin:9px 0 7px;text-align:center;font-size:13px;color:#cdd6fb}.ppow b{font-size:17px;font-style:italic;color:#fff;font-variant-numeric:tabular-nums}
+.ctab{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:3px;margin:0 0 9px;text-align:center;font-size:14px;line-height:17px;font-weight:900;font-style:italic;color:#ffd25a}.ctab b{display:block;margin-bottom:2px;border-radius:5px;font-size:11px;line-height:16px;color:#fff;text-shadow:0 1px 1px #000a;background:linear-gradient(180deg,#fff5,#0003),var(--rk)}
+.pbox .team{margin:9px 0 0}.team summary{list-style:none;flex-wrap:wrap;cursor:pointer}.team summary::-webkit-details-marker{display:none}.team summary small{margin-left:8px;font-size:11px;font-weight:400;color:var(--acc)}.team[open] summary small{visibility:hidden}.team summary .bar{flex:0 0 100%;margin:5px 0 1px}.team .tp{margin-top:5px}
+#pTabs{margin:12px 0 9px}
+.cbg i.s{font-size:9px}
+body[data-pg=party] .toast{top:auto;bottom:calc(env(safe-area-inset-bottom) + 84px)}
+@media (max-width:350px){.cbn{font-size:24px;margin-left:0}.cbl{font-size:11.5px}.cbr{margin-left:2px;font-size:12px}.cba{padding:0 9px;font-size:11.5px}}
+/* ===================================================================
+   特別なキャラ（融合体・神話級）。融合体のふちは、2つの属性の色
+   =================================================================== */
+.e1-fire{--e1:#ff5a3a}.e1-water{--e1:#3aa8ff}.e1-thunder{--e1:#ffd23a}.e1-wind{--e1:#4fe0a0}.e1-earth{--e1:#c08a4a}.e1-light{--e1:#fff0a0}.e1-dark{--e1:#a05aff}.e1-steel{--e1:#a8b8c8}
+.e2-fire{--e2:#ff5a3a}.e2-water{--e2:#3aa8ff}.e2-thunder{--e2:#ffd23a}.e2-wind{--e2:#4fe0a0}.e2-earth{--e2:#c08a4a}.e2-light{--e2:#fff0a0}.e2-dark{--e2:#a05aff}.e2-steel{--e2:#a8b8c8}
+.mini.fu,.big.fu,.slot.fu{border-color:transparent;background:linear-gradient(#000,#000) padding-box,linear-gradient(135deg,var(--e1) 14%,#fff 47%,#fff 53%,var(--e2) 86%) border-box}
+.mini.fu.up,.slot.fu.up{box-shadow:0 0 10px 1px #ffc23a}.big.fu.up{box-shadow:0 0 26px 3px #ffb42a}
+.fighter .pic.fu{box-shadow:0 0 0 1.6px var(--e2),0 0 7px var(--e1)}.fighter .pic.fu.up{box-shadow:0 0 0 1.6px #ffe08a,0 0 10px 1px #ffb42a}
+.fighter>.elg.e2{top:calc(var(--gm) - 6px)}
+#cut.duo .strip{background:linear-gradient(96deg,var(--c),#0a0e2a 50%,var(--c2))}
+.r-MY{border-color:#fff0b0;animation:my 3.6s linear infinite}
+@keyframes my{0%,100%{border-color:#fff0b0}25%{border-color:#ff9be0}50%{border-color:#8fd8ff}75%{border-color:#a8ffcf}}
+.a-MY{background:conic-gradient(from 0deg,#fff0b01c,#ff9be020,#8fd8ff1c,#a8ffcf1c,#fff0b01c);mix-blend-mode:screen;animation:spin 6s linear infinite}
+.rk-MY{font-style:normal;background:linear-gradient(90deg,#e86ac0,#e8b93a,#3ac890,#4a90e8,#e86ac0);background-size:300% 100%;animation:rkb 2.5s linear infinite}
+.big .bc .ld{margin-left:1px;font-size:19px;line-height:1;vertical-align:-2px;color:#ffd25a}
+.eltr b em{display:inline-block;margin-left:6px;padding:0 6px;border-radius:5px;font-style:normal;font-size:10px;line-height:16px;color:#3a1c00;background:linear-gradient(180deg,#fff6b0,#ffb42a)}
+.dgr{display:inline-grid;place-items:center;width:28px;height:28px;margin:0 5px;border-radius:50%;vertical-align:middle;text-decoration:none;font-style:normal;font-size:20px;font-weight:900;line-height:1;color:#ff1a3a;background:#fff;box-shadow:inset 0 0 0 2.6px #ff2a4a}
+/* 融合の炉：入り口（ボックスの上）と、キャラの画面の「相手」 */
+.fgban{position:relative;display:flex;align-items:center;gap:10px;width:calc(100% - 7px);margin:9px 3.5px 13px;padding:9px 12px 9px 10px;border:0;border-radius:13px;overflow:hidden;text-align:left;font-family:inherit;color:#fff;background:radial-gradient(ellipse at 14% 130%,#ffb03a 0,#d8401c 34%,#6a1020 68%,#2c0a1c 100%);box-shadow:0 0 0 1.5px #f0c878,0 0 0 3.5px #2c1606,0 8px 18px #000a}
+.fgban:active{transform:translateY(2px)}
+.fgban>svg{flex:none;width:50px;height:42px}.fgban>div{min-width:0}
+.fgban b{display:block;font-size:18px;line-height:1.3;font-weight:900;font-style:italic;letter-spacing:.06em;text-shadow:0 2px 3px #0009}
+.fgban span{display:block;font-size:12px;line-height:1.4;font-weight:700;color:#ffe3c0}.fgban span i{font-style:normal;font-size:18px;line-height:1;font-weight:900;color:#ffe65a;padding:0 2px}
+.fgban em,.fgt em{font-style:normal;font-weight:900;white-space:nowrap;color:#3a1c00;background:linear-gradient(180deg,#fff6b0,#ffb42a);box-shadow:0 0 10px #ffb000}
+.fgban div span{white-space:nowrap}@media (max-width:350px){.fgban{gap:7px;padding:8px 9px 8px 7px}.fgban>svg{width:42px}.fgban span{font-size:11.5px}.fgban em{padding:0 8px!important}}
+.fgban em{margin-left:auto;flex:none;font-size:12px;line-height:24px;padding:0 10px;border-radius:12px;animation:fgnw .7s ease-in-out infinite alternate}
+@keyframes fgnw{to{transform:scale(1.07);box-shadow:0 0 18px #ffd25a}}
+nav button.dot b{position:relative}nav button.dot b::after{content:'';position:absolute;right:-1px;top:-2px;width:10px;height:10px;border-radius:50%;background:#ff3a4a;box-shadow:0 0 0 1.6px #fff,0 0 8px #ff3a4a}
+.fuh{margin-top:9px;padding:8px 10px 10px;border-radius:12px;background:linear-gradient(180deg,#5e1c1c,#260b18);box-shadow:inset 0 0 0 1.3px #ff9a5a90;color:#ffe0c8;font-size:13px;font-weight:700;line-height:1.5}
+.fuh .h{font-size:14px;font-weight:900;color:#ffc48a}.fuh .btn{margin:8px 0 0;padding:9px;font-size:14px}@media (max-width:350px){.fuh{font-size:12.5px}.fuh .h{font-size:13px;margin-right:-5px}}
+.fufrom{display:flex;align-items:center;justify-content:center;gap:7px;margin:0 0 8px;padding:7px 8px;border-radius:12px;font-size:12px;font-weight:800;color:#ffe0c8;background:linear-gradient(90deg,color-mix(in srgb,var(--e1) 34%,#0b0714),#0b0714,color-mix(in srgb,var(--e2) 34%,#0b0714));box-shadow:inset 0 0 0 1.3px #ffd98a90}
+.fufrom div{display:flex;align-items:center;gap:6px;min-width:0}.fufrom span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.fufrom img{flex:none;width:34px;height:34px;border-radius:8px;object-fit:cover;box-shadow:0 0 0 1.3px #fff}.fufrom i{font-style:normal;font-size:20px;font-weight:900;color:#ffd25a}
+/* 炉の画面 */
+#forge{position:fixed;inset:0;z-index:45;display:none;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;background:radial-gradient(ellipse at 50% 110%,#ff8a2a70 0,transparent 44%),radial-gradient(ellipse at 50% -8%,#8f2c1a 0,#3c0f1c 46%,#12060f 100%) #12060f}
+#forge.on{display:block;animation:fin .18s both}
+.fgw{max-width:520px;margin:0 auto;padding:calc(7px + env(safe-area-inset-top)) 12px calc(30px + env(safe-area-inset-bottom))}
+.fghd{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;height:38px}
+.fghd h2{margin:0;padding-left:.12em;font-size:21px;font-weight:900;font-style:italic;letter-spacing:.12em;background:linear-gradient(180deg,#fffbe0,#ffd98a 45%,#ff9a4a 62%,#ffe9b0);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 1px 1px #000) drop-shadow(0 0 9px #ff6a1a)}
+.fghd .cry{justify-self:end}
+.fgx{justify-self:start;border:0;border-radius:9px;padding:0 12px;height:30px;font-family:inherit;font-size:13px;font-weight:900;color:#fff;background:linear-gradient(180deg,#7a3a3a,#3a1220);box-shadow:inset 0 1px 0 #ffffff50,0 0 0 1.3px #e9bd6c}
+.fgs{display:grid;grid-template-columns:minmax(0,1fr) 28px minmax(0,1fr);align-items:center;margin-top:7px;--fh:min(36vw,21vh,180px)}
+.fgp{text-align:center;font-size:30px;line-height:1;font-weight:900;color:#ffd25a;text-shadow:0 0 12px #ff8a00,0 2px 2px #000}
+.fgc{position:relative;display:block;width:100%;height:calc(var(--fh) + 60px);padding:0;border:2px solid #8a98e0;border-radius:13px;overflow:hidden;font-family:inherit;text-align:left;color:#fff;background:#0b1024;box-shadow:0 6px 16px #000a}
+.fgc .p{position:relative;height:var(--fh);overflow:hidden}.fgc .p img{width:100%;height:100%;object-fit:cover;object-position:50% 24%;display:block}
+.fgc .p i{position:absolute;top:4px;font-style:normal;font-size:11px;font-weight:900;line-height:17px;padding:0 6px;border-radius:6px;background:#000b}.fgc .p .lv{left:4px}.fgc .p .pt{right:4px;color:#06101f;background:var(--acc)}
+.fgc .i{height:56px;padding:4px 8px 0;line-height:1.3;white-space:nowrap}.fgc .i b{display:block;overflow:hidden;text-overflow:ellipsis;font-size:13.5px;font-weight:900}.fgc .i .elg{width:17px;height:17px;margin-right:5px}
+.fgc .k{display:flex;align-items:baseline;gap:4px;font:700 11px/1 ui-monospace,Menlo,Consolas,monospace;color:#aebcf0}.fgc .k em{font:900 27px/1 "Hiragino Sans","Noto Sans JP",sans-serif;color:#ffd25a;text-shadow:0 0 10px #ff8a00}.fgc .k small{font:800 12px/29px "Hiragino Sans","Noto Sans JP",sans-serif;color:#ffc48a}
+.fgc.em{display:grid;place-items:center;border-style:dashed;border-color:#ffb07a90;text-align:center;background:#0006}.fgc.em .e{font-size:13px;font-weight:800;line-height:1.7;color:#ffd9b8}.fgc.em big{display:block;font-size:44px;line-height:1.1;font-weight:900;color:#ffb07a}
+.fgc.pk{border-color:#ffe65a;animation:fgpk .7s ease-in-out infinite alternate}@keyframes fgpk{to{box-shadow:0 0 18px 2px #ffb42a}}
+.fgd{display:flex;align-items:center;justify-content:center;gap:9px;height:48px;font-size:22px;font-weight:900;font-style:italic;color:#ffd25a;white-space:nowrap}
+.fgd b{font-size:32px;color:#fff;text-shadow:0 2px 3px #000}.fgd b.t{font-size:43px;color:#ffd25a;text-shadow:0 0 16px #ff8a00,0 3px 0 #7a3a00}.fgd span{font-size:15px;color:#fff}.fgd .dgr{margin:0;width:36px;height:36px;font-size:26px}
+.fgd.ok b.t{animation:ttlin .4s cubic-bezier(.2,1.8,.4,1) both}
+.fgr{position:relative;display:flex;align-items:center;gap:11px;height:80px;padding:6px 12px 6px 6px;border-radius:13px;background:#1c0c18;background:linear-gradient(100deg,color-mix(in srgb,var(--e1,#6a3040) 48%,#0a0714),#0a0714 52%,color-mix(in srgb,var(--e2,#6a3040) 48%,#0a0714));box-shadow:0 0 0 1.6px #ffd98a,0 0 18px #ff8a2a50}
+.fgr .p{flex:none;width:68px;height:68px;border-radius:10px;overflow:hidden;box-shadow:0 0 0 1.6px #fff}.fgr .p img{width:100%;height:100%;object-fit:cover;display:block}
+.fgr .x{flex:1;min-width:0;line-height:1.35}.fgr small{display:block;font-size:12px;font-weight:800;color:#ffd9b0}.fgr .x b{display:block;font-size:19px;font-weight:900;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-shadow:0 1px 3px #000}
+.fgr .rk{position:relative;flex:none;margin-right:10px;font-size:27px;line-height:34px;padding:0 9px}.fgr .cst{top:-7px}
+.fgr.no b{color:#ffd25a}.fgr.no{justify-content:center;padding:6px 14px;text-align:center;font-size:13.5px;font-weight:800;line-height:1.55;color:#ffe0c8;box-shadow:inset 0 0 0 1.3px #ffb07a70}
+.fgb{margin:12px 0 6px;padding:13px;font-size:19px;letter-spacing:.06em}.fgb small{margin-left:10px;font-size:16px;letter-spacing:0;color:#fff}.fgb:disabled{opacity:1;color:#ffffff90;background:linear-gradient(180deg,#5a4650,#33242c);box-shadow:inset 0 1px 0 #ffffff30}
+.fgn{text-wrap:balance;min-height:34px;margin:0 2px 11px;text-align:center;font-size:11.5px;line-height:1.5;color:#ffd9c8}
+.fgh{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:30px;margin:0 2px 7px;font-size:14.5px;font-weight:900;color:#ffe0b0}.fgh i{font-style:normal;font-size:22px;line-height:1;color:#ffe65a;padding:0 3px}
+.fgh button{border:0;border-radius:8px;padding:0 10px;height:28px;font-family:inherit;font-size:12px;font-weight:800;color:#fff;background:#ffffff24}
+.fgl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.fgt{position:relative;display:block;width:100%;padding:0;border:2px solid transparent;border-radius:11px;overflow:hidden;font-family:inherit;color:#fff;background:linear-gradient(#0b0714,#0b0714) padding-box,linear-gradient(135deg,var(--e1) 14%,#fff 47%,#fff 53%,var(--e2) 86%) border-box}
+.fgt .p{position:relative;aspect-ratio:1;overflow:hidden}.fgt .p img{width:100%;height:100%;object-fit:cover;display:block}
+.fgt .n{position:absolute;left:0;right:0;bottom:0;padding:15px 3px 3px;font-size:12px;font-weight:900;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;background:linear-gradient(transparent,#000d)}
+.fgt .m{display:flex;align-items:center;justify-content:center;gap:4px;height:32px;font-size:14px;font-weight:900;font-style:italic;color:#ffd25a}.fgt .m img{width:25px;height:25px;border-radius:50%;object-fit:cover;box-shadow:0 0 0 1.3px #fff}
+.fgt em{position:absolute;left:4px;top:4px;z-index:1;font-size:10.5px;line-height:17px;padding:0 6px;border-radius:7px}
+.fgt.sel{box-shadow:0 0 0 2.6px #ffe65a,0 0 16px #ffb000}
+.fgl .mini{cursor:pointer}.fgl .mini .dgr{position:absolute;right:4px;top:4px;z-index:2;margin:0}
+.fghn{grid-column:1/-1;padding:13px 12px 6px;border-radius:13px;text-align:center;font-size:13px;font-weight:700;color:#ffe0c8;background:#0007;box-shadow:inset 0 0 0 1.3px #ffb07a70}.fghn>b{font-size:15px;color:#ffd98a}.fghn .dgr{width:44px;height:44px;margin:9px 6px 4px;font-size:32px;box-shadow:inset 0 0 0 3.5px #ff2a4a,0 0 14px #ff2a4a80}.fghn p{margin:6px 0 4px;line-height:1.55}
+/* 融合の演出 */
+#fuse{position:fixed;inset:0;z-index:96;overflow:hidden;background:#08030c;cursor:pointer;--s:min(40vw,25vh,200px)}
+#fuse .g{position:absolute;inset:0;opacity:.62;background:radial-gradient(circle at 14% 44%,var(--c1),transparent 46%),radial-gradient(circle at 86% 44%,var(--c2),transparent 46%)}
+#fuse .o{position:absolute;left:50%;top:44%;width:calc(var(--s)*2.4);height:calc(var(--s)*2.4);margin:calc(var(--s)*-1.2);border-radius:50%;opacity:0;background:conic-gradient(var(--c1),#fff,var(--c2),#fff,var(--c1));-webkit-mask-image:radial-gradient(circle,transparent 58%,#000 62%,#000 66%,transparent 70%);mask-image:radial-gradient(circle,transparent 58%,#000 62%,#000 66%,transparent 70%)}
+#fuse .w{position:absolute;left:50%;top:44%;width:0;height:0}
+#fuse .c{position:absolute;width:var(--s);height:var(--s);margin:calc(var(--s)/-2)}
+#fuse .c div{width:100%;height:100%;border-radius:20px;overflow:hidden;box-shadow:0 0 0 3px #fff,0 0 34px var(--c)}#fuse .c img{width:100%;height:100%;object-fit:cover;display:block}
+#fuse .c b{position:absolute;left:50%;top:calc(100% - 24px);width:58px;height:58px;margin-left:-29px;border-radius:50%;display:grid;place-items:center;font-size:40px;font-weight:900;line-height:1;color:#ff1a3a;background:#fff;box-shadow:0 0 0 4px #ff2a4a,0 0 20px #ff2a4a}
+#fuse .t{position:absolute;left:0;right:0;top:44%;text-align:center;font-weight:900;font-style:italic;line-height:1;white-space:nowrap;opacity:0}
+#fuse .t b{display:block;margin-top:calc(min(46vw,200px)*-.62);font-size:min(46vw,200px);color:#ffe65a;-webkit-text-stroke:14px #5a1600;paint-order:stroke fill;filter:drop-shadow(0 0 26px #ff8a00)}
+#fuse .t span{display:block;margin-top:8px;font-size:min(9.5vw,42px);color:#fff;-webkit-text-stroke:7px #3a0c00;paint-order:stroke fill}
+#fuse .f{position:absolute;inset:0;background:#fff;opacity:0}
+#fuse .l{position:absolute;left:50%;top:-10%;bottom:-10%;width:60vw;margin-left:-30vw;opacity:0;background:linear-gradient(90deg,transparent,var(--c1),#fff 50%,var(--c2),transparent)}
+#fuse s{position:absolute;left:50%;top:44%;width:8px;height:8px;margin:-4px;border-radius:50%}
+#fuse .sk{position:absolute;left:0;right:0;bottom:calc(20px + env(safe-area-inset-bottom));text-align:center;font-size:12px;color:#ffffff90}
+#rbig .rbw{position:relative;margin:14px 0 12px}#rbig .rbw .rbp{margin:0}
+#rbig.fus .rbp{box-shadow:0 0 0 4px #ffd98a,0 0 0 7px #fff,-18px 0 60px var(--e1),18px 0 60px var(--e2)}
+#rbig .rbk{position:absolute;right:-15px;top:-17px;min-width:62px;height:62px;padding:0 9px;border-radius:15px;display:grid;place-items:center;font-size:42px;font-weight:900;font-style:italic;line-height:1;color:#fff;text-shadow:0 2px 3px #0008;background:linear-gradient(180deg,#ffae5a,#e0401a);box-shadow:0 0 0 3px #fff,0 6px 14px #000a;animation:rbk .4s .5s cubic-bezier(.2,1.8,.4,1) both}
+@keyframes rbk{from{transform:rotate(-20deg) scale(3.4);opacity:0}to{transform:rotate(8deg)}}
+/* 図鑑：何になるかの表 */
+#dexTabs button{font-size:13px;font-weight:800}
+.futb{display:grid;grid-template-columns:22px repeat(8,minmax(0,1fr));gap:3px;align-items:center;justify-items:center}
+.futb .elg{width:21px;height:21px}
+.fuc{position:relative;width:100%;aspect-ratio:1;display:grid;place-items:center;padding:0 2px;border:0;border-radius:7px;overflow:hidden;font-family:inherit;color:#ffffffa8;background:#1a2250;background:linear-gradient(135deg,color-mix(in srgb,var(--e1) 30%,#0b1024),color-mix(in srgb,var(--e2) 30%,#0b1024));box-shadow:inset 0 0 0 1px #ffffff26}
+.fuc b{position:relative;font-size:11.5px;line-height:1.12;font-weight:900;word-break:break-all}
+.fuc.on{color:#fff;box-shadow:0 0 0 1.6px #ffd25a}.fuc.on b{text-shadow:0 0 3px #000,0 0 3px #000,0 1px 2px #000}.fuc.on img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.fuc.can{animation:fucan .8s ease-in-out infinite alternate}@keyframes fucan{from{box-shadow:inset 0 0 0 1.5px #ff8a2a}to{box-shadow:inset 0 0 0 2px #ffe08a,0 0 11px 1px #ff8a2a}}
+.fuask{text-align:center}.fuask>img{width:min(56vw,220px);border-radius:16px;display:block;margin:4px auto 12px}.fuask .q{font-size:22px;font-weight:900}.fuask .e{display:flex;align-items:center;justify-content:center;gap:7px;margin:9px 0;font-size:15px;font-weight:800}
+.fxeq{display:flex;align-items:center;justify-content:center;gap:9px;margin:4px 0 10px;padding:8px;border-radius:11px;font-size:20px;font-weight:900;color:#ffd25a;background:linear-gradient(180deg,#5e1c1c,#260b18)}.fxeq .dgr{width:38px;height:38px;margin:0;font-size:27px}.fxeq b{font-size:36px;font-style:italic;text-shadow:0 0 12px #ff8a00}
+.rstrip .rsm .fu{font-size:12px;font-weight:900;color:#ffb04a}
+/* ===================================================================
+   二重封印：音が消えて画面が止まる → 本物の棒が虹色に光る → 3本の鎖をくだく → 神話級
+   =================================================================== */
+#awk{position:fixed;inset:0;z-index:97;overflow:hidden;background:#04020a;cursor:pointer;touch-action:none;user-select:none;-webkit-user-select:none;text-align:center;color:#fff}
+#awk .aww,#awk .awx,#awk .awf,#awk .awr{position:absolute;inset:0}
+#awk .awa{position:absolute;left:50%;top:40%;width:460px;height:460px;margin:-230px;border-radius:50%;opacity:var(--glo,0);transition:opacity .6s;background:conic-gradient(#ff5ac8,#ffd25a,#5af0a0,#4fb8ff,#b07aff,#ff5ac8);-webkit-mask-image:radial-gradient(circle,#000,transparent 66%);mask-image:radial-gradient(circle,#000,transparent 66%);animation:srot3 14s linear infinite}
+#awk .awk0{position:absolute;left:0;right:0;top:40%;margin:auto;width:min(66vw,300px);transform:translateY(-50%)}
+#awk .awb{display:block;width:100%;height:min(20vh,150px);filter:grayscale(1) brightness(.5);transition:filter .9s}
+#awk.p1 .awb{filter:drop-shadow(0 0 13px #c08aff)}#awk.p2 .awb{filter:none;transition:none}
+#awk .awk0 u{display:block;margin-top:9px;text-decoration:none;font:700 min(4.4vw,19px)/1 ui-monospace,Menlo,Consolas,monospace;letter-spacing:.18em;color:#ffffff66}
+#awk .awt{position:absolute;left:0;right:0;top:60%;font-size:min(8.4vw,36px);font-weight:900;line-height:1.55;letter-spacing:.05em;text-shadow:0 0 18px #a86aff,0 0 42px #7a3aff}
+#awk .awt p{margin:0;opacity:0}
+#awk .awc{position:absolute;left:50%;top:calc(40% + var(--y));width:170vmax;height:46px;margin:-23px 0 0 -85vmax;transform:rotate(var(--r));visibility:hidden}
+#awk .awc b{position:absolute;top:0;bottom:0;width:50%;background-size:74px 46px;background-repeat:repeat-x;filter:drop-shadow(0 5px 5px #000)}
+#awk .awc b:first-child{left:0;background-position:100% 0}#awk .awc b:last-child{left:50%;background-position:0 0}
+#awk .awx{width:100%;height:100%;pointer-events:none}#awk .awx path{fill:none;stroke:#f4ecff;stroke-width:1.6px;vector-effect:non-scaling-stroke;opacity:0}
+#awk .awi{position:absolute;left:0;right:0;bottom:calc(8vh + env(safe-area-inset-bottom));opacity:0;font-size:min(6.6vw,28px);font-weight:900;letter-spacing:.04em;text-shadow:0 0 16px #a86aff,0 2px 3px #000}
+#awk .awi b{display:block;margin-top:9px;font-size:min(4.4vw,18px);color:#ffe9a0;letter-spacing:.08em}#awk .awi b .gem{width:15px;height:17px;margin:0 2px;vertical-align:-3px}
+#awk .awi span{display:inline-block;animation:awi .6s ease-in-out infinite alternate}@keyframes awi{to{transform:scale(1.07)}}
+#awk .awf{background:#fff;opacity:0;pointer-events:none}
+#awk .aww s{position:absolute;left:50%;top:40%;width:9px;height:9px;margin:-4.5px;border-radius:50%}
+#awk .awr{background:radial-gradient(ellipse at 50% 104%,#3a1c78,#12082a 48%,#07040f 78%)}
+#awk .awp{position:absolute;left:0;right:0;top:0;height:min(122vw,62vh);overflow:hidden;-webkit-mask-image:linear-gradient(#000 74%,transparent);mask-image:linear-gradient(#000 74%,transparent)}
+#awk .awp img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 22%;animation:awim 1.5s cubic-bezier(.1,.8,.2,1) both}
+@keyframes awim{from{transform:scale(1.5);filter:brightness(3) saturate(1.6)}to{transform:none;filter:none}}
+#awk .awp::after{content:'';position:absolute;inset:0;background:linear-gradient(115deg,transparent 38%,#ffffff80 48%,#ffb3ec60 52%,#a9f0ff50 56%,transparent 66%);transform:translateX(-120%);animation:sweep 3.6s 1.4s ease-in-out infinite}
+#awk .awm{position:absolute;left:14px;top:calc(14px + env(safe-area-inset-top));padding:4px 16px 6px;border-radius:11px;font-size:min(7.4vw,31px);font-weight:900;letter-spacing:.1em;color:#1c0a34;background:linear-gradient(90deg,#ffb0e8,#ffe28a,#a4ffcb,#a4d8ff,#e2b4ff,#ffb0e8);background-size:300% 100%;box-shadow:0 0 0 2px #fff,0 0 26px #c08aff;animation:awpl .45s .55s cubic-bezier(.2,1.6,.4,1) both,rkb 6s linear infinite}
+@keyframes awpl{from{transform:translateX(-130%) skewX(-14deg);opacity:0}}
+#awk .awn{position:absolute;left:0;right:0;top:calc(min(122vw,62vh) - 34px);bottom:calc(38px + env(safe-area-inset-bottom));display:flex;flex-direction:column;justify-content:center;padding:0 12px}
+#awk .awn small{display:flex;align-items:center;justify-content:center;gap:6px;font-size:min(3.9vw,16px);font-weight:800;color:#d9ccff;text-shadow:0 1px 3px #000,0 0 8px #000;animation:rowin .4s .7s both}#awk .awn small .elg{position:static;width:19px;height:19px}
+#awk .awn>b{display:block;font-size:min(8.6vw,37px);line-height:1.22;font-weight:900;text-shadow:0 0 6px #000,0 2px 4px #000,0 0 26px #a86aff;animation:rowin .4s .8s both}
+#awk .awo{display:block;margin-top:min(1.7vh,13px);font-size:min(4.3vw,18px);font-weight:900;color:#ffe9a0;text-shadow:0 1px 3px #000;animation:fin .3s 1.1s both}
+#awk .awn strong{display:block;font-size:min(20vw,86px);line-height:1.02;font-style:italic;font-weight:900;color:#ffd25a;text-shadow:0 0 24px #ff9a00,0 4px 0 #7a3a00;animation:awno .42s 1.2s cubic-bezier(.2,1.7,.4,1) both}
+@keyframes awno{from{transform:scale(3.4) rotate(-12deg);opacity:0}}
+#awk .awn em{display:block;font-style:normal;font-size:min(6.2vw,26px);line-height:1.3;font-weight:900;word-break:break-all;animation:rowin .4s 1.5s both}
+#awk .awn p{margin:3px 0 0;font-size:12px;font-weight:700;color:#cfc0f0;animation:fin .4s 1.7s both}
+#awk .nth strong{color:#efe6ff;text-shadow:0 0 24px #a86aff,0 4px 0 #3a1a7a}
+#awk .aws{position:absolute;left:0;right:0;bottom:calc(15px + env(safe-area-inset-bottom));font-size:12px;color:#ffffffa8;animation:fin .4s 1.9s both}
+#awk .awr>s{position:absolute;bottom:-12px;width:7px;height:7px;border-radius:50%;animation:awup var(--d) var(--w) linear infinite both}
+@keyframes awup{from{transform:none;opacity:1}to{transform:translateY(-94vh) scale(.2);opacity:0}}
+#awk .awr.sub{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:13px;padding:20px 20px 60px}
+#awk .sub img{width:min(58vw,36vh,260px);aspect-ratio:1;object-fit:cover;border-radius:22px;box-shadow:0 0 0 4px #fff,0 0 50px #a86aff}
+#awk .sub b{font-size:min(8.4vw,35px);font-weight:900;text-shadow:0 0 20px #a86aff}#awk .sub p{margin:0;font-size:14.5px;font-weight:700;line-height:1.75;color:#e2d8ff}
+#awk .sub .awy{display:flex;align-items:center;gap:7px;padding:4px 20px;border-radius:20px;font-size:24px;font-weight:900;color:#c9f6ff;background:#0a2a4a;box-shadow:0 0 0 2px #5ad8ff,0 0 22px #3ac6ff80}#awk .sub .awy .gem{width:21px;height:23px}
+.finder.my{background:linear-gradient(100deg,#ffc4ee,#fff0b0 34%,#b8ffd8 58%,#b8dcff 80%,#e6c4ff);border-color:#fff}
+.finder.first.my .fl{color:#4a1a6a}.finder.first.my b,.finder.first.my em{color:#1c0a34}.finder.first.my small{color:#4a2a6a}
+.finder.my b i{margin-right:9px;font-size:30px;line-height:1}
+.rstrip .rsm em.my{color:#2a0a4a;background:linear-gradient(90deg,#ffb0e8,#ffe28a,#a4ffcb,#a4d8ff)}
+/* お知らせ（前から遊んでいる人に、1回だけ） */
+.newsb{display:flex;align-items:center;gap:10px;width:100%;margin:0 0 10px;padding:9px 12px;border:0;border-radius:13px;font-family:inherit;text-align:left;color:#fff;background:linear-gradient(96deg,#4a2a8c,#241052 60%,#5a2a16);box-shadow:inset 0 0 0 1.4px #c9a0ff90,0 6px 14px #0007}.newsb[hidden]{display:none}
+.newsb em{flex:none;font-style:normal;font-size:12px;font-weight:900;line-height:22px;padding:0 9px;border-radius:11px;color:#3a1c00;background:linear-gradient(180deg,#fff6b0,#ffb42a)}
+.newsb span{flex:1;min-width:0;font-size:11.5px;font-weight:700;line-height:1.45;color:#dccdff}.newsb b{display:block;font-size:14.5px;font-weight:900;color:#fff}.newsb i{font-style:normal;font-size:24px;line-height:1;color:#ffd98a}
+.newsl{display:grid;gap:9px;margin:10px 0 2px}.newsl div{padding:10px 12px;border-radius:12px;font-size:13px;font-weight:600;line-height:1.6;background:#0b1030;box-shadow:inset 0 0 0 1.3px #7a6ad0}.newsl b{display:block;font-size:16px;font-weight:900;color:#ffe08a}
+/* 図鑑：神話級 */
+.mytb{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}
+.myc{position:relative;display:block;width:100%;padding:0 3px 7px;border:0;border-radius:13px;overflow:hidden;font-family:inherit;text-align:center;color:#ffffffc0;background:#130a2c;box-shadow:inset 0 0 0 1.4px #ffffff30}
+.myc img{display:block;width:calc(100% + 6px);margin:0 -3px;aspect-ratio:1;object-fit:cover}
+.myc b{display:block;min-height:2.5em;margin-top:6px;font-size:12.5px;line-height:1.25;font-weight:900}.myc span{display:block;min-height:2.7em;margin-top:3px;font-size:11px;line-height:1.35;font-weight:700;color:#cbbcf2}
+.myc.on{color:#fff;background:linear-gradient(180deg,#4a2a86,#1a0c3a);box-shadow:0 0 0 2px #fff0b0,0 0 16px #c08affa0}.myc.on span{color:#ffe08a;font-size:13px}
 </style>
 </head>
 <body>
@@ -1036,6 +1219,7 @@ nav button.on svg{filter:drop-shadow(0 0 6px #ffb42a)}
   </div>
   <button class="btn scanbtn" id="bCam"><span class="ic">◉</span> 封印をスキャン</button>
   <div class="bingo" id="bingo"></div>
+  <button class="newsb" id="news" hidden><em>NEW</em><span><b>新しい遊びが3つ増えました</b>二重封印・モブの融合・総コスト</span><i>›</i></button>
   <div class="rfoot"><div class="rc0">今回<b><span id="rN">0</span>体</b>結晶<b id="rC">＋0</b></div><button class="btn sub" id="bEndRush">おわる</button></div>
   <button class="btn sub" id="bPhoto">📷 撮影して解放（読み取りにくいとき）</button>
   <input type="file" id="fPhoto" accept="image/*" capture="environment" hidden>
@@ -1046,6 +1230,7 @@ nav button.on svg{filter:drop-shadow(0 0 6px #ffb42a)}
 
 <!-- BOX -->
 <section class="page" id="p-box">
+  <button class="fgban" id="bForge"></button>
   <div class="tabs" id="sortTabs">
     <button data-s="new" class="on">新しい順</button><button data-s="pow">戦力順</button><button data-s="rank">ランク順</button><button data-s="rar">レア順</button><button data-s="el">属性順</button>
   </div>
@@ -1055,14 +1240,15 @@ nav button.on svg{filter:drop-shadow(0 0 6px #ffb42a)}
 
 <!-- PARTY -->
 <section class="page" id="p-party">
-  <div class="box">
-    <div style="font-weight:800;margin-bottom:8px">パーティー（9人・3列の陣形）</div><div class="muted" style="margin:-4px 0 8px"><b style="color:var(--acc)">駒を指でつかんで動かすと配置換え</b>（下の一覧は長押しでつかんでマスへ）。タップで外す。<br>前衛ほど狙われやすく、後衛ほど受けるダメージが小さい。上下左右に並んだ駒どうしは「連携技」が使えます。<br>ランクごとに入れられる数に上限があります（SSS・SSは1体、S・AAは2体、Aは3体、Bは4体、C・Dは自由）。</div>
-    <div id="teamBox"></div>
+  <div class="costb" id="costBox"></div>
+  <div class="box pbox">
     <div class="party" id="partySlots"></div>
-    <div class="rcap" id="rankCap"></div>
-    <div class="muted" id="partyPow" style="text-align:center;margin-top:8px"></div>
-    <div class="muted" style="text-align:center">下のキャラをタップで入れ替え</div>
+    <div class="ppow" id="partyPow"></div>
+    <div class="ctab" id="costTab"></div>
+    <div class="muted"><b style="color:var(--acc)">駒を指でつかんで動かすと配置換え</b>、タップで外す。下の一覧は、タップで入り、長押しでつかめます。前衛ほど狙われやすく、上下左右に並んだ駒どうしは「連携技」が使えます。</div>
+    <div id="teamBox"></div>
   </div>
+  <div class="tabs" id="pTabs"><button data-v="pow" class="on">戦力順</button><button data-v="cost">コスト順</button><button data-v="fit">いま入るキャラ</button></div>
   <div class="grid" id="partyGrid"></div>
 </section>
 
@@ -1102,6 +1288,7 @@ nav button.on svg{filter:drop-shadow(0 0 6px #ffb42a)}
 
 <!-- DEX -->
 <section class="page" id="p-dex">
+  <div class="tabs" id="dexTabs"></div>
   <div class="box">
     <div style="font-weight:800">ブレイバー図鑑</div>
     <div class="muted" id="dexInfo"></div>
@@ -1119,6 +1306,7 @@ nav button.on svg{filter:drop-shadow(0 0 6px #ffb42a)}
   <button data-p="dex"><b><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M2.500 4.500c3.300-1 6.400-.7 8.800 1v14.700c-2.500-1.500-5.500-1.800-8.800-.9zM21.500 4.500c-3.300-1-6.400-.7-8.800 1v14.700c2.500-1.500 5.500-1.800 8.800-.9z"/></svg></b>図鑑</button>
 </nav>
 
+<div id="forge"></div>
 <div class="modal" id="modal"><div class="in" id="modalIn"></div></div>
 <div class="flash" id="flash"></div>
 <div class="toast" id="toast"></div>
@@ -3449,6 +3637,7 @@ var qrcode = function() {
 </script>
 <script>
 /*__DATA__*/
+window.SPECIAL=[{"id":"my_01","kind":"myth","type":"blaze","name":"煌陽神ソルヴァレオ","gender":"男","motif":"朝が来るのは、彼が毎日ちゃんと起きるから。"},{"id":"my_02","kind":"myth","type":"aqua","name":"蒼海神マリネレイア","gender":"女","motif":"海の水がしょっぱいのは、昔いちど大泣きしたせいらしい。"},{"id":"my_03","kind":"myth","type":"volt","name":"雷皇神ゼルトニス","gender":"男（獣人）","motif":"くしゃみをすると、どこかの町が停電する。"},{"id":"my_04","kind":"myth","type":"gale","name":"天翔神アウラシエル","gender":"中性的","motif":"空が青いのは、この神のお気に入りの色だから。"},{"id":"my_05","kind":"myth","type":"terra","name":"創地神ガルドマグナ","gender":"竜","motif":"寝返りをうつたびに、山がひとつ増える。"},{"id":"my_06","kind":"myth","type":"lumina","name":"創世神ルクセレーネ","gender":"女","motif":"世界をつくった日のことを「昨日みたいに覚えている」と言う。"},{"id":"my_07","kind":"myth","type":"noctis","name":"終焉神ノクスヴェイル","gender":"男","motif":"だれよりも静かで、だれよりも約束を守る神。"},{"id":"my_08","kind":"myth","type":"mecha","name":"機巧神ギガントレクス","gender":"機械","motif":"この世のすべての機械の、ひいひいおじいさん。"},{"id":"my_09","kind":"myth","type":"aqua","name":"月鏡神セレナリス","gender":"女","motif":"満月の夜だけ、少しおしゃべりになる。"},{"id":"my_10","kind":"myth","type":"gale","name":"花嵐神ハルミヤビ","gender":"女","motif":"通りすぎたあとは、真冬でも花が咲く。"},{"id":"my_11","kind":"myth","type":"terra","name":"世界樹神ユグドリエル","gender":"神獣","motif":"角になる実を食べると、百年分の夢を見る。"},{"id":"my_12","kind":"myth","type":"mecha","name":"時計神クロノメイア","gender":"女","motif":"待ち合わせには、かならず一秒早く着いている。"},{"id":"fu_blaze_blaze","kind":"fusion","type":"blaze","sub":"blaze","word":"業火","name":"業火の獅子王","gender":"モンスター","motif":"火に火をくべたら、王さまになった。"},{"id":"fu_blaze_aqua","kind":"fusion","type":"blaze","sub":"aqua","word":"蒸気","name":"蒸気の竜","gender":"モンスター","motif":"怒ると頭から湯気が出る。うれしくても出る。"},{"id":"fu_blaze_volt","kind":"fusion","type":"blaze","sub":"volt","word":"爆雷","name":"爆雷の猛虎","gender":"モンスター","motif":"足あとが、ぜんぶ小さく爆発する。"},{"id":"fu_blaze_gale","kind":"fusion","type":"gale","sub":"blaze","word":"熱風","name":"熱風の魔神","gender":"男","motif":"ドライヤーの千倍くらい熱い風を、ため息で出す。"},{"id":"fu_blaze_terra","kind":"fusion","type":"terra","sub":"blaze","word":"溶岩","name":"溶岩の巨人","gender":"モンスター","motif":"手をつなぐのが夢だけど、まだだれも応じてくれない。"},{"id":"fu_blaze_lumina","kind":"fusion","type":"lumina","sub":"blaze","word":"太陽","name":"太陽の鳳凰","gender":"モンスター","motif":"この鳥が飛んだ日は、洗濯物が五分でかわく。"},{"id":"fu_blaze_noctis","kind":"fusion","type":"noctis","sub":"blaze","word":"黒炎","name":"黒炎の魔狼","gender":"モンスター","motif":"夜より黒い火を吐くので、明かりのかわりにはならない。"},{"id":"fu_blaze_mecha","kind":"fusion","type":"blaze","sub":"mecha","word":"溶鉄","name":"溶鉄の鍛冶王","gender":"男","motif":"曲がったことがきらい。鉄を曲げるのは大好き。"},{"id":"fu_aqua_aqua","kind":"fusion","type":"aqua","sub":"aqua","word":"深海","name":"深海の王鯨","gender":"モンスター","motif":"あくびひとつで、潮の満ち引きが変わる。"},{"id":"fu_aqua_volt","kind":"fusion","type":"aqua","sub":"volt","word":"雷雨","name":"雷雨の海竜","gender":"モンスター","motif":"傘をさしていると、わざと横から降らせてくる。"},{"id":"fu_aqua_gale","kind":"fusion","type":"gale","sub":"aqua","word":"吹雪","name":"吹雪の狐姫","gender":"女","motif":"こたつに入ると、少しとける。"},{"id":"fu_aqua_terra","kind":"fusion","type":"terra","sub":"aqua","word":"密林","name":"密林の大蛇","gender":"モンスター","motif":"背中の花に水をやるのが日課。"},{"id":"fu_aqua_lumina","kind":"fusion","type":"lumina","sub":"aqua","word":"虹","name":"虹の一角獣","gender":"モンスター","motif":"雨上がりにしか現れないので、天気予報にくわしい。"},{"id":"fu_aqua_noctis","kind":"fusion","type":"aqua","sub":"noctis","word":"幻霧","name":"幻霧の亡霊船長","gender":"男","motif":"船はとっくに沈んだのに、まだ出航の合図をしている。"},{"id":"fu_aqua_mecha","kind":"fusion","type":"aqua","sub":"mecha","word":"潜水艦","name":"潜水艦の大鮫","gender":"モンスター","motif":"サメなのに、息つぎの代わりに給油をする。"},{"id":"fu_volt_volt","kind":"fusion","type":"volt","sub":"volt","word":"雷神","name":"雷神の鬼将","gender":"男","motif":"へそを出して寝る子のところへ、注意しに来る。"},{"id":"fu_volt_gale","kind":"fusion","type":"volt","sub":"gale","word":"台風","name":"台風の大鷲","gender":"モンスター","motif":"目の中だけは、いつもとても静か。"},{"id":"fu_volt_terra","kind":"fusion","type":"volt","sub":"terra","word":"磁石","name":"磁石の番人","gender":"モンスター","motif":"鍵をなくしたら、とりあえず聞いてみるとよい。"},{"id":"fu_volt_lumina","kind":"fusion","type":"lumina","sub":"volt","word":"オーロラ","name":"オーロラの大鹿","gender":"モンスター","motif":"角にかかった光は、触るとほんのり暖かい。"},{"id":"fu_volt_noctis","kind":"fusion","type":"volt","sub":"noctis","word":"黒雷","name":"黒雷の忍","gender":"男","motif":"音より先に来て、音が着くころにはもういない。"},{"id":"fu_volt_mecha","kind":"fusion","type":"mecha","sub":"volt","word":"電脳","name":"電脳の守護者","gender":"女性型","motif":"パスワードは百万個覚えている。自分の誕生日は忘れた。"},{"id":"fu_gale_gale","kind":"fusion","type":"gale","sub":"gale","word":"竜巻","name":"竜巻の武人","gender":"男","motif":"本気で回ると、自分でも止まれない。"},{"id":"fu_gale_terra","kind":"fusion","type":"terra","sub":"gale","word":"砂嵐","name":"砂嵐の獣王","gender":"モンスター","motif":"宝のありかを知っているが、砂に埋もれて自分でも思い出せない。"},{"id":"fu_gale_lumina","kind":"fusion","type":"gale","sub":"lumina","word":"天空","name":"天空の翼騎士","gender":"女","motif":"雲の上で昼寝をするので、日焼け止めが手放せない。"},{"id":"fu_gale_noctis","kind":"fusion","type":"noctis","sub":"gale","word":"夜嵐","name":"夜嵐の魔女","gender":"女","motif":"窓をたたく音がしたら、たぶんお茶に誘われている。"},{"id":"fu_gale_mecha","kind":"fusion","type":"gale","sub":"mecha","word":"飛空艇","name":"飛空艇の操縦士","gender":"少年","motif":"高い所は平気。でも、はしごは苦手。"},{"id":"fu_terra_terra","kind":"fusion","type":"terra","sub":"terra","word":"巨山","name":"巨山の大亀","gender":"モンスター","motif":"背中の山に登った人が、まだ一人も下りてこない。居心地がよいらしい。"},{"id":"fu_terra_lumina","kind":"fusion","type":"lumina","sub":"terra","word":"宝石","name":"宝石の竜姫","gender":"女","motif":"ほめると、しっぽの宝石がひとつ増える。"},{"id":"fu_terra_noctis","kind":"fusion","type":"terra","sub":"noctis","word":"化石","name":"化石の恐竜王","gender":"モンスター","motif":"一億年ぶりに起きたら、朝ごはんがなくなっていた。"},{"id":"fu_terra_mecha","kind":"fusion","type":"mecha","sub":"terra","word":"要塞","name":"要塞の将軍","gender":"男","motif":"「守りは最大の守り」が口ぐせ。"},{"id":"fu_lumina_lumina","kind":"fusion","type":"lumina","sub":"lumina","word":"銀河","name":"銀河の歌姫","gender":"女","role":"buff","motif":"声が星に届くまで、あと四百年かかる。"},{"id":"fu_lumina_noctis","kind":"fusion","type":"noctis","sub":"lumina","word":"日食","name":"日食の竜","gender":"モンスター","motif":"昼を食べて、夜を吐く。"},{"id":"fu_lumina_mecha","kind":"fusion","type":"mecha","sub":"lumina","word":"聖剣","name":"聖剣の守護騎士","gender":"男","motif":"剣がまぶしすぎて、自分ではまだちゃんと見たことがない。"},{"id":"fu_noctis_noctis","kind":"fusion","type":"noctis","sub":"noctis","word":"虚無","name":"虚無の魔王","gender":"モンスター","motif":"何もないところに座っている。何もないのに、偉そう。"},{"id":"fu_noctis_mecha","kind":"fusion","type":"mecha","sub":"noctis","word":"魔剣","name":"魔剣の剣鬼","gender":"男","motif":"剣に「どっちが主人だ」と、毎朝聞かれる。"},{"id":"fu_mecha_mecha","kind":"fusion","type":"mecha","sub":"mecha","word":"鋼鉄","name":"鋼鉄の巨兵","gender":"機械","motif":"さびが天敵。梅雨のあいだは、ずっと機嫌が悪い。"}];
 window.VO=["awaken", "boss", "catch", "combo", "crit", "fight", "first", "ko", "leader", "levelup", "lose", "newchar", "one", "ready", "skill", "sr", "ssr", "start", "three", "title", "two", "ult", "unseal", "ur", "vs", "weak", "win", "yourturn"];window.BGM_LOOPS={"battle": {"a": 21.16, "b": 93.34531}, "boss": {"a": 19.09, "b": 86.99624}, "home": {"a": 27.65, "b": 91.77218}, "win": {"a": 18.66, "b": 46.12315}};
 // ===================================================================
 // サウンド：効果音（WebAudioでその場で合成）、ボイス（Geminiで生成した ui/vo/*.mp3）、音楽（Geminiで作った ui/bgm/*.mp3）
@@ -3508,9 +3697,9 @@ const SFX={
   scan(){ tone({f:1760,type:'square',d:.08,v:.08,lp:6000}); tone({f:2637,type:'square',t:.07,d:.1,v:.06,lp:6000}) },
   charge(){ bgmDuck(.25,4.5); tone({f:110,f2:880,type:'sawtooth',a:.02,d:.85,v:.07,lp:2200,q:6}); noise({f:400,f2:5000,a:.1,d:.8,v:.08,q:2}) },
   crack(){ noise({type:'highpass',f:2500,d:.18,v:.45}); noise({f:900,d:.35,v:.25,q:.7,t:.04}); tone({f:90,f2:40,type:'sine',d:.4,v:.35}) },
-  pillar(r){ const k=['N','R','SR','SSR','UR'].indexOf(r);
+  pillar(r){ const k=['N','R','SR','SSR','UR','MY'].indexOf(r);
     tone({f:55,f2:30,type:'sine',d:1.1,v:.45}); noise({type:'lowpass',f:3000,f2:300,d:1.2,v:.35,rev:1});
-    const base=[72,74,76,79,84][Math.max(0,k)]; arp([base,base+4,base+7,base+12].concat(k>=3?[base+16,base+19]:[]),.07,{d:.9,v:.12});
+    const base=[72,74,76,79,84,86][Math.max(0,k)]; arp([base,base+4,base+7,base+12].concat(k>=3?[base+16,base+19]:[]),.07,{d:.9,v:.12});
     if(k>=3) arp([base+24,base+28,base+31],.09,{t:.45,d:1.2,v:.08,o:{type:'sine'}});
     if(k>=4) noise({type:'highpass',f:6000,a:.3,d:1.6,v:.12,rev:1,t:.3}) },
   whoosh(){ noise({f:300,f2:4000,a:.06,d:.25,v:.35,q:1.4}) },
@@ -3549,6 +3738,15 @@ const SFX={
   line(n){ const k=Math.min(n-1,3)*2; tone({f:70,f2:32,type:'sine',d:.6,v:.5}); arp([72,76,79,84,88,91].map(x=>x+k),.06,{t:.04,d:.55,v:.12}); arp([84,88,91].map(x=>x+k),.0,{t:.46,d:1,v:.08}); noise({type:'highpass',f:6000,a:.12,d:1.1,v:.09,rev:1,t:.3}) },
   chest(){ for(let i=0;i<7;i++) noise({type:'lowpass',f:900,t:.36+i*.05,d:.05,v:.12+i*.03}); tone({f:120,f2:50,type:'sine',t:.3,d:.2,v:.4}); tone({f:70,f2:32,type:'sine',t:.8,d:.6,v:.55}); arp([79,84,88,91,96,100],.055,{t:.82,d:.7,v:.1,o:{type:'sine'}}); noise({type:'highpass',f:6500,a:.1,t:.82,d:1,v:.09,rev:1}) },
   gem(){ arp([96,103],.05,{d:.22,v:.05,o:{type:'sine'}}) },
+  // 融合：2つの音が近づいてひとつになる → 「10」
+  fuse(){ bgmDuck(.2,4.6); tone({f:98,f2:392,type:'sawtooth',a:.05,d:1.22,v:.08,lp:1700,q:5}); tone({f:1568,f2:392,type:'sawtooth',a:.05,d:1.22,v:.05,lp:3000}); noise({f:300,f2:5200,a:.8,d:.48,v:.16,q:2}); for(let i=0,t=.1;i<10;t+=.19-i*.012,i++) tone({f:66+i*8,f2:44,type:'sine',t,d:.09,v:.34}) },
+  ten(){ tone({f:66,f2:26,type:'sine',d:1,v:.65}); noise({type:'lowpass',f:4200,f2:240,d:.7,v:.45,rev:1}); arp([74,81,86,93],.05,{d:1,v:.13}); arp([98,105],0,{t:.22,d:1.2,v:.05,o:{type:'sine'}}) },
+  // 二重封印：音が消える → 心臓の音 → 鎖がかかる → 切れる → 目覚める
+  hush(){ bgmDuck(0,60); noise({type:'lowpass',f:2600,f2:90,a:.01,d:1.2,v:.32,rev:1}); tone({f:440,f2:82,type:'triangle',d:1.3,v:.13,rev:1}) },
+  beat(k=0){ for(const t of [0,.19]){ tone({f:150+k*12,f2:52,type:'triangle',t,d:.17,v:t?.34:.5}); noise({type:'lowpass',f:480,f2:110,t,d:.13,v:t?.22:.34}) } if(k===1) arp([81,88,93],.09,{t:.05,d:1.4,v:.05,o:{type:'sine'}}) },
+  clank(i=0){ for(const [f,t] of [[1370,0],[2150,.02],[3290,.05]]) tone({f:f*(1+i*.07),type:'triangle',t:t+.17,d:.26,v:.09,rev:1}); noise({type:'highpass',f:3200,t:.17,d:.12,v:.34,rev:1}); tone({f:170,f2:60,type:'triangle',t:.17,d:.16,v:.36}) },
+  snap(n=0){ noise({type:'highpass',f:2400,d:.2,v:.5}); noise({type:'lowpass',f:1800,f2:200,d:.35,v:.4,rev:1}); [2093,2794,1865,3136,2489].forEach((f,i)=>tone({f:f*(1+n*.08),type:'triangle',t:.02+i*.045,d:.3,v:.09,rev:1})); tone({f:190,f2:44,type:'triangle',d:.4,v:.5}); arp([69,73,76,81].map(x=>x+n*4),.045,{t:.07,d:.7,v:.09}) },
+  awake(){ bgmDuck(.22,6.5); this.pillar('MY'); noise({type:'highpass',f:900,f2:9000,a:.5,d:.14,v:.3,rev:1}); arp([62,69,74,78,81,86,90,93,98],.055,{t:.5,d:1.8,v:.1}); arp([98,102,105,110],.08,{t:1.05,d:1.8,v:.06,o:{type:'sine'}}) },
   sel(){ tone({f:880,f2:1320,type:'triangle',d:.07,v:.09}); tone({f:2640,type:'sine',t:.03,d:.08,v:.035}) },
   ok(){ tone({f:523,f2:1046,type:'square',d:.09,v:.06,lp:3600}); tone({f:1568,type:'triangle',t:.05,d:.16,v:.07,rev:1}); noise({type:'highpass',f:5000,d:.07,v:.12}) },
   ng(){ tone({f:196,type:'square',d:.08,v:.07,lp:900}); tone({f:165,type:'square',t:.1,d:.12,v:.07,lp:900}) },
@@ -3618,6 +3816,10 @@ const ELTRAIT={fire:{n:'燃焼',d:'攻撃時15%で相手を「やけど」にす
   thunder:{n:'感電',d:'攻撃時8%で相手を「スタン」させる'},wind:{n:'疾風',d:'12%の確率で攻撃を回避する'},
   earth:{n:'大地の守り',d:'受けるダメージを12%カット'},light:{n:'光の加護',d:'ターンの終わりにHPを4%回復'},
   dark:{n:'闇討ち',d:'会心ダメージが1.6倍→1.9倍'},steel:{n:'鋼の体',d:'「毒」「やけど」を受けない＋開始時に最大HP8%のバリア'}};
+const TRV={fire:[0,.15,.25],water:[0,.08,.14],thunder:[0,.08,.14],wind:[0,.12,.2],earth:[1,.88,.8],light:[0,.04,.07],dark:[1.6,1.9,2.2],steel:[0,.08,.16]};
+const TRX={fire:['15%','25%'],water:['8%','14%'],thunder:['8%','14%'],wind:['12%','20%'],earth:['12%','20%'],light:['4%','7%'],dark:['1.9倍','2.2倍'],steel:['HP8%','HP16%']};
+const trv=(u,k)=>TRV[k][(u.el===k?1:0)+(u.el2===k?1:0)], trText=(k,dbl)=>dbl?ELTRAIT[k].d.replace(TRX[k][0],TRX[k][1]):ELTRAIT[k].d;
+const shareEl=(a,b)=>a.el===b.el||!!a.el2&&(a.el2===b.el||a.el2===b.el2)||!!b.el2&&b.el2===a.el;   // 同じ属性を1つでももっているか
 const BEATS = {fire:'wind',wind:'earth',earth:'thunder',thunder:'water',water:'fire'};
 function affinity(a,d){
   if(BEATS[a]===d) return 1.5;
@@ -3631,8 +3833,9 @@ const RAR = [
  {r:'SR', w:17, mul:1.4, col:'#c06bff'},
  {r:'SSR',w:7,  mul:1.7, col:'#ffd25a'},
  {r:'UR', w:1,  mul:2.1, col:'#ff5ac8'},
+ {r:'MY', w:0,  mul:2.5, col:'#fff0b0'},   // 神話級。バーコードの抽選（w）では出ない
 ];
-const RORD = {N:0,R:1,SR:2,SSR:3,UR:4};
+const RORD = {N:0,R:1,SR:2,SSR:3,UR:4,MY:5};
 
 // ===== 乱数（番号から決まる） =====
 function hash(str){let h=2166136261>>>0;for(const c of str){h^=c.charCodeAt(0);h=Math.imul(h,16777619)>>>0}
@@ -3648,7 +3851,7 @@ function validEAN(code){
 // 二つ名（キャラ名の前につく）
 const TITLE1 = ['紅蓮の','蒼天の','迅雷の','疾風の','不動の','白銀の','漆黒の','鋼鉄の','黄昏の','暁の','月影の','星屑の','深淵の','灼熱の','氷結の','雷鳴の','翠緑の','黄金の','真紅の','無垢の','孤高の','流浪の','不屈の','神速の','幻影の','聖なる','禁断の','覚醒せし','永劫の','天翔ける','地を穿つ','夢見る','微笑みの','嵐を呼ぶ','運命の','最果ての','百戦の','気高き','電脳の','名もなき'];
 // カタログから「タイプ×レア度」のキャラを選ぶ。その枠にまだ絵がなければ近いレア度の絵を使う
-const KIND={hero:'ブレイバー',monster:'モンスター',mob:'モブ'};
+const KIND={hero:'ブレイバー',monster:'モンスター',mob:'モブ',fusion:'融合体',myth:'神話級'};
 const KMUL={hero:1,monster:1.03,mob:0.82};   // モブは弱い
 function pickEntry(type, tier, R, kinds){
   const r=R(); const ok=e=>!kinds||kinds.includes(e.kind||'hero'); const order=[tier]; for(let d=1;d<5;d++){ const lo=RORD[tier]-d, hi=RORD[tier]+d; if(lo>=0)order.push(RAR[lo].r); if(hi<=4)order.push(RAR[hi].r) }
@@ -3699,7 +3902,32 @@ function makeChar(code, opts={}){
   return {code:digits, type:type.id, rar:rar.r, kind:(entry&&entry.kind)||'hero', role:(entry&&entry.role)||undefined, img:entry?entry.id:null, base:base_name, title, name, st, hue, shiny, lv:1, exp:0, valid, bonus, t:Date.now()};
 }
 function T(c){return TYPES.find(t=>t.id===c.type)}
-function E(c){return CATALOG.find(e=>e.id===c.img)}
+function E(c){return SPMAP[c.img]||CATALOG.find(e=>e.id===c.img)}
+// ===== 特別なキャラ（special.json の融合体と神話級）。カタログとは別で、バーコードの抽選には入らない =====
+const SPECIAL=window.SPECIAL||[], SPMAP=Object.fromEntries(SPECIAL.map(e=>[e.id,e])), FUS=SPECIAL.filter(e=>e.kind==='fusion'), MYS=SPECIAL.filter(e=>e.kind==='myth');
+SPECIAL.forEach(e=>{ if(e.p&&!IMG[e.id]) IMG[e.id]='special/'+e.id+IMGX });   // p：絵ができている。まだのものは spPic が仮の絵を描く
+const isSpec=c=>c.kind==='fusion'||c.kind==='myth', typeOf=id=>TYPES.find(t=>t.id===id), typeOfEl=el=>TYPES.find(t=>t.el===el);
+// el2：2つめの属性。融合体はもう1体の素材の属性（同じなら特性が強くなる）、神話級は自分の属性をもう1つ
+const elsOf=c=>c.kind==='fusion'&&c.el2?[T(c).el,c.el2]:[T(c).el], elIcon=c=>elsOf(c).map(k=>EL[k]).join(''), elName=c=>elsOf(c).map(k=>ELNAME[k]).join('×');
+const rarName=c=>c.kind==='fusion'?'融合':c.rar==='MY'?'神話':c.rar, rcls=c=>c.kind==='fusion'?`r-SSR fu${c.up?' up':''} e1-${T(c).el} e2-${c.el2}`:'r-'+c.rar;
+const shareC=(a,b)=>elsOf(a).some(k=>elsOf(b).includes(k));
+// 融合体の番号：F＝融合体・G＝同じ融合体を重ねた「真の姿」／3けた＝素材の強さ（%）／S＝色違い・N＝ふつう／残り＝個体差の種。番号だけで同じ強さを作り直せる
+const FCODE=/^([FG])(\d{3})([NS])([0-9A-Z]+)(-\d+)?$/;
+const SPFIX={blaze:s=>{s.atk*=1.08},aqua:s=>{s.hp*=1.06},volt:s=>{s.spd*=1.1},gale:s=>{s.spd*=1.1},terra:s=>{s.def*=1.12;s.hp*=1.03},lumina:s=>{s.hp*=1.06},noctis:s=>{s.crt+=8;s.atk*=1.03},mecha:s=>{s.def*=1.1}};
+function fuChar(id,code,lv=1){
+  const e=SPMAP[id], m=FCODE.exec(code); if(!e||e.kind!=='fusion'||!m) return null;
+  const up=m[1]==='G', shiny=m[3]==='S', R=rng(hash('FU'+id+m[4])), g=()=>.94+R()*.12, b=1.7*Math.max(85,Math.min(125,+m[2]))/100*(up?1.15:1)*(shiny?1.08:1);
+  const st={hp:900*g()*b,atk:160*g()*b,def:100*g()*b,spd:128*g(),crt:8+R()*12}; SPFIX[e.type](st); SPFIX[e.sub](st); for(const k in st) st[k]=Math.round(st[k]);
+  const title=up?'真・':''; return {code,type:e.type,el2:typeOf(e.sub).el,rar:'SSR',kind:'fusion',role:e.role,up:up?1:0,img:id,base:e.name,title,name:title+e.name,st,hue:shiny?150+Math.round(R()*60):0,shiny,lv,exp:0,valid:false,bonus:'',claimed:1};
+}
+// 神話級の番号：M＋種類（2けた）－世界で見つかった順（4けた）。強さは種類ごとに決まっていて、だれのものでも同じ
+const MCODE=/^M(\d\d)-(\d{4})$/, MYF={my_01:[.95,1.12,.93,1,20],my_02:[1.16,.96,1.02,1,14],my_03:[.92,1.08,.92,1.15,20],my_04:[.96,1.02,.94,1.22,18],my_05:[1.1,.92,1.2,.9,12],my_06:[1.12,.96,1.06,1.02,14],
+  my_07:[.92,1.14,.92,1.02,28],my_08:[1,1.04,1.12,.92,16],my_09:[1.06,.98,1.06,1.04,16],my_10:[.94,1.08,.92,1.14,22],my_11:[1.2,.9,1.12,.92,12],my_12:[.98,.98,1.06,1.18,18]};   // HP・攻撃・防御・速さのかたよりと、会心
+function myChar(id,code,lv=1){
+  const e=SPMAP[id], f=MYF[id], m=MCODE.exec(code); if(!e||!f||!m||'my_'+m[1]!==id) return null;
+  const st={hp:2565*f[0],atk:456*f[1],def:285*f[2],spd:128*f[3],crt:f[4]}; for(const k in st) st[k]=Math.round(st[k]);
+  return {code,type:e.type,el2:typeOf(e.type).el,rar:'MY',kind:'myth',role:e.role,img:id,base:e.name,title:'',name:e.name,st,hue:0,shiny:false,lv,exp:0,valid:false,bonus:'',claimed:1};
+}
 function lvStat(c,k){const m=1+(c.lv-1)*0.06; return Math.round(c.st[k]*(k==='crt'?1:(k==='spd'?1+(c.lv-1)*0.02:m)))}
 function power(c){return Math.round(lvStat(c,'hp')/4+lvStat(c,'atk')*2+lvStat(c,'def')*1.5+lvStat(c,'spd'))}
 function expNeed(lv){return 40+lv*25}
@@ -3708,22 +3936,35 @@ function expNeed(lv){return 40+lv*25}
 function imgOf(c){
   let id = typeof c==='string' ? c : c.img;
   if(id && IMG[id]) return IMG[id];
+  if(id && SPMAP[id]) return spPic(SPMAP[id]);
   const t = typeof c==='string' ? (TYPES.find(x=>x.id===c)||TYPES.find(x=>c.startsWith(x.id))) : T(c);
   const fb = CATALOG.find(e=>e.type===t.id);
   if(fb && IMG[fb.id]) return IMG[fb.id];
   const svg=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><radialGradient id="g"><stop offset="0" stop-color="${t.col}"/><stop offset="1" stop-color="#05060f"/></radialGradient></defs><rect width="100" height="100" fill="url(#g)"/><circle cx="50" cy="34" r="13" fill="#0008"/><path d="M26 92 Q30 52 50 50 Q70 52 74 92Z" fill="#0008"/></svg>`;
   return 'data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg);
 }
+// 絵のかわり。q なし：まだ絵のない特別なキャラ（2つの属性の紋章と名前の文字）　q あり：まだ見つけていないもの（？）
+const SPSVG={};
+function spPic(e,q){
+  const key=e.id+(q||''); if(SPSVG[key]) return SPSVG[key];
+  const a=typeOf(e.type), b=typeOf(e.sub||e.type), w=q||e.word||e.name.slice(0,3), my=e.kind==='myth', gl=(t,x,y,s,o)=>`<g transform="translate(${x} ${y}) scale(${s})" color="#fff" fill="currentColor" opacity="${o}">${ELP[t.el]}</g>`;
+  const svg=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200"><defs><linearGradient id="g" x2="1" y2="1"><stop stop-color="${a.col}"/><stop offset=".5" stop-color="${my?'#2a1a5a':'#1a0f30'}"/><stop offset="1" stop-color="${b.col}"/></linearGradient><radialGradient id="r"><stop stop-color="#fff" stop-opacity="${q?.25:.8}"/><stop offset=".4" stop-color="${a.col}" stop-opacity=".45"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient></defs>
+    <rect width="200" height="200" fill="url(#g)"/>${q?'<rect width="200" height="200" fill="#05040e" opacity=".5"/>':''}<circle cx="100" cy="90" r="96" fill="url(#r)"/><g fill="none" stroke="#fff" stroke-opacity=".4"><circle cx="100" cy="90" r="66"/><circle cx="100" cy="90" r="74" stroke-dasharray="3 7" stroke-width="3"/></g>
+    ${my||e.sub===e.type?gl(a,52,42,4,q?.25:.85):gl(a,38,38,3,q?.25:.85)+gl(b,90,70,3,q?.25:.85)}<text x="100" y="${q?128:172}" text-anchor="middle" font-family="Hiragino Sans,Noto Sans JP,sans-serif" font-weight="900" font-size="${q?104:Math.min(54,170/w.length)}" fill="#fff" stroke="#0a0618" stroke-width="${q?0:9}" paint-order="stroke">${w}</text></svg>`;
+  return SPSVG[key]='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg);
+}
 function imgTag(c,extra=''){return `<img src="${imgOf(c)}" loading="lazy" style="filter:hue-rotate(${c.hue||0}deg) ${c.shiny?'saturate(1.25)':''};${extra}" alt="">`}
 
 const PMAX=9, ROWN=['前衛','中衛','後衛'];
-// ===== ランク（SSS〜D）とパーティーの上限 =====
-const RANKS=['SSS','SS','S','AA','A','B','C','D'];
-const RANKCAP={SSS:1,SS:1,S:2,AA:2,A:3,B:4,C:9,D:9};
-const RANKCOL={SSS:'#ff5ac8',SS:'#ffd25a',S:'#ff8a3d',AA:'#c06bff',A:'#4fa3ff',B:'#4fe0a0',C:'#b8bfd0',D:'#a08060'};
+// ===== ランク（SSS〜D）と、パーティーの総コスト =====
+// 強いランクほどコストが高い。全員のコストの合計を COSTMAX までにおさめる
+const RANKS=['MY','SSS','SS','S','AA','A','B','C','D'], rkName=r=>r==='MY'?'神話':r;
+const COST={MY:12,SSS:9,SS:7,S:6,AA:5,A:4,B:3,C:2,D:1}, COSTMAX=50;
+const RANKCOL={MY:'#fff0b0',SSS:'#ff5ac8',SS:'#ffd25a',S:'#ff8a3d',AA:'#c06bff',A:'#4fa3ff',B:'#4fe0a0',C:'#b8bfd0',D:'#a08060'};
 // 個体の素質（同じレア度の中での能力の高さ）
 function quality(c){const m=RAR.find(x=>x.r===c.rar).mul;return (c.st.hp/900+c.st.atk/160+c.st.def/100)/(3*m)}
 function rankOf(c){
+  if(c.kind==='fusion') return c.up?'SS':'S'; if(c.rar==='MY') return 'MY';
   const q=quality(c), k=c.kind||'hero';
   if(c.rar==='UR') return q>=1.02?'SSS':'SS';
   if(c.rar==='SSR') return q>=1.08?'SS':'S';
@@ -3732,14 +3973,24 @@ function rankOf(c){
   if(k==='mob') return 'D';
   return q>=1.0?'C':'D';
 }
-function rankBadge(c,cls=''){const r=rankOf(c);return `<span class="rk rk-${r} ${cls}" style="--rk:${RANKCOL[r]}">${r}</span>`}
-function partyRankCount(codes){const n={};codes.map(x=>S.chars.find(c=>c.code===x)).filter(Boolean).forEach(c=>{const r=rankOf(c);n[r]=(n[r]||0)+1});return n}
-function canJoin(code,codes){const c=S.chars.find(x=>x.code===code);if(!c)return false;const r=rankOf(c),n=partyRankCount(codes);return (n[r]||0)<RANKCAP[r]}
-// 上限を超えたパーティーを直す（先に入っているキャラを優先）
+function rankBadge(c,cls='',co){const r=rankOf(c);return `<span class="rk rk-${r} ${cls}" style="--rk:${RANKCOL[r]}">${rkName(r)}${co?`<i class="cst">${COST[r]}</i>`:''}</span>`}
+const charOf=code=>S.chars.find(c=>c.code===code), costOf=c=>COST[rankOf(c)], partyCost=codes=>codes.reduce((a,x)=>{const c=charOf(x);return a+(c?costOf(c):0)},0);
+function canJoin(code,codes){const c=charOf(code);return !!c&&partyCost(codes)+costOf(c)<=COSTMAX}
+// 総コストを超えたパーティーを直す（先に入っているキャラを優先）
 function fixParty(){const keep=[],drop=[];for(const code of S.party){if(keep.length<PMAX&&canJoin(code,keep))keep.push(code);else drop.push(code)}S.party=keep;return drop.length}
+// おまかせ：総コストの中で、戦力の合計がいちばん高くなる組み合わせ（同じコストなら、戦力の高い9体までしか選ばれない）
+function bestParty(){
+  const by={}; for(const c of S.chars) (by[costOf(c)]=by[costOf(c)]||[]).push([power(c),c]);
+  const dp=Array.from({length:PMAX+1},()=>Array(COSTMAX+1).fill(null)); dp[0].fill({p:0,l:null});       // dp[人数][コスト]：それ以内での、いちばん高い戦力
+  for(const k in by) for(const [p,c] of by[k].sort((a,b)=>b[0]-a[0]).slice(0,PMAX)) for(let n=PMAX;n>0;n--) for(let w=COSTMAX;w>=k;w--){ const q=dp[n-1][w-k]; if(q&&(!dp[n][w]||q.p+p>dp[n][w].p)) dp[n][w]={p:q.p+p,l:[c,q.l]} }
+  const r=dp.slice(1).map(x=>x[COSTMAX]).filter(Boolean).sort((a,b)=>b.p-a.p)[0], t=[]; for(let l=r&&r.l;l;l=l[1]) t.push(l[0]); if(!t.length) return [];
+  // 並べ方：リーダースキルがいちばん効く子を先頭（前衛の左）に。かたい子を前、攻撃の強い子を後ろに
+  const gain=L=>{ const l=skillsOf(L).leader, n=f=>t.filter(f).length; return (l.m-1)*({el:n(c=>shareC(c,L))*2,all:t.length*.8,kind:n(c=>(c.kind||'hero')===(L.kind||'hero'))*1.6,front:7.8,back:3.9,speed:t.length*.4,atkAll:t.length*1.2}[l.k]||0) }, hard=c=>lvStat(c,'hp')*(1+lvStat(c,'def')*.009);
+  const L=t.slice().sort((a,b)=>gain(b)-gain(a))[0], rest=t.filter(c=>c!==L).sort((a,b)=>hard(b)-hard(a)), front=rest.splice(0,2); rest.sort((a,b)=>lvStat(a,'atk')-lvStat(b,'atk')); return [L,...front,...rest];
+}
 const rowOf=i=>Math.floor(i/3);
 // ===== セーブ =====
-let S = {chars:[], party:[], floor:1, best:1, wins:0};   // ほかに pname 名前／who 端末の番号／tlv・texp チーム／cry 結晶／bg 今日のビンゴ／bestCh 最高チェイン など
+let S = {chars:[], party:[], floor:1, best:1, wins:0};   // ほかに slQ・slH 二重封印／pname 名前／who 端末の番号／tlv・texp チーム／cry 結晶／bg 今日のビンゴ／bestCh 最高チェイン など
 function load(){try{const d=JSON.parse(localStorage.getItem('bb_save')||'null'); if(d) S=Object.assign(S,d)}catch(e){}}
 function save(){ try{ localStorage.setItem('bb_save',JSON.stringify(S)) }catch(e){ try{ localStorage.setItem('bb_save',JSON.stringify(S,(k,v)=>k==='_sk'||k==='_gr'?undefined:v)) }catch(e){} } }   // いっぱいのときは、計算し直せる控え（技と成長）を外す
 load();
@@ -3749,12 +4000,13 @@ const $=s=>document.querySelector(s);
 function toast(m){const t=$('#toast');t.textContent=m;t.style.display='block';clearTimeout(t._t);t._t=setTimeout(()=>t.style.display='none',2200)}
 const GEM='<svg class="gem" viewBox="0 0 20 22" aria-hidden="true"><path d="M10 1l8 7-8 13L2 8z" fill="#3ac6ff"/><path d="M10 1l4 7-4 13L6 8z" fill="#c9f6ff"/><path d="M2 8h16" stroke="#fff" stroke-width="1.200"/></svg>';
 document.querySelectorAll('header .cry,#rCry').forEach(e=>e.insertAdjacentHTML('afterbegin',GEM));
-function hdr(){ $('#hdr').innerHTML=`<b>${S.chars.length}</b>体 ・ <b>${S.best}</b>F`; document.querySelectorAll('.cryn').forEach(e=>e.textContent=((S.cry||0)-(RUSH?RUSH.pend:0)).toLocaleString()) }
+function hdr(){ $('#hdr').innerHTML=`<b>${S.chars.length}</b>体 ・ <b>${S.best}</b>F`; document.querySelectorAll('.cryn').forEach(e=>e.textContent=((S.cry||0)-(RUSH?RUSH.pend:0)).toLocaleString()); $('nav button[data-p=box]').classList.toggle('dot',(S.cry||0)>=FCOST[0]&&fuList().some(x=>x.nw)) }
 document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>go(b.dataset.p));
 function go(p){
   document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b.dataset.p===p));
   document.querySelectorAll('.page').forEach(x=>x.classList.toggle('on',x.id==='p-'+p));
   if(p!=='scan'){ window.__qrMode=false; if(RUSH){ $('#p-scan').classList.remove('rush'); endRush(false) } else stopCam() } else renderBingo();
+  pUndo=null; pSum=-1; document.body.dataset.pg=p;
   if(p==='battle'){ bgmRaw('battle'); S.party.forEach(x=>{ const c=S.chars.find(y=>y.code===x); if(c) new Image().src=imgOf(c) }) }   // バトルの曲と、出撃する仲間の絵を先に取ってきておく
   ({scan:renderRecent,box:renderBox,party:renderParty,battle:renderBattleMenu,dex:renderDex})[p]?.();
   hdr(); window.scrollTo(0,0);
@@ -3764,53 +4016,59 @@ $('#modal').onclick=e=>{if(e.target.id==='modal'&&!$('#fName'))closeModal()};
 
 function bigCard(c, withBtns=true, grow=false){
   const t=T(c), rr=RAR.find(x=>x.r===c.r||x.r===c.rar);
-  return `<div class="big r-${c.rar}" style="border-color:${rr.col}">
+  return `<div class="big ${rcls(c)}"${c.kind==='fusion'?'':` style="border-color:${rr.col}"`}>
     ${imgTag(c)}${RORD[c.rar]>=3?'<div class="shine"></div>':''}
-    <div class="tag">${rankBadge(c,'lg')}<span class="rr2" style="color:${rr.col}">${c.rar}${c.shiny?' ★':''}</span></div><div class="aura a-${c.rar}"></div>
-    <div class="bc">▥ ${c.code}</div>
+    <div class="tag">${rankBadge(c,'lg')}${c.rar==='MY'?'':`<span class="rr2" style="color:${rr.col}">${rarName(c)}${c.shiny?' ★':''}</span>`}<span class="rr2 co">コスト ${costOf(c)}</span></div><div class="aura a-${c.rar}"></div>
+    <div class="bc">${codeTag(c)}</div>
     <div class="info">
       ${finderHTML(c)}
-      <div class="eltr el-${t.el}"><b>${EL[t.el]} ${ELNAME[t.el]}属性の特性「${ELTRAIT[t.el].n}」</b>${ELTRAIT[t.el].d}</div>
+      ${traitHTML(c)}
       ${isBuff(c)?'<div class="rolebf">🎺 バフキャラ（味方を強くする支援役）</div>':''}
-      <div class="ttl">${EL[t.el]} ${ELNAME[t.el]}属性 ／ ${(c.kind&&c.kind!=='hero')?KIND[c.kind]+'（'+t.cls.replace(/^.の/,'')+'型）':t.cls}${c.bonus?' ／ '+c.bonus:''}${c.shiny?' ／ <b style="color:#5affd2">★色違い</b>':''}</div>
+      <div class="ttl">${elIcon(c)} ${elName(c)}属性 ／ ${isSpec(c)?KIND[c.kind]+(c.up?'（真の姿）':''):(c.kind&&c.kind!=='hero')?KIND[c.kind]+'（'+t.cls.replace(/^.の/,'')+'型）':t.cls}${c.bonus?' ／ '+c.bonus:''}${c.shiny?' ／ <b style="color:#5affd2">★色違い</b>':''}</div>
       <div class="nm">${c.name} <span style="font-size:13px;color:var(--sub)">Lv.${c.lv}</span></div>
       <div class="stats">
         <div>HP<b>${lvStat(c,'hp')}</b></div><div>攻撃<b>${lvStat(c,'atk')}</b></div>
         <div>防御<b>${lvStat(c,'def')}</b></div><div>速さ<b>${lvStat(c,'spd')}</b></div>
         <div>会心<b>${c.st.crt}%</b></div><div>戦力<b>${power(c)}</b></div>
       </div>
-      ${c.t?`<div class="muted" style="font-size:11px;margin-top:2px">あなたが解放した日時：${fmtDT(c.t)}</div>`:''}
-      ${grow?growHTML(c,grow===true?'':grow):''}
+      ${c.t&&c.kind!=='myth'?`<div class="muted" style="font-size:11px;margin-top:2px">${c.kind==='fusion'?'融合した日時':'あなたが解放した日時'}：${fmtDT(c.t)}</div>`:''}
+      ${charOf(c.code)===c?fuHint(c):''}${grow?growHTML(c,grow===true?'':grow):''}
       ${skillHTML(c)}
       ${growthHTML(c)}
       ${E(c)&&E(c).motif?`<div class="muted" style="margin-top:6px">${E(c).motif}</div>`:''}
-      <div class="muted" style="margin-top:4px">出現率 <b style="color:var(--gold)">1/${odds(c).toLocaleString()}</b>　（全${CATALOG.length}体中）</div>
+      <div class="muted" style="margin-top:4px">${c.kind==='fusion'?`モブの融合でだけ生まれる（全${FUS.length}種類）`:c.kind==='myth'?`およそ300本に1本の「二重封印」（全${MYS.length}種類）`:`出現率 <b style="color:var(--gold)">1/${odds(c).toLocaleString()}</b>　（全${CATALOG.length}体中）`}</div>
       ${c.lv<50?`<div class="muted" style="margin-top:6px">EXP ${c.exp}/${expNeed(c.lv)}</div>`:''}
     </div>
   </div>
   ${withBtns?`<button class="btn sub" onclick="closeModal()">閉じる</button>`:''}`;
 }
 
+// 右上の番号。バーコードは、最後の数字（ビンゴと融合に使う）を大きく出す
+const codeTag=c=>c.kind==='fusion'?(c.up?'同じ融合体 ×2':c.from?c.from.map(f=>f.d).join('＋')+(c.from[0].d?'＝10':''):'融合体'):c.kind==='myth'?'二重封印':`▥ ${c.code.slice(0,-1)}<b class="ld">${c.code.slice(-1)}</b>`;
+// 属性の特性。融合体は2つ、同じ属性どうしと神話級は1つで強い
+function traitHTML(c){ const e=elsOf(c), two=e.length>1&&e[0]!==e[1]; return (two?e:e.slice(0,1)).map(k=>`<div class="eltr el-${k}"><b>${EL[k]} ${ELNAME[k]}属性の特性「${ELTRAIT[k].n}」${isSpec(c)&&!two?'<em>強化</em>':''}</b>${trText(k,isSpec(c)&&!two)}</div>`).join('') }
+
 // ===== 召喚 =====
 async function summon(raw,fmt){
   const code=(raw||'').replace(/\D/g,'');
   if(code.length<6){toast('番号が短すぎます（6桁以上）');return}
   const ex=S.chars.find(c=>c.code===code);
-  if(ex){ const ev=dayRead(code,fmt); save(); hdr(); renderBingo(); $('#modalIn').innerHTML=`<div class="muted" style="text-align:center;margin-bottom:8px">この封印はすでに解放済み</div>`+evHTML(ev)+bigCard(ex,true,true); $('#modal').classList.add('on'); return }
+  if(ex){ const ev=dayRead(code,fmt); save(); hdr(); renderBingo(); $('#modalIn').innerHTML=`<div class="muted" style="text-align:center;margin-bottom:8px">この封印はすでに解放済み</div>`+evHTML(ev)+bigCard(ex,true,true); $('#modal').classList.add('on'); if(needSeal(ex)) claimChar(ex).then(r=>{ takeSeal(ex,r); save(); sealSoon() }); return }
   let c=makeChar(code);
   // 封印台帳に問い合わせ：先に誰かが解放していれば、その人と同じキャラになる
   const ck=claimChar(c);
   const sumP=playSummon(c);           // 演出は先に始めておく
-  c=applyClaim(c,await ck);
+  const r=await ck; c=applyClaim(c,r);
   S.chars.push(c);
   if(S.party.length<PMAX&&canJoin(code,S.party)) S.party.push(code);
+  takeSeal(c,r);
   const ev=dayRead(code,fmt); save(); hdr(); renderBingo();
   roomModal(''); await sumP;     // うしろに暗い幕を敷いておく（演出のつなぎ目で、もとの画面がちらつかないように）
-  if(c.first) await firstDiscovery(c);
+  if(newWF(c)) await firstDiscovery(c);
   $('#modalIn').innerHTML=`<div class="sumrays" style="--rc:${RAR.find(x=>x.r===c.rar).col}"></div><div class="sumttl" style="color:${RAR.find(x=>x.r===c.rar).col}">${c.rar==='UR'?'★★★ 伝説の封印が解かれた ★★★':c.rar==='SSR'?'★ SSR ブレイバー解放！ ★':'新しいブレイバーが目覚めた！'}</div>${evHTML(ev)}<div class="summon reveal r-${c.rar}" style="--rc:${RAR.find(x=>x.r===c.rar).col}">${bigCard(c)}</div>`;
   $('#modal').classList.add('on'); renderRecent();
   countUp($('#modalIn'));
-  voiceSoon(({UR:'ur',SSR:'ssr',SR:'sr'})[c.rar]||'newchar',250);
+  voiceSoon(({UR:'ur',SSR:'ssr',SR:'sr'})[c.rar]||'newchar',250); sealSoon();
 }
 
 // ===== カメラ読取（強化版：ZXing-C++ WASM ＋ 高解像度カメラ ＋ 枠内だけを読む） =====
@@ -3950,49 +4208,60 @@ function sorted(){
   if(sortKey==='el') a.sort((x,y)=>TYPES.indexOf(T(x))-TYPES.indexOf(T(y))||power(y)-power(x));
   return a;
 }
-function miniHTML(c,extra=''){
-  return `<div class="mini r-${c.rar}" data-code="${c.code}">${imgTag(c)}${rankBadge(c,'sm')}<div class="el">${EL[T(c).el]}</div>${extra}<div class="lv">Lv${c.lv} ${c.base||c.name}${c.shiny?'★':''}<br>戦力${power(c)}</div></div>`;
+function miniHTML(c,extra='',cls=''){
+  return `<div class="mini ${rcls(c)} ${cls}" data-code="${c.code}">${imgTag(c)}${rankBadge(c,'sm',1)}<div class="el">${elIcon(c)}</div>${extra}<div class="lv">Lv${c.lv} ${c.up?'真・':''}${c.base||c.name}${c.shiny?'★':''}<br>戦力${power(c)}</div></div>`;
 }
 function renderBox(){
+  forgeBanner();
   $('#boxCount').textContent=S.chars.length?`${S.chars.length}体のブレイバー`:'まだ仲間がいません。「読取」でバーコードを読み込もう';
   $('#boxGrid').innerHTML=sorted().map(c=>miniHTML(c, S.party.includes(c.code)?`<div class="pin">${S.party.indexOf(c.code)+1}</div>`:'')).join('');
   $('#boxGrid').querySelectorAll('.mini').forEach(m=>m.onclick=()=>{
     const c=S.chars.find(x=>x.code===m.dataset.code);
-    $('#modalIn').innerHTML=bigCard(c,false,true)+`<button class="btn sub" onclick="closeModal()">閉じる</button><button class="btn sub" style="font-size:12px;color:#ff8a8a" onclick="release('${c.code}')">逃がす</button>`;
+    $('#modalIn').innerHTML=bigCard(c,false,true)+`<button class="btn sub" onclick="closeModal()">閉じる</button>${c.kind==='myth'?'':`<button class="btn sub" style="font-size:12px;color:#ff8a8a" onclick="release('${c.code}',this)">逃がす</button>`}`;
     $('#modal').classList.add('on');
   });
 }
-window.release=code=>{
-  if(S.chars.length<=1){toast('最後の1体は逃がせません');return}
-  S.chars=S.chars.filter(c=>c.code!==code); S.party=S.party.filter(x=>x!==code); save(); closeModal(); renderBox(); hdr(); toast('逃がしました');
+window.release=(code,b)=>{
+  const c=charOf(code); if(!c||c.kind==='myth') return; if(S.chars.length<=1){toast('最後の1体は逃がせません');return}
+  if(isSpec(c)&&!b.dataset.ok){ b.dataset.ok=1; b.classList.replace('sub','red'); b.style.color=''; b.textContent='本当に逃がす（もう戻せません）'; return }
+  letGo(c); save(); closeModal(); renderBox(); hdr(); toast('逃がしました');
 };
 
 // ===== 編成 =====
+let pView='pow', pUndo=null, pSum=-1;   // pView：一覧の並べ方　pUndo：おまかせを押す前の並び　pSum：前に出したコスト
+document.querySelectorAll('#pTabs button').forEach(b=>b.onclick=()=>{ pView=b.dataset.v; document.querySelectorAll('#pTabs button').forEach(x=>x.classList.toggle('on',x===b)); renderParty() });
+$('#costTab').innerHTML=RANKS.map(r=>`<span><b style="--rk:${RANKCOL[r]}">${rkName(r)}</b>${COST[r]}</span>`).join('');
+// 総コストの帯：1体ずつ、ランクの色とコストの幅で積み上げる
+function costBar(ps){
+  const sum=ps.reduce((a,c)=>a+costOf(c),0), left=COSTMAX-sum, up=pSum>=0&&sum!==pSum; pSum=sum; $('#costBox').classList.remove('ng');
+  $('#costBox').innerHTML=`<div class="cbh"><span class="cbl">総コスト</span><b class="cbn${up?' up':''}">${sum}</b><small>/ ${COSTMAX}</small><span class="cbr${left?'':' z'}">${left?`あと <b>${left}</b>`:'ぴったり！'}</span><button class="cba" id="bBest">${pUndo?'もとに戻す':'おまかせ'}</button></div>
+    <div class="cbg">${ps.map(c=>`<i${costOf(c)<2?' class="s"':''} style="width:${costOf(c)/COSTMAX*100}%;--rk:${RANKCOL[rankOf(c)]}">${costOf(c)}</i>`).join('')}</div>`;
+  $('#bBest').onclick=()=>{ const b=S.party.slice(); if(pUndo){ S.party=pUndo; pUndo=null } else { const t=bestParty().map(c=>c.code); if(!t.length) return toast('先にバーコードを読んで、仲間をふやしてください'); S.party=t; pUndo=b; toast('総コストの中で、いちばん強い組み合わせにしました') } save(); sfx('buff'); renderParty() };
+}
+// 入らないとき：どれだけ足りないかを見せる
+function costNG(code,codes){ const e=$('#costBox'); sfx('ng'); buzz(30); e.classList.remove('ng'); void e.offsetWidth; e.classList.add('ng'); toast(`コストが ${partyCost(codes)+costOf(charOf(code))-COSTMAX} 足りません（総コストは ${COSTMAX} まで）`) }
 function renderParty(){
-  S.party=S.party.filter(code=>S.chars.some(c=>c.code===code));
+  S.party=S.party.filter(charOf);
   $('#teamBox').innerHTML=teamHTML();
-  const dropped=fixParty(); if(dropped){save();toast(`ランクの上限を超えた${dropped}体を外しました`)}
-  const ps=S.party.map(code=>S.chars.find(c=>c.code===code));
-  const rc=partyRankCount(S.party);
-  $('#rankCap').innerHTML=RANKS.map(r=>`<span class="${(rc[r]||0)>=RANKCAP[r]&&RANKCAP[r]<9?'full':''}"><b style="color:${RANKCOL[r]}">${r}</b> ${rc[r]||0}/${RANKCAP[r]<9?RANKCAP[r]:'∞'}</span>`).join('');
-  $('#partySlots').innerHTML=[0,1,2].map(r=>`<div class="rl">${ROWN[r]}</div>`+[0,1,2].map(k=>{const i=r*3+k;return ps[i]?`<div class="slot r-${ps[i].rar}" style="border-style:solid" data-i="${i}">${imgTag(ps[i])}${rankBadge(ps[i],'sm')}</div>`:`<div class="slot">空き</div>`}).join('')).join('');
-  $('#partyPow').textContent=ps.length?`チーム戦力 ${ps.reduce((a,c)=>a+power(c),0)}`:'';
+  const dropped=fixParty(); if(dropped){save();toast(`総コスト${COSTMAX}を超えた${dropped}体を外しました`)}
+  const ps=S.party.map(charOf); costBar(ps);
+  $('#partySlots').innerHTML=[0,1,2].map(r=>`<div class="rl">${ROWN[r]}</div>`+[0,1,2].map(k=>{const i=r*3+k;return ps[i]?`<div class="slot ${rcls(ps[i])}" style="border-style:solid" data-i="${i}">${imgTag(ps[i])}${rankBadge(ps[i],'sm',1)}</div>`:`<div class="slot">空き</div>`}).join('')).join('');
+  $('#partyPow').innerHTML=ps.length?`<b>${ps.length}</b>体　チーム戦力 <b>${ps.reduce((a,c)=>a+power(c),0).toLocaleString()}</b>`:'下の一覧から、キャラをタップして入れよう';
   // タップで外す／ドラッグ（スワイプ）で配置換え
   $('#partySlots').querySelectorAll('.slot').forEach((el,k)=>{ el.dataset.slot=k });
-  $('#partySlots').querySelectorAll('.slot[data-i]').forEach(sl=>dragify(sl,{from:'slot',i:+sl.dataset.i},()=>{S.party.splice(+sl.dataset.i,1);save();renderParty()},0));
-  const a=[...S.chars].sort((x,y)=>power(y)-power(x));
-  $('#partyGrid').innerHTML=a.map(c=>miniHTML(c,S.party.includes(c.code)?`<div class="pin">${S.party.indexOf(c.code)+1}</div>`:'')).join('');
+  $('#partySlots').querySelectorAll('.slot[data-i]').forEach(sl=>dragify(sl,{from:'slot',i:+sl.dataset.i},()=>{S.party.splice(+sl.dataset.i,1);pUndo=null;save();renderParty()},0));
+  // 一覧。いまの残りコストでは入らないキャラは暗くする（9体いるときは、後衛の右端と入れ替わる）
+  const room=COSTMAX-partyCost(S.party.slice(0,PMAX-1)); let a=[...S.chars].sort((x,y)=>power(y)-power(x));
+  if(pView==='cost') a.sort((x,y)=>costOf(y)-costOf(x)||power(y)-power(x)); if(pView==='fit') a=a.filter(c=>S.party.includes(c.code)||costOf(c)<=room);
+  $('#partyGrid').innerHTML=a.map(c=>{ const k=S.party.indexOf(c.code); return miniHTML(c,k>=0?`<div class="pin">${k+1}</div>`:'',k>=0?'sel':costOf(c)>room?'ov':'') }).join('');
   $('#partyGrid').querySelectorAll('.mini').forEach(m=>{
-    if(S.party.includes(m.dataset.code)) m.classList.add('sel');
     dragify(m,{from:'list',code:m.dataset.code},null,280);
     m.onclick=()=>{ if(DRAG.justDropped) return;
-      const code=m.dataset.code;
-      const c=S.chars.find(x=>x.code===code), r=rankOf(c);
+      const code=m.dataset.code, full=S.party.length>=PMAX, base=full?S.party.slice(0,PMAX-1):S.party;
       if(S.party.includes(code)) S.party=S.party.filter(x=>x!==code);
-      else if(!canJoin(code,S.party)) {toast(`${r}ランクはパーティーに${RANKCAP[r]}体までです`);return}
-      else if(S.party.length<PMAX) S.party.push(code);
-      else {const old=S.party[PMAX-1];S.party[PMAX-1]=code; if(!canJoin(code,S.party.filter(x=>x!==code))){S.party[PMAX-1]=old;toast(`${r}ランクはパーティーに${RANKCAP[r]}体までです`);return} toast('後衛の右端と入れ替えました')}
-      save(); renderParty();
+      else if(!canJoin(code,base)) return costNG(code,base);
+      else { S.party=[...base,code]; if(full) toast('後衛の右端と入れ替えました') }
+      pUndo=null; save(); renderParty();
     };
   });
 }
@@ -4033,18 +4302,21 @@ function dropTo(src,slot){
   } else {
     const code=src.code, cur=P.indexOf(code);
     if(cur>=0){ if(slot<P.length&&slot!==cur){ [P[cur],P[slot]]=[P[slot],P[cur]] } else return }
-    else if(slot<P.length){ const old=P[slot]; P[slot]=code; if(!canJoin(code,P.filter((x,k)=>k!==slot))){ toast(`${rankOf(S.chars.find(c=>c.code===code))}ランクの上限です`); return } }
-    else { if(P.length>=PMAX) return; if(!canJoin(code,P)){ toast(`${rankOf(S.chars.find(c=>c.code===code))}ランクの上限です`); return } P.push(code) }
+    else if(slot<P.length){ P[slot]=code; const o=P.filter((x,k)=>k!==slot); if(!canJoin(code,o)) return costNG(code,o) }
+    else { if(P.length>=PMAX) return; if(!canJoin(code,P)) return costNG(code,P); P.push(code) }
   }
-  S.party=P; save(); sfx('guard'); renderParty();
+  S.party=P; pUndo=null; save(); sfx('guard'); renderParty();
   const n=$('#partySlots').querySelector(`.slot[data-slot="${Math.min(slot,S.party.length-1)}"]`); if(n){ n.classList.add('dpop') }
 }
 
 // ===== 図鑑 =====
 let dexType='all';
+let dexTab='char';   // char：バーコードから出るキャラ　fu：融合体　my：神話級
 function renderDex(){
-  const seen=new Set(S.chars.map(c=>c.img));
-  $('#dexInfo').innerHTML=`発見 <b>${[...seen].filter(Boolean).length}</b> / ${CATALOG.length}体 ・ タワー最高 ${S.best}F ・ 勝利 ${S.wins}回<br><span style="font-size:11px">ブレイバーは毎日増え続けます。高レアほど1体あたりの出現率は低くなります。</span>
+  const seen=seenIds(), tabs=[['char','キャラ'],['fu',`融合 ${FUS.filter(e=>seen.has(e.id)).length}/${FUS.length}`],['my',`神話 ${MYS.filter(e=>seen.has(e.id)).length}/${MYS.length}`]];
+  $('#dexTabs').innerHTML=tabs.map(([k,t])=>`<button data-k="${k}" class="${dexTab===k?'on':''}">${t}</button>`).join(''); $('#dexTabs').querySelectorAll('button').forEach(b=>b.onclick=()=>{ dexTab=b.dataset.k; renderDex() });
+  $('#dexGrid').className={fu:'futb',my:'mytb'}[dexTab]||'grid'; if(dexTab==='fu') return dexFusion(seen); if(dexTab==='my') return dexMyth();
+  $('#dexInfo').innerHTML=`発見 <b>${CATALOG.filter(e=>seen.has(e.id)).length}</b> / ${CATALOG.length}体 ・ タワー最高 ${S.best}F ・ 勝利 ${S.wins}回<br><span style="font-size:11px">ブレイバーは毎日増え続けます。高レアほど1体あたりの出現率は低くなります。</span>
   <div class="tabs" style="flex-wrap:wrap">${['all',...TYPES.map(t=>t.id)].map(k=>`<button data-k="${k}" class="${dexType===k?'on':''}" style="flex:0 0 auto">${k==='all'?'全部':EL[TYPES.find(t=>t.id===k).el]}</button>`).join('')}</div>`;
   $('#dexInfo').querySelectorAll('button').forEach(b=>b.onclick=()=>{dexType=b.dataset.k;renderDex()});
   const list=CATALOG.filter(e=>dexType==='all'||e.type===dexType).slice().sort((a,b)=>RORD[b.tier]-RORD[a.tier]);
@@ -4054,7 +4326,7 @@ function renderDex(){
   }).join('');
 }
 $('#bReset').onclick=()=>{
-  const m=$('#modalIn'); m.innerHTML=`<div class="box">本当に全データを消しますか？</div><button class="btn red" id="rsY">消す</button><button class="btn sub" onclick="closeModal()">やめる</button>`;
+  const m=$('#modalIn'); m.innerHTML=`<div class="box">本当に全データを消しますか？${S.chars.some(c=>c.kind==='myth')?'<br><b style="color:#ffb0b0">神話級と、その番号も失われます。同じ番号は、もう手に入りません。</b>':''}</div><button class="btn red" id="rsY">消す</button><button class="btn sub" onclick="closeModal()">やめる</button>`;
   $('#modal').classList.add('on'); $('#rsY').onclick=()=>{S={chars:[],party:[],floor:1,best:1,wins:0};save();closeModal();go('scan');askName()};
 };
 
@@ -4090,8 +4362,8 @@ $('#bVs').onclick=()=>{
 // ===================================================================
 // スキル（キャラごとに固定）：スキル・コンボスキル・リーダースキル
 // ===================================================================
-const TP={N:1,R:1.15,SR:1.3,SSR:1.5,UR:1.8};
-const CTB={N:4,R:4,SR:3,SSR:3,UR:2};
+const TP={N:1,R:1.15,SR:1.3,SSR:1.5,UR:1.8,MY:2.1};
+const CTB={N:4,R:4,SR:3,SSR:3,UR:2,MY:2};
 const f1=x=>Math.round(x*10)/10;
 const SK_PRE={blaze:['紅蓮','煉獄','灼火','焔','爆炎','火竜'],aqua:['蒼海','氷華','潮騒','水鏡','深淵','雨月'],volt:['迅雷','紫電','轟雷','雷光','電撃','霹靂'],
   gale:['疾風','翠嵐','天翔','旋風','鷹爪','空裂'],terra:['大地','岩鎧','金剛','地鳴','山崩','巌'],lumina:['聖光','天恵','白翼','慈愛','祝福','曙光'],
@@ -4110,7 +4382,7 @@ const COND={
   later:{t:'3ターン目以降',m:1.15,ok:()=>B.turn>=3},
   front:{t:'自分が前衛に配置されている時',m:1.05,ok:u=>rowOf(u.i)===0},
   back:{t:'自分が後衛に配置されている時',m:1.05,ok:u=>rowOf(u.i)===2},
-  sameEl:{t:'盤面に同じ属性の味方が3体以上いる時',m:1.25,ok:u=>matesAlive(u).filter(x=>x.el===u.el).length>=3},
+  sameEl:{t:'盤面に同じ属性の味方が3体以上いる時',m:1.25,ok:u=>matesAlive(u).filter(x=>shareEl(x,u)).length>=3},
   mobs:{t:'盤面に味方のモブが3体以上いる時',m:1.3,ok:u=>matesAlive(u).filter(x=>x.c.kind==='mob').length>=3},
   adv:{t:'相手が有利属性の時',m:1.15,ok:(u,t)=>!!t&&affinity(u.el,t.el)>1,tg:1},
   fallen:{t:'倒れた味方がいる時（弔い）',m:1.3,ok:u=>mates(u).some(x=>x.hp<=0)},
@@ -4151,7 +4423,7 @@ const POOL={
 const BUFFPOOL={blaze:['anthem','focus','critAll'],aqua:['blessing','fortify','hasteAll'],volt:['hasteAll','critAll','focus'],gale:['hasteAll','anthem','focus'],
   terra:['fortify','blessing','anthem'],lumina:['blessing','anthem','fortify'],noctis:['critAll','focus','anthem'],mecha:['focus','hasteAll','fortify']};
 // バフキャラ（味方を強くする支援役）：カタログで role:'buff' のキャラ＋その他から約18%
-function isBuff(c){ if(c.role==='buff') return true; if(c.role||c.kind==='mob') return false; return hash('ROLE'+(c.img||c.type)+'|'+(c.img?'':c.code))%100<18 }
+function isBuff(c){ if(c.role==='buff') return true; if(c.role||c.kind==='mob'||isSpec(c)) return false; return hash('ROLE'+(c.img||c.type)+'|'+(c.img?'':c.code))%100<18 }
 const CMB={
   chase:{n:'追撃',d:p=>`同じ相手に攻撃力の${f1(.7*p)}倍の追撃ダメージ`},
   cheer:{n:'応援',d:()=>`2ターンの間、行動した味方の攻撃力を1.2倍にする`},
@@ -4178,10 +4450,15 @@ const LINKPOOL={blaze:['twin','burst','flame','cross'],aqua:['renew','cross','tw
   terra:['guardian','burst','twin'],lumina:['renew','guardian','twin'],noctis:['hex','burst','cross'],mecha:['burst','seal','cross','guardian']};
 const LINKC={sameEl:c=>`組んだ味方が同じ${ELNAME[T(c).el]}属性の時、威力1.5倍（共鳴）`,el:(c,el)=>`組んだ味方が${ELNAME[el]}属性の時、威力1.5倍（共鳴）`,
   kind:c=>`組んだ味方が${KIND[c.kind||'hero']}の時、威力1.5倍（共鳴）`,any:()=>`組む味方を選ばない（威力1.2倍）`};
-function linkBonus(a,b){ const l=a.sk.link; return l.c==='any'?1.2:(l.c==='sameEl'&&a.el===b.el)||(l.c==='el'&&b.el===l.el)||(l.c==='kind'&&(a.c.kind||'hero')===(b.c.kind||'hero'))?1.5:1 }
+function linkBonus(a,b){ const l=a.sk.link; return l.c==='any'?1.2:(l.c==='sameEl'&&shareEl(a,b))||(l.c==='el'&&(b.el===l.el||b.el2===l.el))||(l.c==='kind'&&(a.c.kind||'hero')===(b.c.kind||'hero'))?1.5:1 }
 const CMBCOND={always:'隣接する味方が行動した時（45%）',sameEl:'隣接する同じ属性の味方が行動した時',kind:'隣接する同じ系統の味方が行動した時'};
-const LEADM={N:1.1,R:1.15,SR:1.25,SSR:1.35,UR:1.5};
+const LEADM={N:1.1,R:1.15,SR:1.25,SSR:1.35,UR:1.5,MY:1.7};
+// リーダースキルの文（el：属性の名前　kd：系統の名前）
+const LEADT=(k,m,el,kd)=>({el:`${el}属性の味方のHPと攻撃力を${m}倍にする`,all:`味方全体のHPを${f1(1+(m-1)*.8)}倍にする`,
+  kind:`${kd}の味方の攻撃力を${f1(1+(m-1)*1.6)}倍にする`,front:`前衛の味方の防御力とHPを${f1(1+(m-1)*1.3)}倍にする`,
+  back:`後衛の味方の攻撃力を${f1(1+(m-1)*1.3)}倍にする`,speed:`味方全体の速さを${f1(1+(m-1)*.8)}倍にする`,atkAll:`味方全体の攻撃力を${f1(1+(m-1)*1.2)}倍にする`})[k];
 function skillsOf(c){
+  if(isSpec(c)&&SPMAP[c.img]) return spKit(c).sk;
   if(c._sk&&c._sk.v===3) return c._sk;
   const key=(c.img||c.type)+'|'+(c.img?'':c.code);
   const R=rng(hash('SK'+key)), pick=a=>a[Math.floor(R()*a.length)];
@@ -4201,16 +4478,13 @@ function skillsOf(c){
   cb.d=CMB[ce].d(P);
   // リーダースキル
   const lm=LEADM[tier], lt=pick(c.kind==='mob'?['kind','kind','all']:['el','el','all','kind','front','back','speed']);
-  const LT={el:`${ELNAME[T(c).el]}属性の味方のHPと攻撃力を${lm}倍にする`,all:`味方全体のHPを${f1(1+(lm-1)*.8)}倍にする`,
-    kind:`${KIND[c.kind||'hero']}の味方の攻撃力を${f1(1+(lm-1)*1.6)}倍にする`,front:`前衛の味方の防御力とHPを${f1(1+(lm-1)*1.3)}倍にする`,
-    back:`後衛の味方の攻撃力を${f1(1+(lm-1)*1.3)}倍にする`,speed:`味方全体の速さを${f1(1+(lm-1)*.8)}倍にする`};
-  const ld={k:lt,m:lm,name:pick(pre)+'の'+pick(['号令','加護','陣','誓い','覇気']),d:LT[lt]};
+  const ld={k:lt,m:lm,name:pick(pre)+'の'+pick(['号令','加護','陣','誓い','覇気']),d:LEADT(lt,lm,ELNAME[T(c).el],KIND[c.kind||'hero'])};
   if(isBuff(c)){ // バフキャラは味方を強くするスキル・コンボ・リーダーになる
     const Rb=rng(hash('BF'+key)), pk=a=>a[Math.floor(Rb()*a.length)];
     const be=pk(BUFFPOOL[c.type]), bc=pk(['always','always','first','later','hpHigh','sameEl']), bp=P*COND[bc].m;
     Object.assign(s,{e:be,c:bc,p:bp,n:0,ct:CTB[tier]}); s.name=pk(pre)+'・'+pk(EFF[be].n)+(tier==='UR'?'・極':tier==='SSR'?'・真':''); s.d=EFF[be].d(bp,s);
     const ce2=pk(['cheer','charge','cheer']); Object.assign(cb,{e:ce2,name:pk(pre)+'の'+CMB[ce2].n}); cb.d=CMB[ce2].d(P);
-    Object.assign(ld,{k:'atkAll',d:`味方全体の攻撃力を${f1(1+(lm-1)*1.2)}倍にする`});
+    Object.assign(ld,{k:'atkAll',d:LEADT('atkAll',lm)});
   }
   // 連携技（キャラごとに決まっている。上下左右の味方と2人で出す）
   const le=pick(LINKPOOL[c.type]), lc=pick(['sameEl','sameEl','el','kind','any']);
@@ -4232,8 +4506,49 @@ const ULTX={blaze:{n:'終焔',d:'相手全体に攻撃力の{a}倍の特殊ダ�
   volt:{n:'天雷',d:'相手全体に攻撃力の{a}倍の特殊ダメージ＋ランダムな相手2体を「スタン」'},gale:{n:'神風',d:'相手全体に攻撃力の{a}倍の特殊ダメージ＋2ターンの間、味方全体の速さ1.5倍'},
   terra:{n:'天地崩落',d:'相手全体に攻撃力の{a}倍の特殊ダメージ＋味方全体に最大HP20%の「バリア」'},lumina:{n:'天上の福音',d:'倒れた味方を全員HP40%で「蘇生」＋味方全体を大回復'},
   noctis:{n:'冥府送り',d:'相手全体に攻撃力の{a}倍の特殊ダメージ＋3ターンの間「毒」'},mecha:{n:'最終兵器',d:'相手全体に攻撃力の{a}倍の特殊ダメージ＋2ターンの間、防御力40%ダウン'}};
+// 奥義のおまけの効果（融合体の奥義は、2つの属性の分が両方つく）
+const ULTP={blaze:'3ターンの間「やけど」',aqua:'味方全体を回復',volt:'ランダムな相手2体を「スタン」',gale:'2ターンの間、味方全体の速さ1.5倍',terra:'味方全体に最大HP20%の「バリア」',lumina:'倒れた味方を全員HP40%で「蘇生」し、全員を少し回復',noctis:'3ターンの間「毒」',mecha:'2ターンの間、防御力40%ダウン'};
+const ultTypes=c=>c.kind==='fusion'?[...new Set([c.type,typeOfEl(c.el2).id])]:[c.type];
+// 融合体の技：[スキルの効果, 発動条件, 技の名前, コンボ, リーダー, 連携技]。技の名前は「文字・技の名前」になる
+const FUSK={
+  fu_blaze_blaze:['all','hpHigh','獅子王の咆哮','chase','el','flame'],fu_blaze_aqua:['all','always','白熱の息吹','crack','all','flame'],fu_blaze_volt:['multi','hpHigh','連鎖爆破','chase','atkAll','burst'],
+  fu_blaze_gale:['row','always','灼けるため息','cheer','speed','haste'],fu_blaze_terra:['armorBreak','always','大地噴出','crack','front','guardian'],fu_blaze_lumina:['revive','later','不死鳥の羽','mend','all','renew'],
+  fu_blaze_noctis:['drain','hpHigh','魂喰らい','venom','back','hex'],fu_blaze_mecha:['rally','always','武具打ち直し','cheer','atkAll','burst'],fu_aqua_aqua:['heal','always','王鯨の歌声','mend','el','renew'],
+  fu_aqua_volt:['all','many','千の稲光','chase','el','seal'],fu_aqua_gale:['stun','foeHigh','氷のまなざし','charge','speed','seal'],fu_aqua_terra:['poison','always','猛毒の牙','venom','front','hex'],
+  fu_aqua_lumina:['blessing','always','雨上がりの祝福','mend','all','renew'],fu_aqua_noctis:['weaken','always','亡霊の出航','crack','back','hex'],fu_aqua_mecha:['pierce','foeHigh','魚雷の牙','chase','atkAll','twin'],
+  fu_volt_volt:['strike','hpHigh','鬼神の一撃','chase','el','seal'],fu_volt_gale:['hasteAll','always','目の中の静けさ','charge','speed','haste'],fu_volt_terra:['wall','hpHigh','引き寄せの構え','crack','front','guardian'],
+  fu_volt_lumina:['barrier','always','光の幕','mend','all','guardian'],fu_volt_noctis:['finisher','foeLow','影走り','chase','speed','twin'],fu_volt_mecha:['focus','always','最適解','charge','atkAll','seal'],
+  fu_gale_gale:['row','hpHigh','回天撃','chase','el','cross'],fu_gale_terra:['armorBreak','later','砂塵の爪','crack','front','cross'],fu_gale_lumina:['pierce','foeHigh','急降下の槍','cheer','speed','twin'],
+  fu_gale_noctis:['bomb','always','お茶会の招待','venom','back','hex'],fu_gale_mecha:['multi','always','空からの連射','charge','atkAll','haste'],fu_terra_terra:['fortify','always','千年の甲羅','mend','el','guardian'],
+  fu_terra_lumina:['critAll','always','きらめく眼差し','cheer','all','guardian'],fu_terra_noctis:['strike','always','太古の大顎','chase','front','burst'],fu_terra_mecha:['all','later','全門斉射','crack','front','guardian'],
+  fu_lumina_lumina:['anthem','always','星に届く歌','cheer','atkAll','renew'],fu_lumina_noctis:['drain','always','昼を喰らう','venom','all','burst'],fu_lumina_mecha:['strike','hpHigh','光輝の一閃','mend','front','twin'],
+  fu_noctis_noctis:['all','later','無の支配','venom','el','hex'],fu_noctis_mecha:['finisher','foeLow','主従の一閃','chase','back','twin'],fu_mecha_mecha:['all','hpHigh','最終防衛砲','crack','el','burst']};
+// 神話級の技：融合体と同じ6つ＋技の名前に付ける文字＋奥義の名前
+const MYSK={
+  my_01:['all','always','日輪の裁き','chase','atkAll','flame','煌陽','天照らす終焔'],my_02:['blessing','always','珊瑚のゆりかご','mend','all','renew','蒼海','母なる大海嘯'],my_03:['multi','always','六天雷槍','chase','el','seal','雷皇','万雷天降'],
+  my_04:['hasteAll','always','翼の号令','charge','speed','haste','天翔','神風・千の羽'],my_05:['wall','always','大陸の盾','crack','front','guardian','創地','天地創造'],my_06:['revive','always','はじまりの光','mend','all','renew','創世','光あれ'],
+  my_07:['finisher','always','滅びの宣告','venom','atkAll','hex','終焉','万物の終わり'],my_08:['armorBreak','always','神機砲','crack','atkAll','burst','機巧','最終神機'],my_09:['weaken','always','静寂の水面','crack','back','cross','月鏡','満月の大海嘯'],
+  my_10:['multi','always','千本花吹雪','cheer','el','cross','花嵐','万朶の神風'],my_11:['heal','always','千年の恵み','mend','all','guardian','世界樹','大いなる根'],my_12:['stun','always','刻止め','charge','speed','seal','時神','零時の鐘']};
+// 特別なキャラの技と成長（種類ごとに決まっていて、だれのものでも同じ）
+const SPK={};
+function spKit(c){
+  const key=c.img+(c.up?'+':''); if(SPK[key]) return SPK[key];
+  const e=SPMAP[c.img], my=e.kind==='myth', P=my?TP.MY:c.up?1.7:1.5, ct=my?CTB.MY:3, m=my?LEADM.MY:c.up?1.45:1.35, sub=e.sub||e.type, K=my?MYSK[e.id]:FUSK[e.id], [se,sc,sn,ce,lk,le]=K, w=my?K[6]:e.word;
+  const R=rng(hash('SPK'+e.id)), pick=a=>a[Math.floor(R()*a.length)], els=[...new Set([typeOf(e.type).el,typeOf(sub).el])], en=els.map(k=>ELNAME[k]).join('・');
+  const mk=(x,k,p,n,name)=>{ const o={e:x,c:k,ct:n,p,n:x==='multi'?(my?6:5):0,name}; o.d=EFF[x].d(p,o); return o };
+  const sk={v:3,skill:mk(se,sc,P*COND[sc].m,ct,w+'・'+sn),combo:{e:ce,c:'sameEl',p:P,name:w+'の'+CMB[ce].n,d:CMB[ce].d(P)},
+    leader:{k:lk,m,name:w+'の'+pick(['号令','加護','陣','誓い','覇気']),d:LEADT(lk,m,en,KIND[e.kind])},
+    link:{e:le,c:'sameEl',el:els[0],p:P,name:w+'・'+pick(LINKE[le].n),d:LINKE[le].d(P),ct:`組んだ味方が${els.map(k=>ELNAME[k]+'属性').join('か')}の時、威力1.5倍（共鳴）`}};
+  // 成長：特性は両方の属性から1つずつ、覚醒スキルはもう1つの属性の技、奥義は2つの属性の効果
+  const p1=pick(PASPOOL[e.type]), p2=pick(PASPOOL[sub].filter(x=>x!==p1)), e2=pick(POOL[sub].filter(x=>x!==se&&x!=='revive')), c2=pick(EFF[e2].tg==='team'?['always','later','hpLow','sameEl']:['foeLow','later','adv','always']);
+  const ts=[...new Set([e.type,sub])], u=x=>ULTX[x], dual=ts.length>1, atk=ts.filter(x=>x!=='lumina'), ua=(dual?1.4:1.6)*P;
+  const gr={v:2,pas1:p1,pas2:p2,sk2:mk(e2,c2,P*1.2*COND[c2].m,ct+1,w+'・覚醒'+pick(EFF[e2].n)),
+    ult:{name:w+'奥義「'+(my?K[7]:ts.map(x=>u(x).n).join('・'))+'」',p:P,d:atk.length?`相手全体に攻撃力の${f1(ua)}倍の特殊ダメージ＋`+ts.map(x=>ULTP[x]).join('＋'):u('lumina').d}};
+  return SPK[key]={sk,gr};
+}
 const UNLOCK=[{lv:10,k:'pas1',t:'特性'},{lv:20,k:'boost',t:'スキル強化'},{lv:30,k:'sk2',t:'覚醒スキル'},{lv:40,k:'pas2',t:'特性'},{lv:50,k:'ult',t:'奥義'}];
 function growthOf(c){
+  if(isSpec(c)&&SPMAP[c.img]) return spKit(c).gr;
   if(c._gr&&c._gr.v===2) return c._gr;
   const key=(c.img||c.type)+'|'+(c.img?'':c.code);
   const R=rng(hash('GR'+key)),pick=a=>a[Math.floor(R()*a.length)];
@@ -4268,30 +4583,29 @@ const TPERK=[{lv:1,t:'全員のHP・攻撃・防御がチームLv×1.2%アップ
 function teamBonus(l){l=l||0;return {stat:1+Math.min(.6,l*.012),crit:l>=3?3:0,combo:l>=5?.1:0,barrier:l>=10?.05:0,leader:l>=15?.1:0,cd:l>=20?1:0,ult:l>=30?1.2:1}}
 function teamHTML(){
   const l=S.tlv||0;
-  return `<div class="team"><div class="th"><b>チームLv ${l}</b><span>EXP ${S.texp||0} / ${teamExpNeed(l)}</span></div>
-   <div class="bar"><i style="width:${Math.min(100,(S.texp||0)/teamExpNeed(l)*100)}%"></i></div>
-   <div class="tp">${TPERK.map(p=>`<div class="${l>=p.lv?'on':''}">${l>=p.lv?'✔':'🔒'} Lv${p.lv}：${p.t}${p.lv===1?`<b>（今 +${Math.round(Math.min(.6,l*.012)*100)}%）</b>`:''}</div>`).join('')}</div></div>`;
+  return `<details class="team"><summary class="th"><b>チームLv ${l}<small>効果を見る</small></b><span>EXP ${S.texp||0} / ${teamExpNeed(l)}</span><span class="bar"><i style="width:${Math.min(100,(S.texp||0)/teamExpNeed(l)*100)}%"></i></span></summary>
+   <div class="tp">${TPERK.map(p=>`<div class="${l>=p.lv?'on':''}">${l>=p.lv?'✔':'🔒'} Lv${p.lv}：${p.t}${p.lv===1?`<b>（今 +${Math.round(Math.min(.6,l*.012)*100)}%）</b>`:''}</div>`).join('')}</div></details>`;
 }
 // 奥義
 async function doUlt(u){
-  const g=u.ult, p=g.p*u.ultm*u.skp, t=u.t.id;
+  const g=u.ult, p=g.p*u.ultm*u.skp, ts=ultTypes(u.c), on=k=>ts.includes(k);
   u.ultUsed=true; focusOn([u]); nar(u,g.name,g.d); sfx('ult');
   await cutIn(u,g.name,'奥義',{d:g.d});
-  if(!B) return; focusOn(t==='lumina'?[u,...mates(u)]:[u,...foesOf(u)]);
+  if(!B) return; focusOn(on('lumina')?[u,...mates(u)]:[u,...foesOf(u)]);
   log(`<b class="ultlog">奥義！ ${u.name}「${g.name}」</b>`); shake(2); P({k:'flash',col:u.t.col,life:500});
-  if(t==='lumina'){
+  if(on('lumina')){
     for(const x of mates(u).filter(x=>x.hp<=0)){x.hp=Math.round(x.mhp*.4);x.poison=null;x.bombs=[];x.stun=0;upd(x);aBurst(x,'#fff6c0',true);popTag(x,'復活！','tb');log(`<b>${x.name} が復活！</b>`)}
-    for(const x of matesAlive(u)) healU(x,eff(u,'atk')*1.4*p); await wait(500); return;
+    for(const x of matesAlive(u)) healU(x,eff(u,'atk')*(ts.length>1?.7:1.4)*p); await wait(500); if(ts.length<2) return; if(!B) return; focusOn([u,...foesOf(u)]);
   }
-  for(const x of foesOf(u)) await hit(u,x,1.6*p,{multi:1,pierce:1});
+  for(const x of foesOf(u)) await hit(u,x,(ts.length>1?1.4:1.6)*p,{multi:1,pierce:1});
   const fs=foesOf(u), ms=matesAlive(u);
-  if(t==='blaze') fs.forEach(x=>{x.burn=3;popTag(x,'やけど','tf');upd(x)});
-  if(t==='aqua') ms.forEach(x=>healU(x,eff(u,'atk')*.9*p));
-  if(t==='volt') shuffleR(fs).slice(0,2).forEach(x=>{x.stun=1;popTag(x,'スタン！','ty');upd(x)});
-  if(t==='gale') ms.forEach(x=>{x.buf.spd={m:1.5,t:2};aBurst(x,'#5affb0');popTag(x,'速さアップ','tb');upd(x)});
-  if(t==='terra') ms.forEach(x=>{x.barrier+=Math.round(x.mhp*.2);aShield(x);popTag(x,'バリア','tsh');upd(x)});
-  if(t==='noctis') fs.forEach(x=>{x.poison={t:3,d:Math.round(x.mhp*.07)};aPoison(x);popTag(x,'毒','tp');upd(x)});
-  if(t==='mecha') fs.forEach(x=>{x.buf.def={m:.6,t:2};popTag(x,'防御ダウン','tp');upd(x)});
+  if(on('blaze')) fs.forEach(x=>{x.burn=3;popTag(x,'やけど','tf');upd(x)});
+  if(on('aqua')) ms.forEach(x=>healU(x,eff(u,'atk')*.9*p));
+  if(on('volt')) shuffleR(fs).slice(0,2).forEach(x=>{x.stun=1;popTag(x,'スタン！','ty');upd(x)});
+  if(on('gale')) ms.forEach(x=>{x.buf.spd={m:1.5,t:2};aBurst(x,'#5affb0');popTag(x,'速さアップ','tb');upd(x)});
+  if(on('terra')) ms.forEach(x=>{x.barrier+=Math.round(x.mhp*.2);aShield(x);popTag(x,'バリア','tsh');upd(x)});
+  if(on('noctis')) fs.forEach(x=>{x.poison={t:3,d:Math.round(x.mhp*.07)};aPoison(x);popTag(x,'毒','tp');upd(x)});
+  if(on('mecha')) fs.forEach(x=>{x.buf.def={m:.6,t:2};popTag(x,'防御ダウン','tp');upd(x)});
   await wait(600);
 }
 
@@ -4318,14 +4632,14 @@ function shuffleR(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floo
 function canon(){return B&&B.pvp&&!B.pvp.host?[...B.enemies,...B.allies]:[...B.allies,...B.enemies]}
 function mkUnit(c,side,i,tl){
   const sk=skillsOf(c), g=growthOf(c), tb=teamBonus(tl);
-  const u={c, side, i, name:c.name, el:T(c).el, t:T(c), sk, tb,
+  const u={c, side, i, name:c.name, el:T(c).el, el2:c.el2, t:T(c), sk, tb,
     mhp:lvStat(c,'hp'), hp:0, atk:lvStat(c,'atk'), def:lvStat(c,'def'), spd:lvStat(c,'spd'), crt:c.st.crt,
     cd: sk.skill.c==='first'?0:Math.max(1,sk.skill.ct-1), buf:{}, burn:0, taunt:0, guard:false,
     poison:null, stun:0, bombs:[], barrier:0, counter:0, comboUsed:false, pas:new Set(), gutsUsed:false, ultUsed:false};
   u.mhp*=tb.stat; u.atk*=tb.stat; u.def*=tb.stat; u.crt+=tb.crit; u.cd=Math.max(0,u.cd-tb.cd);
   if(hasU(c,'pas1')) u.pas.add(g.pas1); if(hasU(c,'pas2')) u.pas.add(g.pas2);
   if(u.pas.has('atkUp')) u.atk*=1.15; if(u.pas.has('defUp')) u.def*=1.2; if(u.pas.has('hpUp')) u.mhp*=1.15; if(u.pas.has('spdUp')) u.spd*=1.15; if(u.pas.has('crit')) u.crt+=12;
-  u.mhp=Math.round(u.mhp); u.hp=u.mhp; u.barrier=Math.round(u.mhp*(tb.barrier+(u.el==='steel'?.08:0)));
+  u.mhp=Math.round(u.mhp); u.hp=u.mhp; u.barrier=Math.round(u.mhp*(tb.barrier+trv(u,'steel')));
   u.skp=hasU(c,'boost')?1.25:1;
   u.sk2=hasU(c,'sk2')?g.sk2:null; u.cd2=u.sk2?u.sk2.ct-1:0;
   u.ult=hasU(c,'ult')?g.ult:null; u.ultm=tb.ult;
@@ -4335,7 +4649,7 @@ function applyLeader(list){
   const L=list.find(x=>x.i===0); if(!L) return null;
   const ld=L.sk.leader, m=1+(ld.m-1)*(1+(L.tb?L.tb.leader:0));
   for(const u of list){
-    if(ld.k==='el'&&u.el===L.el){u.mhp=u.hp=Math.round(u.mhp*m);u.atk*=m}
+    if(ld.k==='el'&&shareEl(u,L)){u.mhp=u.hp=Math.round(u.mhp*m);u.atk*=m}
     if(ld.k==='all'){const k=1+(m-1)*.8;u.mhp=u.hp=Math.round(u.mhp*k)}
     if(ld.k==='kind'&&(u.c.kind||'hero')===(L.c.kind||'hero'))u.atk*=1+(m-1)*1.6;
     if(ld.k==='front'&&rowOf(u.i)===0){const k=1+(m-1)*1.3;u.def*=k;u.mhp=u.hp=Math.round(u.mhp*k)}
@@ -4350,7 +4664,7 @@ async function startBattle(enemies, mode, etl, vsName, opt={}){
   let party, mtl=S.tlv||0;
   if(opt.pvp){ party=opt.pvp.mine; mtl=opt.pvp.me.tlv }
   else{
-    if(fixParty()){save();toast('ランクの上限を超えたキャラを外しました')}
+    if(fixParty()){save();toast(`総コスト${COSTMAX}を超えたキャラを外しました`)}
     party=S.party.map(code=>S.chars.find(c=>c.code===code)).filter(Boolean);
   }
   if(!party.length){toast('編成でパーティーを組んでください');go('party');return}
@@ -4399,8 +4713,8 @@ const imgN=c=>imgTag(c).replace(' loading="lazy"','');
 const unm=u=>u.name.replace('【ボス】',''), snm=u=>u.c.base||unm(u);   // snm：二つ名なしの短い名前
 function fighterHTML(u){
   const id=u.side+u.i;
-  return `<div class="fighter sd-${u.side} ${u.i===0?'leader':''} ${u.c.boss?'boss':''}" id="f-${id}" data-u="${id}"><div class="pic r-${u.c.rar}">${imgN(u.c)}<div class="fx" id="fx-${id}"></div><div class="stat-ef" id="ef-${id}"></div></div>
-   <div class="bar"><u id="lg-${id}"></u><i id="hp-${id}"></i><s id="bs-${id}"></s><q></q></div>${elg(u.el)}<div class="ctb" id="ct-${id}"></div>${u.i===0?`<div class="ldr">${ic(ICO.crown)}</div>`:''}</div>`;
+  return `<div class="fighter sd-${u.side} ${u.i===0?'leader':''} ${u.c.boss?'boss':''}" id="f-${id}" data-u="${id}"><div class="pic ${rcls(u.c)}">${imgN(u.c)}<div class="fx" id="fx-${id}"></div><div class="stat-ef" id="ef-${id}"></div></div>
+   <div class="bar"><u id="lg-${id}"></u><i id="hp-${id}"></i><s id="bs-${id}"></s><q></q></div>${elg(u.el)}${u.c.kind==='fusion'?elg(u.el2).replace('elg ','elg e2 '):''}<div class="ctb" id="ct-${id}"></div>${u.i===0?`<div class="ldr">${ic(ICO.crown)}</div>`:''}</div>`;
 }
 function gridHTML(list,enemy){
   const rows=[0,1,2].filter(r=>list.some(u=>rowOf(u.i)===r));
@@ -4570,17 +4884,17 @@ async function cutIn(u,title,label='SKILL',o={}){
   const el=$('#cut'), tier=u.c.rar, ult=label==='奥義', two=o.two, big=RORD[tier]>=3||ult, W=$('#battle').clientWidth;
   const img=(s,c)=>{const i=el.querySelector(s); i.src=imgOf(c); i.style.filter=`hue-rotate(${c.hue||0}deg)`}, [h1,nm]=splitName(title);
   const seg=nm.split('・'), wide=ult||two, len=wide?nm.length:Math.max(...seg.map((s,i)=>s.length+(i<seg.length-1?1:0)));
-  for(const [k,v] of [['--c',u.t.col],['--c2',two?two.t.col:u.t.col],['--fs',Math.min(ult?54:two?44:36,W*(wide?.9:.5)/len).toFixed(1)+'px']]) el.style.setProperty(k,v);
+  for(const [k,v] of [['--c',u.t.col],['--c2',two?two.t.col:u.c.kind==='fusion'?typeOfEl(u.el2).col:u.t.col],['--fs',Math.min(ult?54:two?44:36,W*(wide?.9:.5)/len).toFixed(1)+'px']]) el.style.setProperty(k,v);
   img('.i1',u.c); if(two) img('.i2',two.c);
   el.querySelector('.lb').textContent=label==='SKILL'?'スキル':label+(o.re?'　共鳴！':''); el.querySelector('.h1').textContent=h1; el.querySelector('.nm').innerHTML=seg.join('・<wbr>');
   el.querySelector('.who').textContent=two?snm(u)+' × '+snm(two):unm(u); el.querySelector('.ds').innerHTML=phr(o.d||'');
-  el.className=`on el-${u.el} ${u.side==='a'?'L':'R'} t-${tier}${ult?' ult':''}${two?' two':''}`;
+  el.className=`on el-${u.el} ${u.side==='a'?'L':'R'} t-${tier}${ult?' ult':''}${two?' two':''}${u.c.kind==='fusion'&&!two?' duo':''}`;
   sfx('cut',big); if(VKEY[label]) voice(VKEY[label]);
-  if(big) setTimeout(()=>shake(tier==='UR'||ult?2:1),200/(S.fast?2:1));
-  if(tier==='UR'||ult) P({k:'flash',col:'#ffffff',life:380,delay:90});
+  if(big) setTimeout(()=>shake(RORD[tier]>3||ult?2:1),200/(S.fast?2:1));
+  if(RORD[tier]>3||ult) P({k:'flash',col:'#ffffff',life:380,delay:90});
   // 同じキャラの同じ技は、2回目から短く見せる
   const k=u.side+u.i+title, again=B&&B.cuts&&B.cuts[k]; if(B) (B.cuts=B.cuts||{})[k]=1;
-  await tapWait(el,(({N:750,R:850,SR:1000,SSR:1200,UR:1500})[tier]+(ult?900:two?250:0))*(again&&!ult?.65:1)*(S.fast?.5:1));
+  await tapWait(el,(({N:750,R:850,SR:1000,SSR:1200,UR:1500,MY:1700})[tier]+(ult?900:two?250:0))*(again&&!ult?.65:1)*(S.fast?.5:1));
   el.className=''; await wait(60);
 }
 // 時間がたつか、画面をタップしたら進む
@@ -4599,10 +4913,10 @@ function beamLine(a,b,col){ const s=cen(a),e=cen(b); P({k:'line',x1:s.x,y1:s.y,x
 async function hit(u,t,mul,o={}){
   if(!t||t.hp<=0||!B||B.quit) return 0;
   const aff=affinity(u.el,t.el), f=fel(t);
-  if(t.el==='wind'&&!o.pierce&&!o.noDodge&&RND()<.12){ f?.animate([{transform:'none'},{transform:'translateX(18px) skewX(-8deg)',opacity:.35,offset:.35},{transform:'none'}],{duration:340}); popNum(t,'MISS','miss'); sfx('whoosh'); log(`${t.name} は風のように攻撃をかわした`); await wait(280); return 0 }
+  if(trv(t,'wind')&&!o.pierce&&!o.noDodge&&RND()<trv(t,'wind')){ f?.animate([{transform:'none'},{transform:'translateX(18px) skewX(-8deg)',opacity:.35,offset:.35},{transform:'none'}],{duration:340}); popNum(t,'MISS','miss'); sfx('whoosh'); log(`${t.name} は風のように攻撃をかわした`); await wait(280); return 0 }
   let base=eff(u,'atk')*mul*(100/(100+eff(t,'def')*0.9))*2.2;
-  const crit=o.crit||RND()*100<u.crt+(u.crtB?u.crtB.v:0); if(crit) base*=(u.el==='dark'?1.9:1.6);
-  if(t.el==='earth') base*=.88;
+  const crit=o.crit||RND()*100<u.crt+(u.crtB?u.crtB.v:0); if(crit) base*=trv(u,'dark');
+  base*=trv(t,'earth');
   if(t.guard) base*=.5;
   if(!o.pierce){const rf=[1,.9,.8][rowOf(t.i)]; base*=u.pas&&u.pas.has('pierce')?1-(1-rf)*.5:rf}
   if(u.pas&&u.pas.has('affin')&&affinity(u.el,t.el)>1) base*=1.2;
@@ -4628,10 +4942,10 @@ async function hit(u,t,mul,o={}){
   log(`${u.name} → ${t.name}　<b>${d}</b>${crit?' <span class="cr">会心！</span>':''}${aff>1?' <span style="color:#ffd25a">効果ばつぐん</span>':aff<1?' いまひとつ':''}`);
   if(t.hp<=0){ log(`<span style="color:#ff8a8a">${t.name} は倒れた</span>`); koFx(t) }
   else if(!o.noTrait){
-    if(u.el==='fire'&&t.el!=='steel'&&!t.burn&&RND()<.15){ t.burn=2; popTag(t,'やけど','tf lowr'); upd(t) }
-    else if(u.el==='thunder'&&!o.multi&&t.stun<=0&&RND()<.08){ t.stun=1; popTag(t,'感電！','ty lowr'); upd(t) }
+    if(trv(u,'fire')&&!trv(t,'steel')&&!t.burn&&RND()<trv(u,'fire')){ t.burn=2; popTag(t,'やけど','tf lowr'); upd(t) }
+    else if(trv(u,'thunder')&&!o.multi&&t.stun<=0&&RND()<trv(u,'thunder')){ t.stun=1; popTag(t,'感電！','ty lowr'); upd(t) }
   }
-  if(u.el==='water'&&u.hp>0&&d>0&&!o.noTrait) healU(u,d*.08);
+  if(trv(u,'water')&&u.hp>0&&d>0&&!o.noTrait) healU(u,d*trv(u,'water'));
   upd(t);
   if(t.hp<=0&&!alive(B.enemies).length) await finishFx(t);
   if(t.hp>0&&(t.counter>0||(t.pas&&t.pas.has('thorns')&&RND()<.25))&&!o.noCounter&&!o.multi&&u.hp>0){await wait(200);log(`<b>${t.name} の反撃！</b>`);popTag(t,'反撃！','ty');await hit(t,u,.6,{noCounter:1,back:1})}
@@ -4712,12 +5026,12 @@ function nextRound(){
 }
 async function endOfRound(){
   focusOn(null); totReset();
-  if(canon().some(x=>x.hp>0&&(x.poison||x.burn||x.bombs.some(b=>b.t<=1)||(x.hp<x.mhp&&(x.el==='light'||x.pas.has('regen')))))) narMsg('ターンの終わり','毒・やけど・爆弾・回復の効果が出ます');
+  if(canon().some(x=>x.hp>0&&(x.poison||x.burn||x.bombs.some(b=>b.t<=1)||(x.hp<x.mhp&&(trv(x,'light')||x.pas.has('regen')))))) narMsg('ターンの終わり','毒・やけど・爆弾・回復の効果が出ます');
   for(const x of canon()){
     for(const k in x.buf){x.buf[k].t--; if(x.buf[k].t<=0) delete x.buf[k]}
     if(x.taunt) x.taunt--; if(x.counter) x.counter--; if(x.crtB&&--x.crtB.t<=0) x.crtB=null;
-    if(x.el==='steel'){ x.poison=null; x.burn=0 }
-    if(x.hp>0&&x.el==='light'&&x.hp<x.mhp) healU(x,x.mhp*.04);
+    if(trv(x,'steel')){ x.poison=null; x.burn=0 }
+    if(x.hp>0&&trv(x,'light')&&x.hp<x.mhp) healU(x,x.mhp*trv(x,'light'));
     if(x.hp>0&&x.poison){const d=x.poison.d;x.hp=Math.max(0,x.hp-d);aPoison(x);popNum(x,d,'el-dark');popTag(x,'毒','tp');log(`${x.name} は毒で ${d} ダメージ`);if(--x.poison.t<=0)x.poison=null;if(x.hp<=0){log(`<span style="color:#ff8a8a">${x.name} は倒れた</span>`);koFx(x)}}
     if(x.hp>0&&x.pas&&x.pas.has('regen')&&x.hp<x.mhp) healU(x,x.mhp*.05);
     if(x.hp>0&&x.burn){const d=Math.round(x.mhp*0.06);x.hp=Math.max(0,x.hp-d);x.burn--;popNum(x,d,'el-fire');popTag(x,'やけど','tf');log(`${x.name} はやけどで ${d} ダメージ`);if(x.hp<=0)koFx(x)}
@@ -4816,7 +5130,7 @@ function aim(u,m){
 }
 // 与えるダメージの見込み（会心とぶれは入れない）
 function guess(u,t,mul,pierce){
-  let b=eff(u,'atk')*mul*(100/(100+eff(t,'def')*.9))*2.2; if(t.el==='earth') b*=.88; if(t.guard) b*=.5;
+  let b=eff(u,'atk')*mul*(100/(100+eff(t,'def')*.9))*2.2*trv(t,'earth'); if(t.guard) b*=.5;
   if(!pierce){ const rf=[1,.9,.8][rowOf(t.i)]; b*=u.pas.has('pierce')?1-(1-rf)*.5:rf }
   if(u.pas.has('affin')&&affinity(u.el,t.el)>1) b*=1.2; if(u.pas.has('last')&&u.hp/u.mhp<=.3) b*=1.4; return b*affinity(u.el,t.el);
 }
@@ -4825,7 +5139,7 @@ function foresee(u,m,t,pi){
   let hits=[[u,1]];
   if(isSk(m)){ const s=skOf(u,m), p=s.p*u.skp; if(s.e==='swarm') hits=[[u,(.5+.3*matesAlive(u).filter(x=>x.c.kind==='mob').length)*p]]; else if(!SKMUL[s.e]) return null; else hits=[[u,SKMUL[s.e]*p*(s.e==='finisher'?1+Math.min(1.5,(1-t.hp/t.mhp)*1.9):1),s.e==='pierce']] }
   if(m==='link'){ const b=mates(u).find(x=>x.i===pi), L=u.sk.link, p=L.p*u.skp*linkBonus(u,b); hits=L.e==='burst'?[[u,1.25*p*(eff(u,'atk')+eff(b,'atk'))/eff(u,'atk'),1]]:[[u,LKMUL[L.e]*p],[b,LKMUL[L.e]*p]] }
-  const d=hits.reduce((a,[x,k,pc])=>a+guess(x,t,k,pc),0), left=t.hp+t.barrier, luck=t.el==='wind'&&hits.some(h=>!h[2])||(t.pas.has('guts')&&!t.gutsUsed);
+  const d=hits.reduce((a,[x,k,pc])=>a+guess(x,t,k,pc),0), left=t.hp+t.barrier, luck=trv(t,'wind')&&hits.some(h=>!h[2])||(t.pas.has('guts')&&!t.gutsUsed);
   return {d:Math.round(d),kill:d*.92>=left&&!luck?2:d>=left?1:0};
 }
 function clearMarks(){
@@ -4981,7 +5295,7 @@ async function combos(a,tgt){
   let n=0;
   for(const m of ms){
     if(n>=2) break; const cb=m.sk.combo;
-    const ok=cb.c==='sameEl'?a.el===m.el:cb.c==='kind'?(a.c.kind||'hero')===(m.c.kind||'hero'):RND()<.45+(m.tb?m.tb.combo:0);
+    const ok=cb.c==='sameEl'?shareEl(a,m):cb.c==='kind'?(a.c.kind||'hero')===(m.c.kind||'hero'):RND()<.45+(m.tb?m.tb.combo:0);
     if(!ok) continue;
     m.comboUsed=true; n++;
     await comboFx(m,a,cb,n);
@@ -5072,7 +5386,7 @@ async function faceOff(LA,LE,boss){
 function setScanState(t,live){const e=$('#scanState');if(e)e.textContent=t;$('#scanner').classList.toggle('live',!!live)}
 function renderRecent(){
   const r=S.chars.slice(-8).reverse();
-  $('#recent').innerHTML=r.length?`<div class="muted" style="margin:2px 2px 6px">最近解放したブレイバー</div><div class="rc">${r.map(c=>`<div class="mini r-${c.rar}" data-code="${c.code}">${imgTag(c)}<div class="rar" style="color:${RAR.find(x=>x.r===c.rar).col}">${c.rar}</div></div>`).join('')}</div>`:'';
+  $('#recent').innerHTML=r.length?`<div class="muted" style="margin:2px 2px 6px">最近解放したブレイバー</div><div class="rc">${r.map(c=>`<div class="mini ${rcls(c)}" data-code="${c.code}">${imgTag(c)}<div class="rar" style="color:${RAR.find(x=>x.r===c.rar).col}">${rarName(c)}</div></div>`).join('')}</div>`:'';
   $('#recent').querySelectorAll('.mini').forEach(m=>m.onclick=()=>{const c=S.chars.find(x=>x.code===m.dataset.code);$('#modalIn').innerHTML=bigCard(c,true,true);$('#modal').classList.add('on')});
 }
 
@@ -5151,7 +5465,7 @@ if(!S.who){ S.chars.forEach(c=>{ if(c.first&&c.t-c.foundAt>5000) c.first=false }
 function askName(then=()=>{}){
   if(S.pname||S.noName) return then();
   $('#pName').value='';
-  const mine=S.chars.filter(c=>c.first&&c.finder===NONAME).length;
+  const mine=S.chars.filter(c=>(c.first||c.kind==='myth')&&c.finder===NONAME).length;
   roomModal(`<form class="box help" id="fName"><h3>あなたの名前は？</h3>
     <p>世界で最初に封印を解くと<b>「第一発見者」</b>になり、名前と日時がずっと残ります。</p>
     <div class="finder first"><span class="fl">👑 WORLD FIRST 👑</span><b id="nmPv">？？？</b><small>${fmtDT(Date.now())} 発見</small></div>
@@ -5166,7 +5480,7 @@ function askName(then=()=>{}){
 
 // ---------- 封印台帳：同じバーコードからは、誰が読んでも同じキャラ ----------
 async function claimChar(c){
-  try{ return await api('/claim',{code:c.code,img:c.img||c.type,finder:pname(),who:whoami(),mine:c.first?1:0,at:c.first?c.foundAt:0},2500) }catch(e){ return null }
+  try{ return await api('/claim',{code:c.code,img:c.img||c.type,finder:pname(),who:whoami(),mine:c.first?1:0,at:c.first?c.foundAt:0,seal:needSeal(c)?1:0},2500) }catch(e){ return null }
 }
 function applyClaim(c,r){
   if(!r||!r.img) return c;
@@ -5175,6 +5489,7 @@ function applyClaim(c,r){
   return c;
 }
 function finderHTML(c){
+  if(c.kind==='fusion') return fromHTML(c); if(c.kind==='myth') return mythHTML(c);
   if(!c.finder) return `<div class="finder none"><span class="fl">第一発見者</span><b>まだ登録できていません</b><small>次にゲームを開いたとき、自動で登録します</small></div>`;
   const d=c.foundAt?fmtDT(c.foundAt):'';
   if(c.first) return `<div class="finder first"><span class="fl">👑 WORLD FIRST 👑</span><b>${esc(c.finder)}</b><em>あなたが世界で最初にこの封印を解いた！</em><small>${d} 発見</small></div>`;
@@ -5196,19 +5511,21 @@ function firstDiscovery(c,all=[c]){   // all：ラッシュで見つけた分を
   });
 }
 const esc=t=>String(t).replace(/[&<>"]/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'})[m]);
-// 持っているキャラを台帳と合わせる：未登録の分の登録（最初の人の結果を守るため）と、名前を決める前に自分が見つけた分への名前付け
+// 持っているキャラを台帳と合わせる：未登録の分の登録（最初の人の結果を守るため）と、名前を決める前に自分が見つけた分への名前付け。二重封印の聞き直しも
 let syncing=false;
 async function syncLedger(){
-  if(syncing) return; syncing=true; let named=0;
+  if(syncing) return; syncing=true; let named=0, off=0; const un=c=>c.finder===NONAME&&pname()!==NONAME;
   try{
-    for(const c of S.chars.filter(c=>!c.claimed||(c.first&&c.finder===NONAME&&pname()!==NONAME)).slice(0,60)){
-      const r=await claimChar(c); if(!r||!r.img) return;
-      if(c.claimed&&r.finder===NONAME) continue;   // 名前を付けられなかった。次の起動でもう一度試す
-      if(c.claimed&&r.first) named++;
+    for(const c of S.chars.filter(c=>c.kind==='myth'?un(c):!c.claimed||c.sq||(c.first&&un(c))).slice(0,60)){
+      if(c.kind==='myth'){ const r=await api('/claim',{code:c.src,img:c.img,finder:pname(),who:whoami(),seal:1},2500).catch(()=>null), s=r&&r.seal; if(!r) return; if(s&&s.no===c.no&&s.f!==NONAME){ c.finder=s.f; c.o1=s.o; named++; save() } await sleep(250); continue }
+      const nm=c.first&&un(c); if(off&&c.claimed&&!nm) continue;   // 二重封印を聞き直すだけの分。サーバーが答えられないときは、次に開いたときにまた聞く
+      const r=await claimChar(c); if(!r||!r.img) return; takeSeal(c,r); if(c.sq) off=1;
+      if(c.claimed&&r.finder===NONAME){ save(); await sleep(250); continue }   // 名前を付けられなかった。次の起動でもう一度試す
+      if(c.claimed&&r.first&&nm) named++;
       c.claimed=1; c.finder=r.finder; c.foundAt=r.at; c.first=!!r.first; if(r.total) S.claimTotal=r.total;
       save(); await sleep(250);
     }
-  } finally { syncing=false; if(named) toast(`これまでの発見${named}件に「${pname()}」の名前が付きました`) }
+  } finally { syncing=false; sealIdle(); if(named) toast(`これまでの発見${named}件に「${pname()}」の名前が付きました`) }
 }
 
 // ---------- 通信対戦：部屋を作る／QRで入る ----------
@@ -5216,9 +5533,12 @@ let ROOM=null;
 function myTeam(){
   fixParty(); save();
   const mine=S.party.map(code=>S.chars.find(c=>c.code===code)).filter(Boolean);
-  const party=mine.map(c=>{const o=Object.assign({},c);delete o._sk;delete o._gr;return o});
-  return {mine, me:{name:(S.pname||'ブレイバー').slice(0,12), tlv:S.tlv||0, party}};
+  const party=mine.map(c=>{const o=Object.assign({},c);delete o._sk;delete o._gr;delete o.from;delete o.src;delete o.o1;return o});
+  return {mine, me:{v:NETV, name:(S.pname||'ブレイバー').slice(0,12), tlv:S.tlv||0, party}};
 }
+const NETV=2;   // 通信対戦の版。2：融合体・神話級が入った
+const oldNet=(me,op)=>me.party.some(isSpec)&&!(op&&op.v>=NETV);
+const oldNetMsg=()=>{ ROOM=null; roomModal('<div class="box">相手のゲームが、前の版のままです。<br>融合体や神話級を編成に入れているときは、相手に<b>ページを読み込み直してもらって</b>から、もう一度つないでください。</div><button class="btn sub" onclick="closeModal()">閉じる</button>') };
 function roomModal(html){ $('#modalIn').innerHTML=html; $('#modal').classList.add('on') }
 async function createRoom(){
   const {mine,me}=myTeam(); if(!mine.length){toast('先にパーティーを組んでください');return}
@@ -5239,6 +5559,7 @@ async function createRoom(){
     await sleep(1200); if(room.stop) return;
     let g=null; try{ g=await api('/room/'+r.code) }catch(e){}
     if(g&&g.guest){
+      if(oldNet(me,g.guest)) return oldNetMsg();
       $('#roomWait').textContent=`${g.guest.name} が入室！`;
       for(let k=0;k<5;k++){ try{ await api(`/room/${r.code}/act`,{seq:0,data:{go:1}}); break }catch(e){ await sleep(800) } }
       closeModal(); return startPvP(room,g.guest);
@@ -5252,6 +5573,7 @@ async function joinRoom(code){
   const {mine,me}=myTeam(); if(!mine.length){toast('先にパーティーを組んでください');go('party');return}
   go('battle');
   roomModal(`<div class="box" style="text-align:center"><div class="dots">部屋 ${code} に接続しています</div></div>`);
+  if(me.party.some(isSpec)){ let g=null; try{ g=await api('/room/'+code) }catch(e){} if(g&&g.host&&oldNet(me,g.host)) return oldNetMsg() }
   let r; try{ r=await api(`/room/${code}/join`,{guest:me}) }catch(e){ roomModal(`<div class="box">入れませんでした：${esc(e.message)}</div><button class="btn sub" onclick="closeModal()">閉じる</button>`); return }
   const room=ROOM={code, seed:r.seed, host:false, me, mine};
   const t0=Date.now();
@@ -5266,6 +5588,7 @@ function cleanFoe(o){
   const c=Object.assign({},o), num=(v,d)=>Number.isFinite(+v)?+v:d, txt=(v,l)=>String(v==null?'':v).replace(/[<>&"'`]/g,'').slice(0,l);
   delete c._sk; delete c._gr; delete c.boss; c.code=txt(c.code,20); c.name=txt(c.name,40)||'ブレイバー'; for(const k of ['title','base']) if(c[k]!=null) c[k]=txt(c[k],40); c.img=/^[\w-]{1,80}$/.test(c.img||'')?c.img:null;
   if(!TYPES.some(t=>t.id===c.type)) c.type=TYPES[0].id; if(!(c.rar in RORD)) c.rar='N'; if(!(c.kind in KIND)) c.kind='hero';
+  delete c.el2; delete c.from; const e=SPMAP[c.img]; if(isSpec(c)){ if(e&&e.kind===c.kind){ c.type=e.type; c.role=e.role; c.up=c.up?1:0; c.rar=c.kind==='myth'?'MY':'SSR'; c.el2=typeOf(e.sub||e.type).el } else { c.kind='hero'; c.img=null } } else if(c.rar==='MY') c.rar='UR';
   c.lv=num(c.lv,1); c.hue=num(c.hue,0); const st=c.st||{}; c.st={}; for(const k of ['hp','atk','def','spd','crt']) c.st[k]=num(st[k],1); return c;
 }
 function startPvP(room,opp){
@@ -5344,7 +5667,7 @@ function handleCode(t,fmt){
 //   カードは日付から決まる（だれが開いても、その日は同じ）。バーコードの最後の数字と同じマスが開く
 //   ひとつのバーコードは1日1回まで。前に読んだものも、次の日にはまた使える
 // ===================================================================
-const CRY={read:2, lucky:4, line:10, full:50, exp:10};   // もらえる結晶（読む・カードにない数字・1列・全部）と、結晶1つぶんの経験値
+const CRY={read:2, lucky:4, line:10, full:50, exp:10, seal:100, chain:10};   // もらえる結晶（読む・カードにない数字・1列・全部）と、結晶1つぶんの経験値。seal：神話級が2体目・売り切れのとき　chain：鎖1本に使う分
 const LINES=[[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]];
 const TRIAL='4901234567894';                             // はじめての人のお試し用の番号（ごほうびなし）
 function bingoCard(d){ const R=rng(hash('BINGO'+d)), a=[0,1,2,3,4,5,6,7,8,9]; for(let i=9;i>0;i--){ const j=Math.floor(R()*(i+1)); [a[i],a[j]]=[a[j],a[i]] } return a.slice(0,9) }
@@ -5436,7 +5759,7 @@ function rushChain(pop){
 }
 // 下の帯。c：キャラ　r：右に出す文
 function rushStrip(cls,html,rc='#6a7ab8'){ const s=$('#rstrip'); if(!s) return; s.className='rstrip'; void s.offsetWidth; s.style.setProperty('--rc',rc); s.innerHTML=html; s.className='rstrip '+cls; const b=s.querySelector('.rsn b'); if(b&&b.scrollWidth>b.clientWidth) b.style.fontSize=Math.max(10,Math.floor(parseFloat(getComputedStyle(b).fontSize)*b.clientWidth/b.scrollWidth*2)/2)+'px' }
-const rushRow=(c,r)=>`<div class="rsp">${imgN(c)}</div><div class="rsn"><small>${c.rar}・${ELNAME[T(c).el]}${c.shiny?' ★色違い':''}</small><b>${esc(c.base||c.name)}</b></div><div class="rsm">${r}</div>`;
+const rushRow=(c,r)=>`<div class="rsp">${imgN(c)}</div><div class="rsn"><small>${rarName(c)}・${ELNAME[T(c).el]}${c.shiny?' ★色違い':''}</small><b>${esc(c.base||c.name)}</b></div><div class="rsm">${r}</div>`;
 const rushCol=c=>RAR.find(x=>x.r===c.rar).col;
 function rushDecode(code){ const s=$('#rstrip'), t0=performance.now(); rushStrip('dec',code,'#4fd8ff'); (function f(){ if(!s.classList.contains('dec')) return; const n=(performance.now()-t0)/26; s.textContent=code.split('').map((x,i)=>i<n?x:Math.floor(Math.random()*10)).join(''); requestAnimationFrame(f) })() }
 // 線の向き。r：右はし　l：左はし　w：長さ　ux,uy：右向き　c：まんなか
@@ -5462,9 +5785,9 @@ function rushSee(rs){
     if(qr){ if(/^BB[R1]\|/.test(t)){ endRush(false).then(()=>handleCode(t)); return } more=true; continue }     // 商品の箱に印刷されたQRは、読まない
     if(t.length<6) continue;
     const goods=isGoods(t,r.format), own=S.chars.find(c=>c.code===t), prev=R.seen[t]||0, A=axisOf(r.q);
-    if(goods?bg().n.includes(t):own){                                                               // もう読んだもの。うつし続けているあいだは、だまっている
+    if(own&&(!goods||bg().n.includes(t))){                                                              // もう読んだもの。うつし続けているあいだは、だまっている
       more=true; R.at={A,now}; R.seen[t]=now; if(now-prev<2500) continue; R.idle=now; sfx('ng');
-      if(own) rushStrip('dup in',rushRow(own,goods?'今日はもう<br>読みました':'もう仲間です'),rushCol(own)); else rushStrip('msg','今日はもう読みました'); continue;
+      rushStrip('dup in',rushRow(own,goods?'今日はもう<br>読みました':'もう仲間です'),rushCol(own)); continue;
     }
     rest.push({r,t,A});
   }
@@ -5512,39 +5835,40 @@ function cryPop(n){ hdr(); if(!RUSH) return; rushFoot(); const p=$('#rCry'); p.c
 // 1本読んだときの流れ：丸をつける → 仲間になる → 数字が飛んでマスが開く → そろったら BINGO → 10ごとに宝箱
 async function rushRead(code,fmt,q){
   const R=RUSH, live=()=>RUSH===R&&!R.quick, nap=ms=>R.quick?0:Promise.race([sleep(ms),R.stop]);
-  renderBingo(); const goods=isGoods(code,fmt), b=bg(), d=+code.slice(-1), cell=goods?bingoCard(b.d).indexOf(d):-1, re0=reachOf(b), hot=re0.at.has(cell), first=!S.chars.length; let c=S.chars.find(x=>x.code===code); const own=!!c;
-  $('#scanner').classList.add('hit'); sfx('scan'); buzz(40); const ring=rushShot(q,d,!goods?'no':hot?'hot':cell<0?'cr':'',fmt,code.length); if(hot) setTimeout(()=>sfx('ok'),140); rushDecode(code);
-  const t0=performance.now(); let big=false;
+  renderBingo(); const goods=isGoods(code,fmt), b=bg(), dup=goods&&b.n.includes(code), d=+code.slice(-1), cell=goods&&!dup?bingoCard(b.d).indexOf(d):-1, re0=reachOf(b), hot=re0.at.has(cell), first=!S.chars.length; let c=S.chars.find(x=>x.code===code); const own=!!c;
+  $('#scanner').classList.add('hit'); sfx('scan'); buzz(40); const ring=rushShot(q,d,!goods||dup?'no':hot?'hot':cell<0?'cr':'',fmt,code.length); if(hot) setTimeout(()=>sfx('ok'),140); rushDecode(code);
+  const t0=performance.now(); let big=false, ask=null; if(own&&needSeal(c)) ask=claimChar(c).then(r=>{ takeSeal(c,r); save(); rushSeal(R) });
   if(!own){
     c=makeChar(code); big=RORD[c.rar]>=3||first; const ck=claimChar(c); let show=null; if(big){ await nap(520); if(live()) show=playSummon(c,1) }
     // 台帳に聞いて、先に見つけた人がいれば同じキャラにする。返事が遅いときは先に進み、届いたときに合わせる
     const r=await Promise.race([ck,sleep(big?2600:R.slow>1?300:1200)]);
     if(r){ c=applyClaim(c,r); R.slow=0 } else { R.slow++; const c0=c; ck.then(x=>x&&rushLate(R,c0,x)) }
-    S.chars.push(c); if(S.party.length<PMAX&&canJoin(code,S.party)) S.party.push(code); R.got.push(code); if(show) await show;
+    S.chars.push(c); if(S.party.length<PMAX&&canJoin(code,S.party)) S.party.push(code); R.got.push(code); takeSeal(c,r); if(show) await show;
   }
   const ev=dayRead(code,fmt); let chest=0;
-  if(ev.goods){ R.chain++; if(own) R.again++; R.best=Math.max(R.best,R.chain); if(R.chain%10===0){ R.pend=chest=Math.min(50,10+R.chain); S.cry+=chest } }
+  if(ev.goods&&!dup){ R.chain++; if(own) R.again++; R.best=Math.max(R.best,R.chain); if(R.chain%10===0){ R.pend=chest=Math.min(50,10+R.chain); S.cry+=chest } }
   R.cry+=ev.cry+chest; save();
   if(!live()) return;
   const im=new Image(); im.src=imgOf(c); await Promise.race([im.decode().catch(()=>0),nap(700)]); await nap((hot?620:430)-(performance.now()-t0));
   if(big&&live()) await rushBig(c,first);
   if(!live()) return;
-  const wf=!own&&c.first; if(wf&&!R.fv){ R.fv=1; if(!big&&c.rar!=='SR') voiceSoon('first',250) }
-  rushStrip('in',rushRow(c,own?'おかえり！':(wf?'<em>👑 世界初！</em>':'')+'仲間になった！'+(!goods?'<small>ごほうびなし</small>':cell<0&&!wf?'<small class="x2">結晶2倍！</small>':'')),rushCol(c));
+  const wf=!own&&newWF(c), fu=!own&&!wf&&S.chars.some(x=>fuPair(c,x)); if(wf&&!R.fv){ R.fv=1; if(!big&&c.rar!=='SR') voiceSoon('first',250) }
+  rushStrip('in',rushRow(c,own?'おかえり！':(wf?'<em>👑 世界初！</em>':'')+'仲間になった！'+(fu?'<small class="fu">融合できる！</small>':!goods||dup?'<small>ごほうびなし</small>':cell<0&&!wf?'<small class="x2">結晶2倍！</small>':'')),rushCol(c));
   if(!big&&!own&&c.rar==='SR'){ sfx('pillar','SR'); voiceSoon('sr',120); rushBurst($('#rstrip'),['#c06bff','#fff'],18) }
   $('#rN').textContent=R.got.length;
-  if(goods){ R.left=RSEC*1000; rushChain(1); sfx('chain',R.chain) } else sfx('sel');
+  if(goods&&!dup){ R.left=RSEC*1000; rushChain(1); sfx('chain',R.chain) } else sfx('sel');
   if(ev.cell>=0){ const el=$(`#bingo .bgc[data-i="${ev.cell}"]`); setTimeout(()=>ring.done(),60); await rushFly(d,ring,el); if(!live()) return; renderBingo(); el.classList.remove('pop','bump'); void el.offsetWidth; el.classList.add(ev.open?'pop':'bump'); setTimeout(()=>el.classList.remove('pop','bump'),500); if(ev.open){ sfx('cell'); buzz(20); rushBurst(el,['#ffd25a','#fff','#ff8a3d']) } }
   else { await nap(260); ring.done() }
   if(!live()) return;
   if(ev.cry) cryPop(ev.cry); if(ev.lines.length) await bingoHit(ev,nap);
   if(chest&&live()) await rushChest(chest,R.chain,nap);
   const re=reachOf(bg()); if(live()&&ev.open&&!ev.full&&re.n&&(re.n>re0.n||[...re.at].some(i=>!re0.at.has(i)))){ await nap(160); if(!live()) return; const m=$('#bingo .bgm'); m.classList.remove('new'); void m.offsetWidth; m.classList.add('new'); sfx('reach'); buzz([30,40,30]) }
+  if(ask&&live()) await Promise.race([ask,nap(600)]); if(sealQ()&&live()){ await nap(650); if(live()) await rushAwake(R) }
 }
 // 台帳の返事があとから届いたとき。先に見つけた人の絵と違っていたら、入れ替える
 function rushLate(R,c0,r){
-  const i=S.chars.indexOf(c0); if(i<0) return; const lv=c0.lv, ex=c0.exp, n=applyClaim(c0,r); n.lv=lv; n.exp=ex; S.chars[i]=n; save(); R.slow=0; renderBingo();
-  const s=$('#rstrip .rsn'); if(RUSH===R&&n!==c0&&s&&R.got[R.got.length-1]===n.code) rushStrip('in',rushRow(n,(n.first?'<em>👑 世界初！</em>':'')+'仲間になった！'),rushCol(n));
+  const i=S.chars.indexOf(c0); if(i<0){ takeSeal(c0,r); save(); return rushSeal(R) } const lv=c0.lv, ex=c0.exp, n=applyClaim(c0,r); n.lv=lv; n.exp=ex; S.chars[i]=n; takeSeal(n,r); save(); R.slow=0; renderBingo();
+  const s=$('#rstrip .rsn'); if(RUSH===R&&n!==c0&&s&&R.got[R.got.length-1]===n.code) rushStrip('in',rushRow(n,(newWF(n)?'<em>👑 世界初！</em>':'')+'仲間になった！'),rushCol(n)); rushSeal(R);
 }
 function bingoHit(ev,nap){
   const g=$('#bingo .bgg'), G=g.getBoundingClientRect(), mid=i=>{ const r=g.children[i].getBoundingClientRect(); return [r.left-G.left+r.width/2,r.top-G.top+r.height/2,r.width] }, bs=ev.lines.map(k=>{ const [x0,y0,w]=mid(LINES[k][0]), [x1,y1]=mid(LINES[k][2]), a=Math.atan2(y1-y0,x1-x0), l=Math.hypot(x1-x0,y1-y0), e=Math.min(w*.4,30), s=document.createElement('i'); s.className='bgbeam'; Object.assign(s.style,{left:x0-Math.cos(a)*e+'px',top:y0-Math.sin(a)*e-4+'px',width:l+e*2+'px',transform:`rotate(${a}rad)`}); g.appendChild(s); return s });
@@ -5560,7 +5884,7 @@ async function rushChest(n,ch,nap){
 function rushBig(c,first){
   return new Promise(res=>{
     const el=document.createElement('div'); el.id='rbig'; el.style.setProperty('--rc',rushCol(c));
-    el.innerHTML=`<div class="rb0"></div><div class="rbt">${c.rar==='UR'?'伝説の封印が解かれた！':c.rar==='SSR'?'SSR ブレイバー解放！':'はじめての仲間！'}</div><div class="rbp">${imgN(c)}</div><div class="rbr">${c.rar}</div><div class="rbn">${name2(c)}</div>${c.first?'<div class="rbf">👑 世界初！</div>':''}<div class="rbs">タップで つづける</div>`;
+    el.innerHTML=`<div class="rb0"></div><div class="rbt">${c.rar==='UR'?'伝説の封印が解かれた！':c.rar==='SSR'?'SSR ブレイバー解放！':'はじめての仲間！'}</div><div class="rbp">${imgN(c)}</div><div class="rbr">${c.rar}</div><div class="rbn">${name2(c)}</div>${newWF(c)?'<div class="rbf">👑 世界初！</div>':''}<div class="rbs">タップで つづける</div>`;
     document.body.appendChild(el); voiceSoon(({UR:'ur',SSR:'ssr'})[c.rar]||'newchar',200); let done=0;
     const sx=$('#sfx'); if(sx.classList.contains('on')){ el.style.animation='none'; const a=sx.animate([{opacity:1},{opacity:0}],{duration:220,fill:'forwards'}); Promise.race([a.finished.catch(()=>0),sleep(500)]).then(()=>{ sx.className=''; a.cancel() }) }
     const end=()=>{ if(done) return; done=1; el.classList.add('out'); setTimeout(()=>{ el.remove(); res() },230) }; setTimeout(()=>el.onclick=end,450); setTimeout(end,first?3600:3000);
@@ -5571,26 +5895,270 @@ async function endRush(show=true){
   const R=RUSH; if(!R||R.quick) return; R.quick=true; R.cut(); clearInterval(R.tm); scanOn=false; if(R.job) await Promise.race([R.job,sleep(3000)]);
   stopCam(); RUSH=null; keepAwake(false); $('#p-scan').classList.remove('rush'); $('#rfx').innerHTML=''; document.querySelectorAll('.rfly,.rspk,.bgo,.bgbeam').forEach(x=>x.remove()); $('#scanner').removeAttribute('data-ch'); window.scrollTo(0,0); renderBingo(); renderRecent(); hdr();
   const rec=R.best>(S.bestCh||0)&&R.best>1; if(rec){ S.bestCh=R.best } save();
+  if(show) await playSeals(); else sealIdle();
   if(!show||!(R.got.length||R.again)) return;
-  const got=R.got.map(x=>S.chars.find(c=>c.code===x)).filter(Boolean).sort((x,y)=>RORD[y.rar]-RORD[x.rar]), wf=got.filter(c=>c.first), ds=[...reachOf(bg()).at].map(i=>bingoCard(bg().d)[i]).sort();
+  const got=R.got.map(x=>S.chars.find(c=>c.code===x)).filter(Boolean).sort((x,y)=>RORD[y.rar]-RORD[x.rar]), wf=got.filter(newWF), fl=fuList().filter(x=>x.nw||got.includes(x.a)||got.includes(x.b)).length, ds=[...reachOf(bg()).at].map(i=>bingoCard(bg().d)[i]).sort();
   if(wf.length){ roomModal(''); await firstDiscovery(wf[0],wf) }     // うしろは暗い幕
   roomModal(`<div class="rpanel win rushres"><div class="rtitle win"><span>封印ラッシュ</span></div>
     <div class="rsts"><div>仲間になった<b class="cu">${got.length}</b></div><div>${rec?'<span class="rnew">自己ベスト！</span>':'最高'}<b>${R.best}<small>CHAIN</small></b></div><div>結晶<b class="cu">+${R.cry}</b></div></div>
-    ${got.length?`<div class="rgot">${got.map(c=>`<div class="mini r-${c.rar}" data-code="${c.code}">${imgN(c)}<div class="rar" style="color:${rushCol(c)}">${c.rar}</div>${c.first?'<span class="wf">👑</span>':''}</div>`).join('')}</div>`:''}
+    ${got.length?`<div class="rgot">${got.map(c=>`<div class="mini r-${c.rar}" data-code="${c.code}">${imgN(c)}<div class="rar" style="color:${rushCol(c)}">${rarName(c)}</div>${c.first?'<span class="wf">👑</span>':''}</div>`).join('')}</div>`:''}
     <div class="rbg">今日のビンゴ　<span>${bg().o.every(Boolean)?'<b style="color:#ffe08a">完成！</b>':ds.length?`リーチ！ ${digitsOf(ds)} をさがそう`:`${bg().o.filter(Boolean).length} / 9 マス`}</span></div></div>
-    <button class="btn red" id="rAgain">もう一度スキャン</button><button class="btn sub" onclick="closeModal()">閉じる</button>`);
+    <button class="btn red" id="rAgain">もう一度スキャン</button>${fl?`<button class="btn" id="rForge">融合の炉へ<small style="margin-left:8px;font-size:13px">いま作れる融合体 ${fl}種類</small></button>`:''}<button class="btn sub" onclick="closeModal()">閉じる</button>`);
   countUp($('#modalIn')); sfx('levelup'); const html=$('#modalIn').innerHTML;
-  const bind=()=>{ $('#rAgain').onclick=()=>{ closeModal(); openCam() }; document.querySelectorAll('.rgot .mini').forEach(m=>m.onclick=()=>{ const c=S.chars.find(x=>x.code===m.dataset.code); roomModal(bigCard(c,false,true)+'<button class="btn sub" id="rBack">もどる</button>'); $('#modal').scrollTop=0; $('#rBack').onclick=()=>{ roomModal(html); bind() } }) }; bind();
+  const bind=()=>{ $('#rAgain').onclick=()=>{ closeModal(); openCam() }; if($('#rForge')) $('#rForge').onclick=()=>openForge(); document.querySelectorAll('.rgot .mini').forEach(m=>m.onclick=()=>{ const c=S.chars.find(x=>x.code===m.dataset.code); roomModal(bigCard(c,false,true)+'<button class="btn sub" id="rBack">もどる</button>'); $('#modal').scrollTop=0; $('#rBack').onclick=()=>{ roomModal(html); bind() } }) }; bind();
 }
 
 function startVsQR(t){
   window.__qrMode=false;
   const [,nm,tl,list]=t.split('|'); const name=decodeURIComponent(nm||'');
-  const es=(list||'').split(',').filter(Boolean).slice(0,9).map(s=>{const [code,lv,img]=s.split('.');const c=makeChar(code);c.lv=Math.max(1,Math.min(50,+lv||1));
+  const es=(list||'').split(',').filter(Boolean).slice(0,9).map(s=>{const [code,lv,img]=s.split('.'), sp=SPMAP[img]&&(SPMAP[img].kind==='myth'?myChar:fuChar)(img,code,Math.max(1,Math.min(50,+lv||1))); if(sp) return sp; const c=makeChar(code);c.lv=Math.max(1,Math.min(50,+lv||1));
     const e=CATALOG.find(x=>x.id===img); if(e&&e.type===c.type){c.img=e.id;c.base=e.name;c.kind=e.kind||'hero';c.name=c.title+e.name;delete c._sk;delete c._gr} return c});
   if(!es.length){toast('QRを読み取れませんでした');return}
   toast(`${name} のパーティーと対戦！`); go('battle'); startBattle(es,'vs',+tl||0,name);
 }
+// ===================================================================
+// 融合の炉：最後の数字を足すと10になるモブ2体が、1体の融合体になる。同じ融合体2体なら「真の姿」
+//   何になるかは2体の属性で決まる（special.json の fu_属性_属性。だれが作っても同じ）。強さは番号から決まり、サーバーは使わない
+// ===================================================================
+const FCOST=[30,60];                                   // 使う結晶（モブ2体／同じ融合体2体）
+const dOf=c=>+c.code.slice(-1), dNeed=c=>(10-dOf(c))%10, isFuM=c=>c.kind==='mob'&&/^\d+$/.test(c.code), isFu1=c=>c.kind==='fusion'&&!c.up;
+const fuPair=(a,b)=>!!a&&!!b&&a!==b&&(isFuM(a)&&isFuM(b)?dNeed(a)===dOf(b):isFu1(a)&&isFu1(b)&&a.img===b.img);
+const fuOf=(a,b)=>{ if(isFu1(a)) return a.img; const i=c=>TYPES.indexOf(T(c)), [p,q]=i(a)<=i(b)?[a,b]:[b,a]; return `fu_${p.type}_${q.type}` };
+const fuKeep=c=>(S.party.includes(c.code)?1000:0)+(c.shiny?300:0)+(c.first?30:0)+RORD[c.rar]*60+c.lv;   // 大きいほど、手放したくない
+// 見つけたことのあるキャラの id（いまいるもの＋手放したもの）
+const seenIds=()=>new Set([...S.chars.map(c=>c.img),...Object.values(S.gone||{})].filter(Boolean));
+// 手放す。図鑑に残し、もう一度読んだときに「世界初」の演出をくり返さないように、番号と絵を覚えておく
+function letGo(...cs){ S.gone=S.gone||{}; for(const c of cs){ S.gone[c.code]=c.img||''; S.chars=S.chars.filter(x=>x!==c); S.party=S.party.filter(x=>x!==c.code) } }
+const newWF=c=>!!c.first&&!(S.gone&&c.code in S.gone);
+// いま作れる融合体。1種類につき、手放しやすい2体を1組だけ選ぶ
+function fuList(){
+  const by={}, out={}, seen=seenIds();
+  for(const c of S.chars){ const k=isFuM(c)?dOf(c)+c.type:isFu1(c)?c.img:''; if(k) (by[k]=by[k]||[]).push(c) }
+  for(const k in by) by[k]=by[k].sort((x,y)=>fuKeep(x)-fuKeep(y)).slice(0,2);
+  const add=(a,b)=>{ if(!fuPair(a,b)) return; const id=fuOf(a,b), up=isFu1(a), k=id+(up?'+':''), w=fuKeep(a)+fuKeep(b); if(SPMAP[id]&&(!out[k]||w<out[k].w)) out[k]={id,up,a,b,w,nw:!seen.has(id)} };
+  for(const k in by){ const l=by[k]; if(isFu1(l[0])) add(l[0],l[1]); else for(const t of TYPES){ const m=by[dNeed(l[0])+t.id]; if(m) add(l[0],m===l?l[1]:m[0]) } }
+  return Object.values(out).sort((x,y)=>y.nw-x.nw||y.up-x.up||SPECIAL.indexOf(SPMAP[x.id])-SPECIAL.indexOf(SPMAP[y.id]));
+}
+// 2体からできる融合体（まだ仲間には入れない）。レベルは高いほうを引きつぎ、色違いを使うと色違いになる
+function fuPlan(a,b){
+  const up=isFu1(a), hi=a.lv>b.lv||(a.lv===b.lv&&a.exp>=b.exp)?a:b, pc=up?Math.max(...[a,b].map(c=>+FCODE.exec(c.code)[2])):100+(RORD[a.rar]+RORD[b.rar])*5;
+  const k0=(up?'G':'F')+String(pc).padStart(3,'0')+(a.shiny||b.shiny?'S':'N')+hash([a.code,b.code].sort().join('+')).toString(36).toUpperCase(); let k=k0, n=1; while(charOf(k)) k=k0+'-'+(++n);
+  const c=fuChar(fuOf(a,b),k,hi.lv); c.exp=hi.exp; if(!up) c.from=[a,b].map(x=>({d:dOf(x),n:x.base||x.name,i:x.img})); return c;
+}
+const spCh=e=>fuChar(e.id,'F100N0'), FUQ='？';
+const ORBS='<svg viewBox="0 0 60 50" aria-hidden="true"><defs><radialGradient id="fgA"><stop stop-color="#ffe08a"/><stop offset="1" stop-color="#ff4a1a"/></radialGradient><radialGradient id="fgB"><stop stop-color="#c8f4ff"/><stop offset="1" stop-color="#2a7aff"/></radialGradient></defs><circle cx="20" cy="25" r="17" fill="url(#fgA)" stroke="#fff" stroke-width="2"/><circle cx="40" cy="25" r="17" fill="url(#fgB)" stroke="#fff" stroke-width="2"/><path d="M30 5l4.500 15.500L49 25l-14.500 4.500L30 45l-4.500-15.500L11 25l14.500-4.500z" fill="#fff"/></svg>';
+function forgeBanner(){ const L=fuList(), n=L.filter(x=>x.nw).length; $('#bForge').innerHTML=`${ORBS}<div><b>融合の炉</b><span>${L.length?`いま作れる融合体 <i>${L.length}</i>種類`:'足して10になるモブ2体が、1体の強いキャラに'}</span></div>${n?`<em>NEW ${n}</em>`:''}` }
+$('#bForge').onclick=()=>{ sfx('sel'); openForge() };
+window.forgeWith=code=>openForge(charOf(code));
+// キャラの画面に出す「この子の相手」
+function fuHint(c){
+  const n=S.chars.filter(x=>fuPair(c,x)).length, btn=t=>`<button class="btn red" onclick="forgeWith('${c.code}')">${t}</button>`;
+  if(isFuM(c)) return `<div class="fuh"><span class="h">融合</span>　相手は最後の数字が<u class="dgr">${dNeed(c)}</u>のモブ${n?btn(`融合の炉へ（相手が ${n}体 います）`):`<br>まだいません。最後の数字が ${dNeed(c)} のバーコードをさがそう`}</div>`;
+  if(isFu1(c)) return `<div class="fuh"><span class="h">真の姿</span>　同じ「${esc(c.base)}」をもう1体つくって合わせると、さらに上の姿へ${n?btn('真の姿にする'):''}</div>`;
+  return '';
+}
+// 融合体の画面に出す「もとの2体」
+const fromHTML=c=>c.from?`<div class="fufrom ${rcls(c)}">${c.from.map(f=>`<div>${f.i&&IMG[f.i]?`<img src="${IMG[f.i]}" alt="">`:''}<span>${esc(f.n)}</span></div>`).join('<i>＋</i>')}</div>`:c.up?`<div class="fufrom ${rcls(c)}">同じ融合体2体が重なった、真の姿</div>`:'';
+
+let FG=null;   // 炉を開いているあいだ {a,b：入れた2体　pick：一覧から選んでいる側　L：いま作れる融合体}
+const setH=(e,h)=>{ if(e._h!==h){ e._h=h; e.innerHTML=h } };   // 変わったときだけ描き直す
+function openForge(a,b){
+  const el=$('#forge'); closeModal(); FG={a:a||null,b:b||null,pick:a&&!b?'b':null};
+  if(!el.firstChild){
+    el.innerHTML=`<div class="fgw"><div class="fghd"><button class="fgx">もどる</button><h2>融合の炉</h2><span class="cry">${GEM}<span class="cryn"></span></span></div>
+      <div class="fgs"><button class="fgc" data-k="a"></button><div class="fgp">＋</div><button class="fgc" data-k="b"></button></div>
+      <div class="fgd"></div><div class="fgr"></div><button class="btn red fgb"></button><p class="fgn"></p><div class="fgh"></div><div class="fgl"></div></div>`;
+    el.querySelector('.fgx').onclick=closeForge; el.querySelector('.fgb').onclick=doFuse;
+    el.querySelectorAll('.fgc').forEach(x=>x.onclick=()=>{ const k=x.dataset.k; sfx('sel'); if(FG.pick===k&&!FG[k]) FG.pick=null; else { FG[k]=null; FG.pick=k } renderForge() });
+    el.querySelector('.fgh').onclick=e=>{ if(e.target.tagName==='BUTTON'){ sfx('sel'); FG.a=FG.b=FG.pick=null; renderForge() } };
+    el.querySelector('.fgl').onclick=e=>{ const t=e.target.closest('.fgt,.mini,.btn'); if(!t) return;
+      if(t.classList.contains('btn')){ closeForge(); return go('scan') }
+      if(t.dataset.i){ const x=FG.L[+t.dataset.i]; FG.a=x.a; FG.b=x.b } else { FG[FG.pick]=charOf(t.dataset.code); FG.pick=FG.a?FG.b?null:'b':'a' }
+      const ok=fuPair(FG.a,FG.b); sfx(ok?'ok':'sel'); if(ok){ buzz(25); el.scrollTo({top:0,behavior:'smooth'}) } renderForge() };
+  }
+  el.classList.add('on'); el.scrollTop=0; hdr(); renderForge();
+}
+function closeForge(){ FG=null; $('#forge').classList.remove('on'); hdr(); ({scan:renderRecent,box:renderBox,party:renderParty,battle:renderBattleMenu,dex:renderDex})[document.body.dataset.pg||'scan']() }
+function renderForge(){
+  const {a,b,pick}=FG, el=$('#forge'), q=x=>el.querySelector(x), ok=fuPair(a,b), up=ok&&isFu1(a), one=a||b, L=FG.L=fuList(), seen=seenIds();
+  for(const k of ['a','b']){
+    const c=FG[k], o=k==='a'?b:a, e=q(`.fgc[data-k="${k}"]`); e.className='fgc'+(c?'':' em')+(pick===k?' pk':'');
+    setH(e,c?`<div class="p">${imgN(c)}<i class="lv">Lv${c.lv}</i>${S.party.includes(c.code)?'<i class="pt">編成中</i>':''}</div><div class="i"><b>${elsOf(c).map(elg).join('')}${esc(c.base||c.name)}</b><div class="k">${isFu1(c)?'<small>融合体</small>':`${c.code.slice(0,-1)}<em>${dOf(c)}</em>`}</div></div>`
+      :`<div class="e">${!o?'<big>？</big>モブをえらぶ':isFu1(o)?`同じ<br>「${esc(o.base)}」`:`最後の数字が<br><u class="dgr">${dNeed(o)}</u>のモブ`}</div>`);
+  }
+  // 数字
+  const D=q('.fgd'); D.className='fgd'+(ok?' ok':'');
+  setH(D,one&&isFu1(one)?'<span>同じ融合体を、ひとつに重ねる</span>':one?[a,b].map(c=>c?`<b>${dOf(c)}</b>`:`<u class="dgr">${dNeed(one)}</u>`).join('＋')+(dOf(one)?'＝<b class="t">10</b>':'')+(ok?'<span>ぴったり！</span>':''):'<span>最後の数字を足して</span><b class="t">10</b>');
+  // 何になるか
+  const R=q('.fgr');
+  if(ok){ const c=fuPlan(a,b), e=SPMAP[c.img], has=seen.has(c.img); R.className=`fgr e1-${elsOf(c)[0]} e2-${elsOf(c)[1]}`;
+    setH(R,`<div class="p">${has?imgN(c):`<img src="${spPic(e,FUQ)}" alt="">`}</div><div class="x"><small>${elName(c)} の融合体</small><b>${has?esc(c.name):e.word+'の ？？？'}</b><small>Lv${c.lv}　戦力 ${power(c).toLocaleString()}</small></div>${rankBadge(c,'',1)}`);
+  } else { R.className='fgr no'; setH(R,`<span>${one?'下から、合わせる相手をえらんでください':`2体のモブの<b>属性</b>で、何になるかが決まる。<br>全部で ${FUS.length}種類の融合体`}</span>`) }
+  // ボタン
+  const cost=FCOST[up?1:0], lack=cost-(S.cry||0), G=q('.fgb'); G.disabled=!ok||lack>0;
+  setH(G,!ok?'融合する':lack>0?`結晶が あと ${GEM} ${lack} たりません`:`融合する<small>${GEM} ${cost}</small>`);
+  setH(q('.fgn'),!ok?'':lack>0?'結晶は、バーコードを1本読むと2つ以上もらえます。':up?'2体が、1体の「真の姿」になります。もとの2体には戻せません。':'使った2体は、いなくなります。<br>同じバーコードを読めば、また仲間にできます。');
+  // 下の一覧
+  const H=q('.fgh'), l=q('.fgl');
+  if(pick){
+    const o=FG[pick==='a'?'b':'a'], cnt=Array(10).fill(0), tw={}; for(const c of S.chars){ if(isFuM(c)) cnt[dOf(c)]++; else if(isFu1(c)) tw[c.img]=(tw[c.img]||0)+1 }
+    const has=c=>isFu1(c)?tw[c.img]>1:cnt[dNeed(c)]>(dNeed(c)===dOf(c)?1:0), M=S.chars.filter(c=>o?fuPair(o,c):isFuM(c)||isFu1(c)&&has(c)).sort((x,y)=>has(y)-has(x)||fuKeep(x)-fuKeep(y));
+    setH(H,`<span>${o?'合わせる相手':'モブをえらぶ'} <i>${M.length}</i>体</span><button>おすすめを見る</button>`);
+    setH(l,M.length?M.map(c=>`<div class="mini ${rcls(c)}${has(c)?'':' ov'}" data-code="${c.code}">${imgTag(c)}${isFuM(c)?`<u class="dgr">${dOf(c)}</u>`:''}${S.party.includes(c.code)?`<div class="pin">${S.party.indexOf(c.code)+1}</div>`:''}<div class="lv">Lv${c.lv} ${esc(c.base||c.name)}<br>${elsOf(c).map(k=>ELNAME[k]).join('×')}属性</div></div>`).join('')
+      :o&&isFuM(o)?`<div class="fghn"><b>さがす数字</b><div><u class="dgr">${dNeed(o)}</u></div><p>最後の数字が ${dNeed(o)} のモブが、まだいません</p><button class="btn">バーコードをさがす</button></div>`:fuHunt());
+  } else {
+    setH(H,L.length?`<span>いま作れる融合体 <i>${L.length}</i>種類</span>`:'');
+    setH(l,L.length?L.map((x,i)=>{ const e=SPMAP[x.id], c=spCh(e); return `<button class="fgt e1-${elsOf(c)[0]} e2-${elsOf(c)[1]}${x.a===a&&x.b===b?' sel':''}" data-i="${i}">${x.nw?'<em>NEW</em>':''}<div class="p">${x.nw?`<img src="${spPic(e,FUQ)}" alt="">`:imgTag(c)}<div class="n">${x.nw?e.word+'の ？':(x.up?'真・':'')+e.name}</div></div><div class="m">${imgTag(x.a)}${x.up?'×2':dOf(x.a)+'＋'+dOf(x.b)}${imgTag(x.b)}</div></button>` }).join(''):fuHunt());
+  }
+}
+// まだ1組もできないとき：いまいるモブの相手になる数字を、多い順に見せる
+function fuHunt(){
+  const n=Array(10).fill(0); S.chars.forEach(c=>{ if(isFuM(c)) n[dNeed(c)]++ }); const ds=[...n.keys()].filter(d=>n[d]).sort((x,y)=>n[y]-n[x]).slice(0,5);
+  return `<div class="fghn">${ds.length?`<b>さがす数字</b><div>${ds.map(d=>`<u class="dgr">${d}</u>`).join('')}</div><p>最後がこの数字のモブが仲間になると、融合できます</p>`:'<p>まずはバーコードを読んで、モブを仲間にしよう</p>'}<button class="btn">バーコードをさがす</button></div>`;
+}
+async function doFuse(){
+  if(!FG||FG.busy||!fuPair(FG.a,FG.b)) return; const {a,b}=FG, up=isFu1(a), cost=FCOST[up?1:0]; if((S.cry||0)<cost) return sfx('ng');
+  FG.busy=1; const c=fuPlan(a,b), nw=!seenIds().has(c.img), at=Math.min(...[a,b].map(x=>{ const i=S.party.indexOf(x.code); return i<0?99:i }));
+  // 先に記録してから見せる（途中で閉じても、なくならないように）。編成に空きがあれば、もとのモブがいた場所に入る
+  S.cry-=cost; letGo(a,b); c.t=Date.now(); S.chars.push(c); const join=S.party.length<PMAX&&canJoin(c.code,S.party); if(join) S.party.splice(Math.min(at,S.party.length),0,c.code); save();
+  new Image().src=imgOf(c); await playFusion(a,b,c,nw); if(!FG) return; FG={a:null,b:null,pick:null}; hdr(); renderForge(); $('#forge').scrollTop=0;
+  roomModal(`${bigCard(c,false,true)}${FG.L.length?`<button class="btn red" onclick="closeModal()">つづけて融合する</button>`:''}<button class="btn sub" onclick="closeModal()">閉じる</button>`); countUp($('#modalIn'));
+  if(at<99&&!join) toast('総コストが足りないので、編成には入れませんでした');
+}
+// 演出：2体が左右から来る → 回りながらひとつになる → 「10 ぴったり！」 → 光の柱 → 融合体が現れる。タップでとばせる
+async function playFusion(a,b,c,nw){
+  const up=isFu1(a), c1=T(a).col, c2=up?typeOfEl(a.el2).col:T(b).col, el=document.createElement('div'), z=!up&&!dOf(a); let skip=false, cut; const stop=new Promise(r=>cut=r), nap=ms=>skip?0:Promise.race([sleep(ms),stop]);
+  el.id='fuse'; el.style.setProperty('--c1',c1); el.style.setProperty('--c2',c2);
+  el.innerHTML=`<div class="g"></div><div class="o"></div><div class="w">${[[a,c1],[b,c2]].map(([x,k])=>`<div class="c" style="--c:${k}"><div>${imgN(x)}</div>${up?'':`<b>${dOf(x)}</b>`}</div>`).join('')}</div><div class="l"></div><div class="t">${up?'<b>真</b>':z?'':'<b>10</b>'}<span>${up?'ひとつに、重なる':'ぴったり！'}</span></div><div class="f"></div><div class="sk">タップで とばす</div>`;
+  el.onclick=()=>{ skip=true; cut() }; document.body.appendChild(el);
+  const q=x=>el.querySelector(x), W=q('.w'), [A,Z]=el.querySelectorAll('.c'), d=A.offsetWidth*.6, far=innerWidth, an=(x,k,ms,ez='ease-out')=>x.animate(k,{duration:ms,easing:ez,fill:'both'}), X=(x,o='')=>({transform:`translateX(${x}px) ${o}`});
+  const burst=(n,r)=>{ for(let i=0;i<n;i++){ const p=document.createElement('s'), t=i/n*6.283+Math.random()*.3, l=r*(.55+Math.random()*.7); p.style.background=[c1,'#fff',c2,'#ffd25a'][i%4]; el.insertBefore(p,q('.f')); an(p,[{transform:'scale(1.6)',opacity:1},{transform:`translate(${Math.cos(t)*l}px,${Math.sin(t)*l}px) scale(.2)`,opacity:0}],650+Math.random()*350,'cubic-bezier(.1,.7,.4,1)').onfinish=()=>p.remove() } };
+  sfx('whoosh'); an(A,[X(-far,'rotate(-24deg)'),X(-d)],460,'cubic-bezier(.2,1.25,.4,1)'); an(Z,[X(far,'rotate(24deg)'),X(d)],460,'cubic-bezier(.2,1.25,.4,1)');
+  await nap(720);
+  if(!skip){ const e='cubic-bezier(.55,0,.9,.6)'; sfx('fuse'); an(W,[{transform:'rotate(0deg)'},{transform:'rotate(900deg)'}],1300,e); an(A,[X(-d),{...X(-d*1.12),offset:.3},X(0,'scale(.25)')],1300,e); an(Z,[X(d),{...X(d*1.12),offset:.3},X(0,'scale(.25)')],1300,e); an(q('.o'),[{opacity:0,transform:'scale(1.5) rotate(0deg)'},{opacity:.9,offset:.4},{opacity:1,transform:'scale(.35) rotate(-540deg)'}],1300,e); await nap(1300) }
+  W.style.display=q('.o').style.display='none';
+  if(!skip){ sfx('ten'); buzz([60,30,140]); an(q('.f'),[{opacity:1},{opacity:0}],320); an(q('.t'),[{opacity:0,transform:'scale(2.6)'},{opacity:1,transform:'scale(.94)',offset:.6},{opacity:1,transform:'none'}],340,'cubic-bezier(.2,.8,.4,1)'); an(q('.g'),[{transform:'translate(-7px,4px)'},{transform:'translate(6px,-5px)'},{transform:'translate(-4px,3px)'},{transform:'none'}],300); burst(28,innerWidth*.62); await nap(980) }
+  if(!skip){ sfx('pillar','SSR'); buzz(160); an(q('.t'),[{opacity:1,transform:'none'},{opacity:0,transform:'scale(1.35)'}],220); an(q('.l'),[{opacity:0,transform:'scaleX(.04)'},{opacity:1,transform:'scaleX(1)',offset:.35},{opacity:1,transform:'scaleX(2.6)'}],560); an(q('.f'),[{opacity:0},{opacity:0,offset:.45},{opacity:1}],560); await nap(560) }
+  const big=fuBig(c,nw); an(el,[{opacity:1},{opacity:0}],skip?140:300); el.style.pointerEvents='none'; setTimeout(()=>el.remove(),320); await big;
+}
+function fuBig(c,nw){
+  return new Promise(res=>{
+    const el=document.createElement('div'), seen=seenIds(); el.id='rbig'; el.className=`fus e1-${elsOf(c)[0]} e2-${elsOf(c)[1]}`; el.style.setProperty('--rc',c.up?'#ffc83a':'#ff8a3a');
+    el.innerHTML=`<div class="rb0"></div><div class="rbt">${c.up?'真の姿が、目覚めた！':'融合成功！'}</div><div class="rbw"><div class="rbp">${imgN(c)}</div><div class="rbk">${rkName(rankOf(c))}</div></div><div class="rbn"><em>${elName(c)} の融合体</em>${esc(c.name)}</div>${nw?`<div class="rbf">NEW　融合図鑑 ${FUS.filter(e=>seen.has(e.id)).length} / ${FUS.length}</div>`:''}<div class="rbs">タップで つづける</div>`;
+    document.body.appendChild(el); voiceSoon('newchar',300); if(nw||c.up) setTimeout(()=>sfx('win'),350); let done=0;
+    const end=()=>{ if(done) return; done=1; el.classList.add('out'); setTimeout(()=>{ el.remove(); res() },230) }; setTimeout(()=>el.onclick=end,500); setTimeout(end,8000);
+  });
+}
+// 図鑑の「融合」：2体の属性をたどると、何になるかが分かる表。光っているマスは、いま作れる
+function dexFusion(seen){
+  const can=new Set(fuList().filter(x=>!x.up).map(x=>x.id));
+  $('#dexInfo').innerHTML=`作った融合体 <b>${FUS.filter(e=>seen.has(e.id)).length}</b> / ${FUS.length}種類<br><span style="font-size:11px">最後の数字を足すと10になるモブ2体が、属性の組み合わせで融合します。${can.size?`<b style="color:#ffb04a">光っているマスは、いま作れます（${can.size}種類）。</b>`:''}</span>`;
+  const g=$('#dexGrid'); g.innerHTML='<i></i>'+TYPES.map(t=>elg(t.el)).join('')+TYPES.map((p,i)=>elg(p.el)+TYPES.map((r,j)=>{ if(j<i) return '<i></i>'; const e=SPMAP[`fu_${p.id}_${r.id}`]; if(!e) return '<i></i>'; const has=seen.has(e.id); return `<button class="fuc e1-${p.el} e2-${r.el}${has?' on':''}${can.has(e.id)?' can':''}" data-id="${e.id}">${has?imgTag(spCh(e)):''}${has&&!IMG[e.id]?'':`<b>${e.word}</b>`}</button>` }).join('')).join('');
+  g.querySelectorAll('.fuc').forEach(x=>x.onclick=()=>{ sfx('sel'); dexFuCard(x.dataset.id) });
+}
+function dexFuCard(id){
+  const e=SPMAP[id], [,p,r]=id.split('_').map(typeOf), mine=S.chars.filter(c=>c.img===id).sort((x,y)=>power(y)-power(x))[0], L=fuList(), x=L.find(v=>v.id===id&&!v.up), cl='<button class="btn sub" onclick="closeModal()">閉じる</button>', go='<button class="btn red" id="dfGo">融合の炉へ</button>';
+  roomModal(seenIds().has(id)?bigCard(mine||spCh(e),false,!!mine)+(x&&!mine?go:'')+cl:`<div class="box fuask"><img src="${spPic(e,FUQ)}" alt=""><div class="q">${e.word}の ？？？</div><div class="e">${elg(p.el)}${ELNAME[p.el]}のモブ ＋ ${elg(r.el)}${ELNAME[r.el]}のモブ</div><p class="muted">${x?'いま作れる2体がいます！':'2体の最後の数字を足して10になると、融合できます。'}</p></div>${x?go:''}${cl}`);
+  if($('#dfGo')) $('#dfGo').onclick=()=>openForge(x.a,x.b);
+}
+
+// ===================================================================
+// 二重封印（神話級）：商品のバーコードの、およそ300本に1本。どれがそうかは、サーバーだけが知っている（worker/bb-api.js）
+//   番号を台帳に送るとき、いっしょに聞く（seal:1）。答えが来なかったものは sq を付けておき、次にゲームを開いたときに聞き直す
+//   sl：調べ終わった　S.slH：かかっていたバーコード　S.slQ：まだ見せていない演出（途中で閉じても、次に開いたときに見せる）
+// ===================================================================
+const needSeal=c=>!isSpec(c)&&!c.sl&&!(S.slH||[]).includes(c.code)&&c.code.length<14&&isGoods(c.code), sealQ=()=>(S.slQ||[]).length;
+function takeSeal(c,r){
+  if(!needSeal(c)) return; const s=r&&r.seal; if(s==null||s&&!(SPMAP[s.k]&&MYSK[s.k])){ c.sq=1; return }   // まだ答えられない・この版が知らない種類
+  delete c.sq; c.sl=1; if(!s) return;
+  const code=`M${s.k.slice(3)}-${String(s.no).padStart(4,'0')}`, q={k:s.k,src:c.code,r:s.full?'full':charOf(code)?'again':'new'}; S.slH=(S.slH||[]).concat(c.code);
+  if(q.r==='new'){
+    const m=Object.assign(myChar(s.k,code),{no:s.no,finder:s.f,foundAt:s.at,o1:s.o,src:c.code,t:Date.now()}); S.chars.push(m);
+    if(S.party.length<PMAX&&canJoin(code,S.party)) S.party.push(code); if(RUSH) RUSH.got.push(code);
+  } else { S.cry=(S.cry||0)+CRY.seal; if(RUSH) RUSH.cry+=CRY.seal }
+  (S.slQ=S.slQ||[]).push(q);
+}
+// ほかの画面や演出が出ていないとき。over：キャラの画面の上になら出してよい
+let AWK=0;
+const calm=over=>!AWK&&!RUSH&&!stream&&!B&&!document.hidden&&$('#title').style.display==='none'&&!$('#forge.on,#fuse,#rbig,#sfx.on,#fdx,#vsi.on,#fName')&&(over||!$('#modal.on'));
+function sealIdle(ms=1200){ clearTimeout(sealIdle.t); if(sealQ()) sealIdle.t=setTimeout(()=>calm()?playSeals(1):sealIdle(),ms) }
+const sealSoon=()=>{ if(sealQ()) setTimeout(()=>calm(1)?playSeals(1):sealIdle(),1700) };
+// たまっている演出を、順番に見せる。card：終わったら、そのキャラの画面を出す
+async function playSeals(card){
+  if(AWK||!sealQ()) return; AWK=1; let last=null;
+  try{ while(sealQ()){ const q=S.slQ[0]; if(SPMAP[q.k]) try{ await awaken(q) }catch(e){ console.error(e); $('#awk')?.remove() } if(q.r==='new') last=S.chars.find(c=>c.img===q.k); S.slQ.shift(); save() } } finally{ AWK=0 }
+  hdr(); if(card&&!RUSH&&!B){ renderRecent(); if(last){ roomModal(bigCard(last,true,true)); countUp($('#modalIn')) } }
+}
+// ラッシュ中：読み取りを止めて見せて、また続ける
+async function rushAwake(R){
+  const q=S.slQ[S.slQ.length-1], m=q.r==='new'&&S.chars.find(c=>c.img===q.k); await playSeals(); if(RUSH!==R) return;
+  rushFoot(); hdr(); if(m) rushStrip('in',rushRow(m,'<em class="my">神話級！</em>仲間になった！'),'#fff0b0');
+}
+// 答えがあとから届いたとき。読み取りの途中なら、その流れの最後に出る
+function rushSeal(R){ if(!sealQ()) return; if(RUSH!==R||R.quick) return sealIdle(); if(!R.hold){ R.hold=1; R.job=rushAwake(R).finally(()=>{ R.hold=0; R.job=null }) } }
+// 番号を、本物のバーコードの棒（左はしの位置と、はば）にする
+function eanBars(code){
+  const L='0001101 0011001 0010011 0111101 0100011 0110001 0101111 0111011 0110111 0001011'.split(' '), inv=s=>s.replace(/./g,x=>1-x), G=s=>[...inv(s)].reverse().join(''), c=code.length===12?'0'+code:code, e8=c.length===8;
+  const P='000000 001011 001101 001110 010011 011001 011100 010101 010110 011010'.split(' ')[e8?0:+c[0]], d=e8?c:c.slice(1), h=d.length/2, out=[];
+  const b='101'+[...d.slice(0,h)].map((x,i)=>P[i]==='1'?G(L[x]):L[x]).join('')+'01010'+[...d.slice(h)].map(x=>inv(L[x])).join('')+'101'; b.replace(/1+/g,(m,i)=>out.push([i,m.length])); return {n:b.length,bars:out};
+}
+const CHAIN='data:image/svg+xml;charset=utf-8,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 74 46"><defs><linearGradient id="g" x2="0" y2="1"><stop stop-color="#fffbe0"/><stop offset=".42" stop-color="#e6ac42"/><stop offset="1" stop-color="#6a380c"/></linearGradient></defs><rect x="11" y="8" width="52" height="30" rx="15" fill="none" stroke="#241004" stroke-width="12"/><rect x="11" y="8" width="52" height="30" rx="15" fill="none" stroke="url(#g)" stroke-width="8"/><g fill="url(#g)" stroke="#241004" stroke-width="2.5"><rect x="-21" y="15.500" width="42" height="15" rx="7.500"/><rect x="53" y="15.500" width="42" height="15" rx="7.500"/></g></svg>');
+async function awaken(q){
+  const e=SPMAP[q.k], m=S.chars.find(c=>c.img===q.k), {n,bars}=eanBars(q.src), RB=['#ff6a88','#ffa050','#ffe65a','#6af0a0','#5ad8ff','#8fa0ff','#d88aff'], el=document.createElement('div'), im=new Image(); if(m) im.src=imgOf(m);
+  const crack=()=>{ let d=''; const a0=Math.random()*6.283; for(let k=0;k<4;k++){ let a=a0+k*1.57+Math.random(), x=50, y=40; d+=`M${x} ${y}`; for(let r=0;r<6;r++){ a+=(Math.random()-.5)*.8; const l=7+Math.random()*9; x+=Math.cos(a)*l; y+=Math.sin(a)*l*.6; d+=`L${x.toFixed(1)} ${y.toFixed(1)}` } } return d };
+  el.id='awk'; el.innerHTML=`<div class="awa"></div><div class="aww"><div class="awk0"><svg class="awb" viewBox="-2 0 ${n+4} 60" preserveAspectRatio="none"><defs><linearGradient id="awg" gradientUnits="userSpaceOnUse" x1="0" x2="${n}" y2="0">${RB.map((c,i)=>`<stop offset="${(i/6).toFixed(2)}" stop-color="${c}"/>`).join('')}</linearGradient></defs><path fill="url(#awg)" d="${bars.map(([x,w])=>`M${x} 0h${w}v60h-${w}z`).join('')}"/></svg><u>${esc(q.src)}</u></div>
+    <svg class="awx" viewBox="0 0 100 100" preserveAspectRatio="none">${[0,1,2].map(()=>`<path d="${crack()}"/>`).join('')}</svg>${[[-24,-3],[17,3],[-4,0]].map(([r,y])=>`<div class="awc" style="--r:${r}deg;--y:${y}%"><b></b><b></b></div>`).join('')}</div>
+    <div class="awt"><p>……封印が、</p><p>もう1つある。</p></div><div class="awi"><span></span><b></b></div><div class="awf"></div>`;
+  el.querySelectorAll('.awc b').forEach(b=>b.style.backgroundImage=`url("${CHAIN}")`);
+  const x=s=>el.querySelector(s), W=x('.aww'), F=x('.awf'), bar=x('.awb'), [t1,t2]=el.querySelectorAll('.awt p'), CH=[...el.querySelectorAll('.awc')], CR=el.querySelectorAll('.awx path'), I=x('.awi'), an=(o,k,ms,ez='ease-out',d=0)=>o.animate(k,{duration:ms,easing:ez,fill:'both',delay:d});
+  // さわった瞬間に反応させる（指をはなすのを待たない）
+  let hit=null, pd=0; const tap=ms=>new Promise(r=>{ const f=v=>{ clearTimeout(t); hit=null; r(v) }, t=setTimeout(()=>f(0),ms); hit=()=>f(1) }); el.onpointerdown=()=>{ pd=1; hit&&hit() }; el.onclick=()=>{ if(pd) pd=0; else hit&&hit() };
+  const beat=k=>{ sfx('beat',k); buzz([30,90,50]); an(bar,[{transform:'none'},{transform:'scale(1.07,1.1)',offset:.2},{transform:'scale(1.01)',offset:.42},{transform:'scale(1.05,1.07)',offset:.56},{transform:'none'}],430) }, burst=(c,l0)=>{ for(let i=0;i<c;i++){ const p=document.createElement('s'), t=Math.random()*6.283, l=l0*(.35+Math.random()*.8); p.style.background=[...RB,'#ffe9a0','#fff'][i%9]; W.appendChild(p); an(p,[{transform:'scale(1.7)',opacity:1},{transform:`translate(${Math.cos(t)*l}px,${Math.sin(t)*l+40}px) scale(.2)`,opacity:0}],520+Math.random()*420,'cubic-bezier(.1,.7,.4,1)').onfinish=()=>p.remove() } };
+  const quake=k=>an(W,[{transform:`translate(${-7*k}px,${5*k}px)`},{transform:`translate(${6*k}px,${-6*k}px)`},{transform:`translate(${-4*k}px,${3*k}px)`},{transform:'none'}],280);
+  // 1) 音が消えて、画面が止まる
+  document.body.appendChild(el); sfx('hush'); an(el,[{opacity:0},{opacity:1}],520); an(bar,[{opacity:0},{opacity:0,offset:.4},{opacity:1}],1300); await sleep(1150);
+  beat(0); an(t1,[{opacity:0,letterSpacing:'.3em'},{opacity:1,letterSpacing:'.05em'}],900); await tap(1450);
+  el.classList.add('p1'); el.style.setProperty('--glo',.13); beat(1); an(t2,[{opacity:0,transform:'scale(1.5)'},{opacity:1,transform:'none'}],420,'cubic-bezier(.2,1.4,.4,1)'); await tap(1900);
+  // 2) 鎖。たたくたびに1本切れて、結晶を使う（足りなくても切れる）。さわらなければ、自分で切れる
+  an(x('.awt'),[{opacity:1},{opacity:0}],240);
+  for(const [i,c] of CH.entries()){ const [l,r]=c.children; c.style.visibility='visible'; sfx('clank',i); buzz(25); an(l,[{transform:'translateX(-60%)'},{transform:'none'}],190,'cubic-bezier(.4,0,.9,.6)'); an(r,[{transform:'translateX(60%)'},{transform:'none'}],190,'cubic-bezier(.4,0,.9,.6)'); await sleep(190); quake(.5); await sleep(70) }
+  I.firstChild.textContent='鎖をたたいて、くだけ！'; an(I,[{opacity:0},{opacity:1}],220); const hb=setInterval(()=>beat(2),1050);
+  for(let k=2;k>=0;k--){
+    I.lastChild.innerHTML=`あと ${k+1}本`; await tap(k===2?6500:3800); const [l,r]=CH[k].children;
+    if(q.r==='new'&&(q.p||0)<3-k){ const c=Math.min(CRY.chain,S.cry||0); q.p=3-k; S.cry-=c; save(); if(c){ const g=document.createElement('div'); g.className='awg'; g.innerHTML=`${GEM}−${c}`; Object.assign(g.style,{position:'absolute',left:0,right:0,top:'58%',fontSize:'24px',fontWeight:900,color:'#c9f6ff'}); W.appendChild(g); an(g,[{transform:'none',opacity:1},{transform:'translateY(-46px)',opacity:0}],900).onfinish=()=>g.remove() } }
+    sfx('snap',2-k); buzz([25,20,70]); an(F,[{opacity:.55},{opacity:0}],260); quake(1); burst(26,innerWidth*.62); an(CR[k],[{opacity:0},{opacity:.9}],90); el.style.setProperty('--glo',[.62,.42,.26][k]);
+    an(l,[{transform:'none',opacity:1},{transform:'translate(-6vmax,2vmax) rotate(-3deg)',opacity:1,offset:.25},{transform:'translate(-60vmax,16vmax) rotate(-9deg)',opacity:0}],620,'cubic-bezier(.3,.2,.7,.8)'); an(r,[{transform:'none',opacity:1},{transform:'translate(6vmax,2vmax) rotate(3deg)',opacity:1,offset:.25},{transform:'translate(60vmax,16vmax) rotate(9deg)',opacity:0}],620,'cubic-bezier(.3,.2,.7,.8)');
+    if(k) await sleep(270);
+  }
+  // 3) 光に包まれて、目覚める
+  clearInterval(hb); el.classList.add('p2'); an(I,[{opacity:1},{opacity:0}],120); sfx('awake'); voiceSoon('unseal'); buzz([60,30,60,30,260]); an(bar,[{transform:'none'},{transform:'scale(5,8)'}],620,'cubic-bezier(.7,0,1,.5)'); an(F,[{opacity:0},{opacity:0,offset:.35},{opacity:1}],620);
+  await Promise.all([sleep(640),Promise.race([m?im.decode().catch(()=>0):0,sleep(2500)])]);
+  const r=document.createElement('div'), one=m&&m.no===1, o=m&&m.o1||{}; r.className='awr'+(q.r!=='new'?' sub':one?'':' nth');
+  r.innerHTML=(q.r==='new'?`<div class="awp">${imgN(m)}</div><div class="awm">神話級</div><div class="awn"><small>${elg(T(m).el)}${elName(m)}属性</small><b>${esc(m.name)}</b><span class="awo">${one?'世界で最初の持ち主':`世界で ${m.no}番目の持ち主`}</span><strong>No.${m.no}</strong><em>${esc(m.finder)}</em><p>${one?fmtDT(m.foundAt):`最初の持ち主（No.1）は ${esc(o.f||NONAME)}`}</p></div>`
+    :`<img src="${q.r==='again'&&m?imgOf(m):spPic(e,FUQ)}" alt=""><b>${q.r==='again'?'また会えた！':'もう、いない……'}</b><p>${q.r==='again'&&m?`「${esc(m.name)}」は<br>もう仲間にいます（あなたは No.${m.no}）`:`ここに眠っていた<br>「${esc(e.name)}」は、<br>世界で100体すべてが目覚めています`}</p><div class="awy">${GEM}＋${CRY.seal}</div>`)+'<div class="aws">タップで つづける</div>'
+    +Array.from({length:22},(_,i)=>`<s style="left:${(Math.random()*100).toFixed(1)}%;background:${RB[i%7]};--d:${(3.4+Math.random()*3).toFixed(1)}s;--w:${(-Math.random()*5).toFixed(1)}s"></s>`).join('');
+  W.style.display=x('.awa').style.display='none'; el.insertBefore(r,F); an(F,[{opacity:1},{opacity:0}],900);
+  if(q.r==='new'){ setTimeout(()=>{ sfx('slam'); buzz(120) },1240); setTimeout(()=>sfx('win'),1500); if(one) voiceSoon('first',1700) } else setTimeout(()=>sfx('gem'),700);
+  await new Promise(res=>{ setTimeout(()=>{ el.onpointerdown=null; el.onclick=res },1300); setTimeout(res,45000) });
+  await an(el,[{opacity:1},{opacity:0}],260).finished.catch(()=>0); el.remove();
+}
+// キャラの画面に出す「世界で何番目か」
+function mythHTML(c){ const one=c.no===1; return `<div class="finder first my"><span class="fl">${one?'👑 世界で最初の持ち主 👑':`世界で ${+c.no||'？'}番目の持ち主`}</span><b><i>No.${+c.no||'？'}</i>${esc(c.finder||NONAME)}</b><small>${c.foundAt?fmtDT(c.foundAt)+' 目覚め':''}${one||!c.o1?'':`<br>最初の持ち主（No.1）は ${esc(c.o1.f)}`}</small></div>` }
+// 図鑑の「神話」。世界で何体が目覚めているかは、開いたときにサーバーに聞く
+let SEALS=null, sealsAt=0;
+async function loadSeals(){ if(!SEALS||Date.now()-sealsAt>60000) try{ const r=await api('/seals',null,5000); if(r.seals){ SEALS=Object.fromEntries(r.seals.map(s=>[s.k,s])); sealsAt=Date.now() } }catch(e){} return SEALS }
+function dexMyth(again){
+  const own=e=>S.chars.find(c=>c.img===e.id), n=MYS.filter(own).length;
+  $('#dexInfo').innerHTML=`目覚めた神話級 <b>${n}</b> / ${MYS.length}種類<br><span style="font-size:11px">商品のバーコードの、およそ300本に1本。封印が<b>二重</b>にかかっています。1種類につき、世界で100体まで。<b style="color:#ffe08a">前に読んだバーコードにも、眠っているかもしれません。</b></span>`;
+  $('#dexGrid').innerHTML=MYS.map(e=>{ const m=own(e), w=SEALS&&SEALS[e.id]; return `<button class="myc${m?' on':''}" data-id="${e.id}"><img src="${m?imgOf(m):spPic(e,FUQ)}" alt=""><b>${m||w?esc(e.name).replace('神','神<br>'):'？？？'}</b><span>${m?`あなたは No.${m.no}`:!SEALS?'':w?`世界で ${w.n}体`:'まだ だれも<br>見つけていない'}</span></button>` }).join('');
+  $('#dexGrid').querySelectorAll('.myc').forEach(x=>x.onclick=()=>{ sfx('sel'); dexMyCard(x.dataset.id) });
+  if(!again) loadSeals().then(s=>{ if(s&&dexTab==='my'&&$('#p-dex').classList.contains('on')) dexMyth(1) });
+}
+function dexMyCard(id){
+  const e=SPMAP[id], m=S.chars.find(c=>c.img===id), w=SEALS&&SEALS[id], t=typeOf(e.type), cl='<button class="btn sub" onclick="closeModal()">閉じる</button>'; if(m) return roomModal(bigCard(m,false,true)+cl);
+  roomModal(`<div class="box fuask"><img src="${spPic(e,FUQ)}" alt=""><div class="q">${w?esc(e.name):'？？？'}</div><div class="e">${elg(t.el)}${ELNAME[t.el]}属性の神話級</div><p class="muted">${w?`世界で <b>${w.n}体</b>が目覚めています（100体まで）。<br>最初の持ち主（No.1）は <b>${esc(w.f)}</b>　${fmtDT(w.at)}`:SEALS?'世界で、まだだれも見つけていません。<br><b style="color:#ffe08a">いま見つければ、あなたが No.1 です。</b>':'どこかのバーコードの中で、眠っています。'}</p></div><button class="btn red" onclick="closeModal();go('scan')">バーコードをさがす</button>${cl}`);
+}
+
 // ===================================================================
 // 演出の部品（突進・撃破・バナー・紙吹雪）と遊び方ガイド
 // ===================================================================
@@ -5653,14 +6221,15 @@ const HELP=[
  {t:'② 次々読む（ビンゴと結晶）',h:`<div class="bgm fig" style="margin:2px 0 12px;font-size:14px">${JANFIG}<span>数字の<b>いちばん右</b>が「最後の数字」</span></div>
   <ul><li><b>今日のビンゴ</b>：最後の数字と同じマスが開き、3つ並ぶと1列。赤く光ったリーチの数字は、<b>読む前に目でさがせます</b>。カードは毎日新しくなります</li>
   <li><b>チェイン</b>：${RSEC}秒以内に次を読むと伸びます。10ごとに宝箱。切れても損はしません</li>
-  <li><b>封印の結晶</b> ${GEM}：キャラの画面で、レベルを上げるのに使います。1本読むと${CRY.read}（カードにない数字は${CRY.lucky}）、1列で${CRY.line}、全部開くと${CRY.full}</li></ul>
+  <li><b>封印の結晶</b> ${GEM}：レベル上げと、モブの融合に使います。1本読むと${CRY.read}（カードにない数字は${CRY.lucky}）、1列で${CRY.line}、全部開くと${CRY.full}</li></ul>
   <p class="muted">同じバーコードは1日1回まで。前に読んだものも、次の日にはまた使えます。会員証や荷物の伝票の番号は、ごほうびの対象外です。お店の売り場では読まず、家にあるもので楽しんでください。</p>`},
  {t:'③ パーティーを組む',h:`<p>最大<b>9人</b>を<b>3×3の陣形</b>に並べます。</p>
   <p><b>駒を指でつかんで別のマスへ動かすと配置換え</b>できます。</p>
   <div class="hgrid"><span>前衛</span><i></i><i></i><i></i><span>中衛</span><i></i><i></i><i></i><span>後衛</span><i></i><i></i><i></i></div>
   <ul><li><b>前衛</b>ほど狙われやすく、<b>後衛</b>ほど受けるダメージが小さい（前100%・中90%・後80%）</li>
   <li>左上（前衛の左）が<b>リーダー</b>。リーダースキルがチーム全体にかかります</li>
-  <li>強いランクほど入れられる人数に上限があります：<b>SSS・SS 1人／S・AA 2人／A 3人／B 4人／C・D 自由</b></li></ul>`},
+  <li>強いランクほど<b>コスト</b>が高く、全員の合計は<b>総コスト ${COSTMAX}</b> まで。だれに多く割りふるかが作戦です</li></ul>
+  <div class="ctab">${RANKS.map(r=>`<span><b style="--rk:${RANKCOL[r]}">${rkName(r)}</b>${COST[r]}</span>`).join('')}</div>`},
  {t:'④ バトルの流れ',h:`<p><b>速い順</b>に1人ずつ行動します。順番は画面のまん中に並んでいます。自分の番が来たら、下のボタンで選びます。</p>
   <ul><li><b>攻撃</b>：はじめから選ばれています。<b>敵をタップするだけ</b>で攻撃。たおせそうな敵には印が出ます</li>
   <li><b>スキル</b>：まわりの輪がたまると使えます（数字は残りターン）。1回押すと中身が出て、<b>敵をタップ</b>か<b>もう一度押す</b>と発動。キャラごとに<b>発動条件</b>があります</li>
@@ -5679,10 +6248,29 @@ const HELP=[
   <li>たまった<b>封印の結晶</b> ${GEM} でも、レベルを上げられます。「ボックス」でキャラを選んでください</li>
   <li>勝つほど<b>チームLv</b>が上がり、パーティー全員が強くなります（HP・攻撃・防御アップ、会心、コンボ率、バリアなど）</li>
   <li><b>バーコードタワー</b>を1階ずつ登ろう。5階ごとにボス</li></ul>`},
- {t:'⑦ 友だちと対戦',h:`<p>バトル画面の<b>「近くの人と通信対戦」</b>：</p>
+ {t:'⑦ モブを融合する',h:`<p>弱い<b>モブ</b>2体を合わせると、1体の強い<b>「融合体」</b>になります。「ボックス」のいちばん上の<b>「融合の炉」</b>からどうぞ。</p>
+  <div class="fxeq"><u class="dgr">3</u>＋<u class="dgr">7</u>＝<b>10</b></div>
+  <ul><li>相手は、<b>バーコードの最後の数字を足すと10になるモブ</b>（1と9、2と8、3と7、4と6、5どうし。0は0どうし）</li>
+  <li>何になるかは<b>2体の属性</b>で決まり、全部で<b>${FUS.length}種類</b>。「図鑑」の「融合」に表があります</li>
+  <li>融合体は<b>2つの属性の特性</b>をもちます。ランクは S（コスト ${COST.S}）で、レベルは高いほうを引きつぎます</li>
+  <li>結晶を <b>${FCOST[0]}</b> 使います。使った2体はいなくなりますが、<b>同じバーコードをもう一度読めば、また仲間にできます</b></li>
+  <li>同じ融合体を2体つくって合わせると<b>「真の姿」</b>（ランク SS・結晶 ${FCOST[1]}）</li></ul>`},
+ {t:'⑧ 二重封印と神話級',h:`<p>商品のバーコードの中には、封印が<b>二重</b>にかかったものがあります。<b>およそ300本に1本</b>。いつもの解放のあと、<b>音が消えて画面が止まったら</b>、それが合図です。</p>
+   <ul><li>3本の鎖をたたいて切ると、UR より上の<b>「神話級」</b>が目覚めます。全部で<b>${MYS.length}種類</b>（ランク 神話・コスト ${COST.MY}）</li>
+   <li>見つけた順に、<b>世界で何番目かの番号</b>が付いて、ずっと残ります。最初の人は <b>No.1</b>。1種類につき、世界で<b>100体まで</b></li>
+   <li><b>前に読んだバーコード</b>にも、眠っているかもしれません。もう一度読むと分かります</li>
+   <li>鎖を1本切るのに、結晶を ${CRY.chain} 使います（足りなくても切れます）</li></ul>
+   <p class="muted">見つけた神話級は、「図鑑」の「神話」に並びます。電波がないときは、次にゲームを開いたときに調べます。</p>`},
+ {t:'⑨ 友だちと対戦',h:`<p>バトル画面の<b>「近くの人と通信対戦」</b>：</p>
   <ol><li>片方が<b>「対戦部屋をつくる」</b>→QRが出る</li><li>もう片方が<b>「相手のQRを読む」</b>（部屋番号の入力でもOK）</li><li>VS演出のあと、2人の画面で<b>同じバトル</b>が始まる。行動は自分で選ぶ（1手30秒）</li></ol>
   <p class="muted">右上の 🔊 を押すたびに「全部あり → 音楽だけなし → 音なし」と変わります。？ でこの説明をいつでも見られます。</p>`},
 ];
+function newsLine(){ $('#news').hidden=!(S.chars.length&&S.seenHelp&&!S.news) }
+$('#news').onclick=()=>{ sfx('sel'); S.news=1; save(); newsLine(); roomModal(`<div class="box"><div style="font-size:19px;font-weight:900">新しい遊びが3つ増えました</div><div class="newsl">
+  <div><b>二重封印と神話級</b>商品のバーコードの、およそ300本に1本。UR より上のキャラが眠っています。前に読んだバーコードも、もう一度読むと分かります。</div>
+  <div><b>モブの融合</b>最後の数字を足すと10になるモブ2体が、1体の強いキャラになります。「ボックス」のいちばん上の「融合の炉」から。</div>
+  <div><b>総コスト</b>編成は、ランクごとの人数の代わりに、コストの合計が ${COSTMAX} までになりました。強いランクほど、コストが高くなります。</div></div></div>
+  <button class="btn red" onclick="closeModal()">わかった</button><button class="btn sub" onclick="showHelp(2)">遊び方でくわしく見る</button>`) };
 function showHelp(i=0){
   i=Math.max(0,Math.min(HELP.length-1,i));
   $('#modalIn').innerHTML=`<div class="box help"><div class="hdots">${HELP.map((_,k)=>`<i class="${k===i?'on':''}" onclick="showHelp(${k})"></i>`).join('')}</div>
@@ -5719,11 +6307,11 @@ document.addEventListener('click',e=>{ if(e.target.closest('.btn,nav button,.hb'
       g.globalAlpha=a; g.fillStyle=q.c; g.shadowColor=q.c; g.shadowBlur=12*devicePixelRatio;
       g.beginPath(); g.arc(q.x*W,q.y*H,q.r*devicePixelRatio,0,7); g.fill(); }
     requestAnimationFrame(loop)})(0);
-  t.onclick=()=>{ sfx('start'); voiceSoon('title',120); voiceSoon('catch',2100); bgm('home'); setTimeout(()=>askName(()=>{ setTimeout(syncLedger,4000); if(!S.seenHelp){ S.seenHelp=1; save(); showHelp(0) } }),900); const f=$('#flash'); f.classList.remove('go'); void f.offsetWidth; f.classList.add('go'); t.classList.add('out'); setTimeout(()=>{run=false;t.style.display='none'},700); };
+  t.onclick=()=>{ sfx('start'); voiceSoon('title',120); voiceSoon('catch',2100); bgm('home'); setTimeout(()=>askName(()=>{ setTimeout(syncLedger,4000); sealIdle(3000); if(!S.seenHelp){ S.seenHelp=S.news=1; save(); showHelp(0) } }),900); const f=$('#flash'); f.classList.remove('go'); void f.offsetWidth; f.classList.add('go'); t.classList.add('out'); setTimeout(()=>{run=false;t.style.display='none'},700); };
 })();
 
 // 初期表示
-hdr(); renderBingo();
+hdr(); renderBingo(); newsLine();
 if(!S.chars.length){ $('#scanMsg').innerHTML='まずは手元の商品のバーコードを読み込んでみよう！<br>（お試し：<a href="#" style="color:var(--acc)" onclick="summon(\'4901234567894\');return false">4901234567894</a>）'; }
 </script>
 </body>
