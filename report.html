@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<!-- お店の人が、限定キャラのバーコードが読まれた数を見るページ。公開サイトの report.html#（お店ごとの鍵） で開く。鍵が合わなければ、何も出ない
+     数字は worker/bb-api.js の /shop/stats から。鍵は # のうしろに付けるので、サイトの記録には残らない -->
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<title>読まれた数 ｜ バーコードブレイバーズ</title>
+<style>
+:root{color-scheme:light;--page:#f9f9f9;--card:#fff;--ink:#191919;--sub:#666;--grid:#e7e7e7;--axis:#c2c2c2;--edge:rgba(11,11,11,.1);--s1:#257de0;--s2:#f47230}
+@media screen and (prefers-color-scheme:dark){:root{color-scheme:dark;--page:#0b0b0b;--card:#191919;--ink:#efefef;--sub:#9c9c9c;--grid:#303030;--axis:#474747;--edge:rgba(255,255,255,.1);--s1:#338ced;--s2:#e76624}}
+*{box-sizing:border-box;margin:0}
+body{background:var(--page);color:var(--ink);font:15px/1.6 system-ui,-apple-system,"Hiragino Sans","Noto Sans JP","Yu Gothic UI",sans-serif;-webkit-text-size-adjust:100%}
+main{max-width:760px;margin:0 auto;padding:26px 16px calc(40px + env(safe-area-inset-bottom))}
+.app{font-size:13px;color:var(--sub)}
+h1{font-size:24px;line-height:1.35;font-weight:700;margin:2px 0 4px;overflow-wrap:anywhere}
+.when{font-size:13px;color:var(--sub)}
+.nums{display:grid;grid-template-columns:repeat(2,1fr);gap:20px 12px;margin:24px 0 28px}
+.nums div:first-child{grid-column:1/-1}
+.nums dt{font-size:14px;color:var(--sub)}
+.nums dd{font-size:30px;line-height:1.2;font-weight:600}
+.nums div:first-child dd{font-size:64px;line-height:1.05}
+.nums i{font-style:normal;font-size:16px;font-weight:500;margin-left:4px}.nums div:first-child i{font-size:22px}
+.nums small{display:block;font-size:12px;line-height:1.5;color:var(--sub)}
+.range{display:flex;gap:6px;margin:0 0 10px}
+.range button{min-height:40px;padding:0 15px;border:1px solid var(--edge);border-radius:20px;background:none;color:var(--ink);font:inherit;font-size:14px;cursor:pointer}
+.range button[aria-pressed=true]{background:var(--ink);color:var(--card);border-color:var(--ink);font-weight:600}
+.card{background:var(--card);border:1px solid var(--edge);border-radius:14px;padding:16px 14px 10px}
+.card h2{font-size:16px;font-weight:600}
+.leg{display:flex;flex-wrap:wrap;gap:2px 16px;margin:4px 0 8px;font-size:13px;color:var(--sub)}
+.leg i{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+#plot{position:relative;touch-action:pan-y}#plot svg{display:block;width:100%;overflow:visible}
+#plot text{font-size:12px;fill:var(--sub);font-variant-numeric:tabular-nums}#plot text.top{font-size:13px;font-weight:600;fill:var(--ink)}
+.hit{fill:transparent;outline:none}.bar.on{filter:brightness(1.18)}.bar.off{opacity:.45}
+#tip{position:absolute;z-index:2;top:0;min-width:136px;padding:8px 11px;border-radius:9px;background:var(--card);border:1px solid var(--axis);box-shadow:0 4px 14px rgba(0,0,0,.18);font-size:13px;line-height:1.5;pointer-events:none}#tip[hidden]{display:none}
+#tip p{color:var(--sub)}#tip span{display:block;color:var(--sub)}#tip b{color:var(--ink);font-size:15px;font-weight:600;margin-right:5px}#tip i{display:inline-block;width:12px;height:3px;border-radius:2px;margin-right:7px;vertical-align:3px}
+details{margin:12px 0 0;border-top:1px solid var(--grid)}summary{padding:10px 2px;font-size:14px;cursor:pointer}
+table{width:100%;border-collapse:collapse;font-size:14px;font-variant-numeric:tabular-nums}th,td{padding:6px 4px;border-top:1px solid var(--grid);text-align:right;font-weight:400}th{color:var(--sub);font-size:12.5px}th:first-child,td:first-child{text-align:left}td:last-child{font-weight:600}
+.how{margin:22px 2px 0;font-size:13px;color:var(--sub)}.how p+p{margin-top:6px}
+.msg{margin:30px 0;font-size:16px}.msg button{display:block;margin-top:16px;min-height:44px;padding:0 20px;border:0;border-radius:22px;background:var(--ink);color:var(--card);font:inherit;font-weight:600;cursor:pointer}
+#body.wait{opacity:.5}
+button:focus-visible,summary:focus-visible{outline:2px solid var(--s1);outline-offset:2px}
+@media (min-width:560px){.nums{grid-template-columns:1.5fr 1fr 1fr;align-items:end}.nums div:first-child{grid-column:auto}h1{font-size:28px}}
+@media print{body{background:#fff}main{padding:0;max-width:none}.range,.how button{display:none}.card{border:0;padding:0}#plot,.nums{break-inside:avoid}*{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+</style>
+</head>
+<body>
+<main>
+  <p class="app">バーコードブレイバーズ　お店の記録</p>
+  <div id="msg" class="msg">読みこんでいます……</div>
+  <div id="body" hidden>
+    <h1 id="shop"></h1><p class="when" id="when"></p>
+    <dl class="nums">
+      <div><dt>限定キャラを仲間にした人</dt><dd><span id="nPeople"></span><i>人</i></dd></div>
+      <div><dt>今日読んだ人</dt><dd><span id="nToday"></span><i>人</i></dd></div>
+      <div><dt>のべ</dt><dd><span id="nVisits"></span><i>回</i></dd></div>
+    </dl>
+    <div class="range" role="group" aria-label="グラフの期間"><button data-n="7">7日</button><button data-n="30">30日</button><button data-n="60">60日</button></div>
+    <section class="card">
+      <h2>1日ごとに読んだ人</h2>
+      <div class="leg"><span><i style="background:var(--s1)"></i>はじめての人</span><span><i style="background:var(--s2)"></i>また来た人</span></div>
+      <div id="plot"></div>
+      <details><summary>表で見る</summary><table><thead><tr><th>日</th><th>はじめての人</th><th>また来た人</th><th>合計</th></tr></thead><tbody id="rows"></tbody></table></details>
+    </section>
+    <div class="how"><p>スマホ1台を1人と数えます。「のべ」は、1台につき1日1回までを、全部足した数です。</p><p>お店の外でポスターの写真を読んだ分も、入ることがあります。電波がなくてあとから届いた分は、読んだ日に足します。</p></div>
+  </div>
+</main>
+<script>
+const API='https://barcode-bravers-api.shiko-games.workers.dev', $=s=>document.querySelector(s), NS='http://www.w3.org/2000/svg';
+let D=null, N=30, busy=false, at=0;
+const num=n=>Number(n||0).toLocaleString('ja-JP'), day=t=>new Date(t+'T00:00:00Z'), iso=d=>d.toISOString().slice(0,10), md=t=>{ const d=day(t); return `${d.getUTCMonth()+1}/${d.getUTCDate()}` }, long=t=>{ const d=day(t); return `${d.getUTCMonth()+1}月${d.getUTCDate()}日（${'日月火水木金土'[d.getUTCDay()]}）` };
+const el=(t,a={},p)=>{ const e=document.createElementNS(NS,t); for(const k in a) e.setAttribute(k,a[k]); if(p) p.append(e); return e }, h=(t,s,p)=>{ const e=document.createElement(t); if(s!=null) e.textContent=s; if(p) p.append(e); return e };
+function say(t,again){ $('#body').hidden=true; const m=$('#msg'); m.hidden=false; m.textContent=t; if(again) h('button','もう一度読みこむ',m).onclick=()=>load() }
+async function load(){
+  const key=decodeURIComponent(location.hash.slice(1)); if(!key) return say('お店ごとのリンクから開いてください。リンクの最後（# のうしろ）が切れていると、開けません。'); if(busy) return; busy=true; $('#body').classList.add('wait');
+  try{ const r=await fetch(API+'/shop/stats',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({key}),cache:'no-store'}), j=await r.json(); if(r.ok&&j.name){ D=j; at=Date.now(); show() } else if(!D||r.status===404) say(j.error||'いまは読みこめません。少し待って、もう一度開いてください。',r.status!==404) }
+  catch(e){ if(!D) say('つながりませんでした。電波の良いところで、もう一度読みこんでください。',1) }
+  busy=false; $('#body').classList.remove('wait');
+}
+// 数字のない日も入れて、日付を n 日分ならべる
+function days(n){ const m=Object.fromEntries(D.days.map(x=>[x.day,x])), t=day(D.today); return Array.from({length:n},(_,i)=>{ const k=iso(new Date(t-(n-1-i)*864e5)), x=m[k]||{n:0,f:0}; return {k,f:x.f||0,r:x.n-(x.f||0),n:x.n} }) }
+function show(){
+  $('#msg').hidden=true; $('#body').hidden=false; $('#shop').textContent=D.name; document.title=`${D.name} ｜ 読まれた数`;
+  const y=t=>t.replace(/-/g,'/'), c=new Date(at), s=D.from&&D.to?`${y(D.from)} から ${y(D.to)} まで`:D.from?`${y(D.from)} から`:D.to?`${y(D.to)} まで`:''; $('#when').textContent=(s?s+'　':'')+`${md(D.today)} ${c.getHours()}:${String(c.getMinutes()).padStart(2,'0')} 時点`;
+  $('#nPeople').textContent=num(D.people); $('#nVisits').textContent=num(D.visits); $('#nToday').textContent=num((D.days.find(x=>x.day===D.today)||{n:0}).n); chart();
+}
+function chart(){
+  document.querySelectorAll('.range button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.n===N));
+  const a=days(N), P=$('#plot'), W=P.clientWidth||320, H=216, B=24, T=22, max=Math.max(...a.map(x=>x.n)), step=[1,2,5,10,20,50,100,200,500,1000,2000,5000,10000].find(s=>max/s<=4)||20000, top=Math.max(step*2,Math.ceil(max/step)*step), L=10+String(num(top)).length*7.2, ph=H-B-T, Y=v=>T+ph*(1-v/top), sw=(W-L)/N, bw=Math.max(2,Math.min(24,sw-2)), X=i=>L+sw*i+(sw-bw)/2;
+  P.textContent=''; const s=el('svg',{height:H,viewBox:`0 0 ${W} ${H}`,role:'group','aria-label':'1日ごとに読んだ人のグラフ'},P); if(!max) el('text',{x:L+(W-L)/2,y:T+ph/2,'text-anchor':'middle'},s).textContent='この期間は、まだ読まれていません';
+  for(let v=0;v<=top;v+=step){ el('line',{x1:L,x2:W,y1:Y(v),y2:Y(v),stroke:`var(--${v?'grid':'axis'})`},s); el('text',{x:L-7,y:Y(v)+4,'text-anchor':'end'},s).textContent=num(v) }
+  const every=Math.ceil(52/sw), best=a.reduce((m,x,i)=>x.n>=a[m].n?i:m,0), bars=[], tip=h('div',null,P); tip.id='tip'; tip.hidden=true;
+  a.forEach((x,i)=>{
+    const g=el('g',{class:'bar'},s), y1=Y(x.f), y2=Y(x.n), col=(y,b,c,r)=>{ const q=Math.min(r,bw/2,b-y); el('path',{d:`M${X(i)} ${b}V${y+q}q0 ${-q} ${q} ${-q}h${bw-q*2}q${q} 0 ${q} ${q}V${b}z`,fill:c},g) }; bars.push(g);
+    if(x.f) col(y1,Y(0),'var(--s1)',x.r?0:4); if(x.r) col(y2,x.f?Math.max(y2+1,y1-2):Y(0),'var(--s2)',4);
+    if((N-1-i)%every===0) el('text',{x:Math.min(X(i)+bw/2,W-17),y:H-6,'text-anchor':'middle'},s).textContent=md(x.k); if(i===best&&x.n) el('text',{class:'top',x:Math.max(L+12,Math.min(X(i)+bw/2,W-12)),y:y2-6,'text-anchor':'middle'},s).textContent=num(x.n);
+  });
+  const off=()=>{ tip.hidden=true; bars.forEach(b=>b.setAttribute('class','bar')) }, on=i=>{ const x=a[i]; bars.forEach((b,k)=>b.setAttribute('class','bar '+(k===i?'on':'off'))); tip.textContent=''; h('p',long(x.k),tip); for(const [n,t,c] of [[x.f,'はじめての人','--s1'],[x.r,'また来た人','--s2'],[x.n,'合計','']]){ const r=h('span',null,tip); if(c) h('i',null,r).style.background=`var(${c})`; h('b',num(n),r); r.append(t) }
+    tip.hidden=false; const w=tip.offsetWidth, c=X(i)+bw/2; tip.style.left=Math.max(0,Math.min(W-w,c<W/2?c+bw/2+8:c-bw/2-8-w))+'px' };
+  a.forEach((x,i)=>{ const r=el('rect',{class:'hit',x:L+sw*i,y:T-8,width:sw,height:ph+8,tabindex:x.n?0:-1,role:'img','aria-label':`${long(x.k)} はじめての人 ${x.f}人、また来た人 ${x.r}人、合計 ${x.n}人`},s); r.addEventListener('pointerenter',()=>on(i)); r.addEventListener('pointerdown',()=>on(i)); r.addEventListener('focus',()=>on(i)); r.addEventListener('blur',off) });
+  s.addEventListener('pointerleave',e=>{ if(e.pointerType==='mouse') off() });
+  const tb=$('#rows'); tb.textContent=''; a.slice().reverse().forEach(x=>{ const r=h('tr',null,tb); h('td',long(x.k),r); for(const v of [x.f,x.r,x.n]) h('td',num(v),r) });
+}
+document.querySelectorAll('.range button').forEach(b=>b.onclick=()=>{ N=+b.dataset.n; if(D) chart() });
+addEventListener('hashchange',()=>{ D=null; load() }); let w0=0; addEventListener('resize',()=>{ if(D&&w0!==innerWidth){ w0=innerWidth; chart() } }); addEventListener('beforeprint',()=>D&&chart());
+document.addEventListener('visibilitychange',()=>{ if(!document.hidden&&D&&Date.now()-at>60e3) load() }); load();
+</script>
+</body>
+</html>

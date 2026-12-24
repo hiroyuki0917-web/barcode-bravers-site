@@ -1223,6 +1223,11 @@ nav button.dot b{position:relative}nav button.dot b::after{content:'';position:a
 #upd button{border:0;background:none;color:inherit;font-family:inherit;touch-action:manipulation}#updGo{flex:1;min-width:0;display:flex;align-items:center;gap:10px;padding:10px 0 10px 12px;text-align:left}#updGo:active{transform:translateY(2px)}
 #updGo em{flex:none;font-style:normal;font-size:12px;font-weight:900;line-height:22px;padding:0 9px;border-radius:11px;color:#3a1c00;background:linear-gradient(180deg,#fff6b0,#ffb42a)}#updGo span{flex:1;min-width:0;font-size:12px;font-weight:700;line-height:1.45;color:#d4efff}#updGo b{display:block;font-size:15px;font-weight:900;color:#fff}
 #updX{flex:none;width:46px;font-size:22px;line-height:1;color:#cfe6ff}body.upd #app{padding-bottom:calc(142px + env(safe-area-inset-bottom))}
+/* お店の限定キャラ：青みどりの帯 */
+.finder.shop{background:linear-gradient(135deg,#0f7561,#0b4450 60%,#143c6c);border-color:#7df0d0}.finder.shop .fl{color:#b8ffe8}.finder.shop b{font-size:19px;line-height:1.4}.finder.shop small{font-size:12.5px;font-weight:700;color:#d2f6ff}
+.rstrip .rsm em.sh{color:#02302a;background:linear-gradient(180deg,#e0fff4,#3fd8b0);box-shadow:0 0 10px #3fd8b0}
+#rbig .rbf.sh{max-width:calc(100vw - 32px);line-height:1.35;padding:6px 18px 7px;text-align:center;color:#02302a;background:linear-gradient(180deg,#e0fff4,#3fd8b0);box-shadow:0 0 18px #3fd8b0}#rbig .rbf.sh small{display:block;font-size:13px}
+.myc.sh.on{background:linear-gradient(180deg,#127060,#08303a);box-shadow:0 0 0 2px #a8ffe4,0 0 14px #3fd8b080}.myc.sh.on span{color:#c8ffee;font-size:11px}.myc.sh b,.myc.sh span{word-break:keep-all;overflow-wrap:anywhere}
 /* 図鑑：神話級 */
 .mytb{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}
 .myc{position:relative;display:block;width:100%;padding:0 3px 7px;border:0;border-radius:13px;overflow:hidden;font-family:inherit;text-align:center;color:#ffffffc0;background:#130a2c;box-shadow:inset 0 0 0 1.4px #ffffff30}
@@ -3683,7 +3688,8 @@ var qrcode = function() {
 <script>
 /*__DATA__*/
 window.SPECIAL=[{"id":"my_01","kind":"myth","type":"blaze","name":"煌陽神ソルヴァレオ","gender":"男","motif":"朝が来るのは、彼が毎日ちゃんと起きるから。","p":1},{"id":"my_02","kind":"myth","type":"aqua","name":"蒼海神マリネレイア","gender":"女","motif":"海の水がしょっぱいのは、昔いちど大泣きしたせいらしい。","p":1},{"id":"my_03","kind":"myth","type":"volt","name":"雷皇神ゼルトニス","gender":"男（獣人）","motif":"くしゃみをすると、どこかの町が停電する。","p":1},{"id":"my_04","kind":"myth","type":"gale","name":"天翔神アウラシエル","gender":"中性的","motif":"空が青いのは、この神のお気に入りの色だから。","p":1},{"id":"my_05","kind":"myth","type":"terra","name":"創地神ガルドマグナ","gender":"竜","motif":"寝返りをうつたびに、山がひとつ増える。","p":1},{"id":"my_06","kind":"myth","type":"lumina","name":"創世神ルクセレーネ","gender":"女","motif":"世界をつくった日のことを「昨日みたいに覚えている」と言う。","p":1},{"id":"my_07","kind":"myth","type":"noctis","name":"終焉神ノクスヴェイル","gender":"男","motif":"だれよりも静かで、だれよりも約束を守る神。","p":1},{"id":"my_08","kind":"myth","type":"mecha","name":"機巧神ギガントレクス","gender":"機械","motif":"この世のすべての機械の、ひいひいおじいさん。","p":1},{"id":"my_09","kind":"myth","type":"aqua","name":"月鏡神セレナリス","gender":"女","motif":"満月の夜だけ、少しおしゃべりになる。","p":1},{"id":"my_10","kind":"myth","type":"gale","name":"花嵐神ハルミヤビ","gender":"女","motif":"通りすぎたあとは、真冬でも花が咲く。","p":1},{"id":"my_11","kind":"myth","type":"terra","name":"世界樹神ユグドリエル","gender":"神獣","motif":"角になる実を食べると、百年分の夢を見る。","p":1},{"id":"my_12","kind":"myth","type":"mecha","name":"時計神クロノメイア","gender":"女","motif":"待ち合わせには、かならず一秒早く着いている。","p":1},{"id":"fu_blaze_blaze","kind":"fusion","type":"blaze","sub":"blaze","word":"業火","name":"業火の獅子王","gender":"モンスター","motif":"火に火をくべたら、王さまになった。","p":1},{"id":"fu_blaze_aqua","kind":"fusion","type":"blaze","sub":"aqua","word":"蒸気","name":"蒸気の竜","gender":"モンスター","motif":"怒ると頭から湯気が出る。うれしくても出る。","p":1},{"id":"fu_blaze_volt","kind":"fusion","type":"blaze","sub":"volt","word":"爆雷","name":"爆雷の猛虎","gender":"モンスター","motif":"足あとが、ぜんぶ小さく爆発する。","p":1},{"id":"fu_blaze_gale","kind":"fusion","type":"gale","sub":"blaze","word":"熱風","name":"熱風の魔神","gender":"男","motif":"ドライヤーの千倍くらい熱い風を、ため息で出す。","p":1},{"id":"fu_blaze_terra","kind":"fusion","type":"terra","sub":"blaze","word":"溶岩","name":"溶岩の巨人","gender":"モンスター","motif":"手をつなぐのが夢だけど、まだだれも応じてくれない。","p":1},{"id":"fu_blaze_lumina","kind":"fusion","type":"lumina","sub":"blaze","word":"太陽","name":"太陽の鳳凰","gender":"モンスター","motif":"この鳥が飛んだ日は、洗濯物が五分でかわく。","p":1},{"id":"fu_blaze_noctis","kind":"fusion","type":"noctis","sub":"blaze","word":"黒炎","name":"黒炎の魔狼","gender":"モンスター","motif":"夜より黒い火を吐くので、明かりのかわりにはならない。","p":1},{"id":"fu_blaze_mecha","kind":"fusion","type":"blaze","sub":"mecha","word":"溶鉄","name":"溶鉄の鍛冶王","gender":"男","motif":"曲がったことがきらい。鉄を曲げるのは大好き。","p":1},{"id":"fu_aqua_aqua","kind":"fusion","type":"aqua","sub":"aqua","word":"深海","name":"深海の王鯨","gender":"モンスター","motif":"あくびひとつで、潮の満ち引きが変わる。","p":1},{"id":"fu_aqua_volt","kind":"fusion","type":"aqua","sub":"volt","word":"雷雨","name":"雷雨の海竜","gender":"モンスター","motif":"傘をさしていると、わざと横から降らせてくる。","p":1},{"id":"fu_aqua_gale","kind":"fusion","type":"gale","sub":"aqua","word":"吹雪","name":"吹雪の狐姫","gender":"女","motif":"こたつに入ると、少しとける。","p":1},{"id":"fu_aqua_terra","kind":"fusion","type":"terra","sub":"aqua","word":"密林","name":"密林の大蛇","gender":"モンスター","motif":"背中の花に水をやるのが日課。","p":1},{"id":"fu_aqua_lumina","kind":"fusion","type":"lumina","sub":"aqua","word":"虹","name":"虹の一角獣","gender":"モンスター","motif":"雨上がりにしか現れないので、天気予報にくわしい。","p":1},{"id":"fu_aqua_noctis","kind":"fusion","type":"aqua","sub":"noctis","word":"幻霧","name":"幻霧の亡霊船長","gender":"男","motif":"船はとっくに沈んだのに、まだ出航の合図をしている。","p":1},{"id":"fu_aqua_mecha","kind":"fusion","type":"aqua","sub":"mecha","word":"潜水艦","name":"潜水艦の大鮫","gender":"モンスター","motif":"サメなのに、息つぎの代わりに給油をする。","p":1},{"id":"fu_volt_volt","kind":"fusion","type":"volt","sub":"volt","word":"雷神","name":"雷神の鬼将","gender":"男","motif":"へそを出して寝る子のところへ、注意しに来る。","p":1},{"id":"fu_volt_gale","kind":"fusion","type":"volt","sub":"gale","word":"台風","name":"台風の大鷲","gender":"モンスター","motif":"目の中だけは、いつもとても静か。","p":1},{"id":"fu_volt_terra","kind":"fusion","type":"volt","sub":"terra","word":"磁石","name":"磁石の番人","gender":"モンスター","motif":"鍵をなくしたら、とりあえず聞いてみるとよい。","p":1},{"id":"fu_volt_lumina","kind":"fusion","type":"lumina","sub":"volt","word":"オーロラ","name":"オーロラの大鹿","gender":"モンスター","motif":"角にかかった光は、触るとほんのり暖かい。","p":1},{"id":"fu_volt_noctis","kind":"fusion","type":"volt","sub":"noctis","word":"黒雷","name":"黒雷の忍","gender":"男","motif":"音より先に来て、音が着くころにはもういない。","p":1},{"id":"fu_volt_mecha","kind":"fusion","type":"mecha","sub":"volt","word":"電脳","name":"電脳の守護者","gender":"女性型","motif":"パスワードは百万個覚えている。自分の誕生日は忘れた。","p":1},{"id":"fu_gale_gale","kind":"fusion","type":"gale","sub":"gale","word":"竜巻","name":"竜巻の武人","gender":"男","motif":"本気で回ると、自分でも止まれない。","p":1},{"id":"fu_gale_terra","kind":"fusion","type":"terra","sub":"gale","word":"砂嵐","name":"砂嵐の獣王","gender":"モンスター","motif":"宝のありかを知っているが、砂に埋もれて自分でも思い出せない。","p":1},{"id":"fu_gale_lumina","kind":"fusion","type":"gale","sub":"lumina","word":"天空","name":"天空の翼騎士","gender":"女","motif":"雲の上で昼寝をするので、日焼け止めが手放せない。","p":1},{"id":"fu_gale_noctis","kind":"fusion","type":"noctis","sub":"gale","word":"夜嵐","name":"夜嵐の魔女","gender":"女","motif":"窓をたたく音がしたら、たぶんお茶に誘われている。","p":1},{"id":"fu_gale_mecha","kind":"fusion","type":"gale","sub":"mecha","word":"飛空艇","name":"飛空艇の操縦士","gender":"少年","motif":"高い所は平気。でも、はしごは苦手。","p":1},{"id":"fu_terra_terra","kind":"fusion","type":"terra","sub":"terra","word":"巨山","name":"巨山の大亀","gender":"モンスター","motif":"背中の山に登った人が、まだ一人も下りてこない。居心地がよいらしい。","p":1},{"id":"fu_terra_lumina","kind":"fusion","type":"lumina","sub":"terra","word":"宝石","name":"宝石の竜姫","gender":"女","motif":"ほめると、しっぽの宝石がひとつ増える。","p":1},{"id":"fu_terra_noctis","kind":"fusion","type":"terra","sub":"noctis","word":"化石","name":"化石の恐竜王","gender":"モンスター","motif":"一億年ぶりに起きたら、朝ごはんがなくなっていた。","p":1},{"id":"fu_terra_mecha","kind":"fusion","type":"mecha","sub":"terra","word":"要塞","name":"要塞の将軍","gender":"男","motif":"「守りは最大の守り」が口ぐせ。","p":1},{"id":"fu_lumina_lumina","kind":"fusion","type":"lumina","sub":"lumina","word":"銀河","name":"銀河の歌姫","gender":"女","role":"buff","motif":"声が星に届くまで、あと四百年かかる。","p":1},{"id":"fu_lumina_noctis","kind":"fusion","type":"noctis","sub":"lumina","word":"日食","name":"日食の竜","gender":"モンスター","motif":"昼を食べて、夜を吐く。","p":1},{"id":"fu_lumina_mecha","kind":"fusion","type":"mecha","sub":"lumina","word":"聖剣","name":"聖剣の守護騎士","gender":"男","motif":"剣がまぶしすぎて、自分ではまだちゃんと見たことがない。","p":1},{"id":"fu_noctis_noctis","kind":"fusion","type":"noctis","sub":"noctis","word":"虚無","name":"虚無の魔王","gender":"モンスター","motif":"何もないところに座っている。何もないのに、偉そう。","p":1},{"id":"fu_noctis_mecha","kind":"fusion","type":"mecha","sub":"noctis","word":"魔剣","name":"魔剣の剣鬼","gender":"男","motif":"剣に「どっちが主人だ」と、毎朝聞かれる。","p":1},{"id":"fu_mecha_mecha","kind":"fusion","type":"mecha","sub":"mecha","word":"鋼鉄","name":"鋼鉄の巨兵","gender":"機械","motif":"さびが天敵。梅雨のあいだは、ずっと機嫌が悪い。","p":1}];
-window.VER='dae23103aa';
+window.SHOPS=[{"id":"sh_001","shop":"ブレイバーズ・ベーカリー","name":"ココ・ブレッドガード","type":"terra","tier":"SR","kind":"hero","role":"buff","motif":"パン屋の看板娘にして守りの旗手","hide":1,"h":"377c19ed026123a2d735b42d9a60675e","p":1}];
+window.VER='0676598bd5';
 window.VO=["awaken", "boss", "catch", "combo", "crit", "fight", "first", "ko", "leader", "levelup", "lose", "newchar", "one", "ready", "skill", "sr", "ssr", "start", "three", "title", "two", "ult", "unseal", "ur", "vs", "weak", "win", "yourturn"];window.BGM_LOOPS={"battle": {"a": 21.16, "b": 93.34531}, "boss": {"a": 19.09, "b": 86.99624}, "home": {"a": 27.65, "b": 91.77218}, "win": {"a": 18.66, "b": 46.12315}};
 // ===================================================================
 // サウンド：効果音（WebAudioでその場で合成）、ボイス（Geminiで生成した ui/vo/*.mp3）、音楽（Geminiで作った ui/bgm/*.mp3）
@@ -3949,10 +3955,20 @@ function makeChar(code, opts={}){
   return {code:digits, type:type.id, rar:rar.r, kind:(entry&&entry.kind)||'hero', role:(entry&&entry.role)||undefined, img:entry?entry.id:null, base:base_name, title, name, st, hue, shiny, lv:1, exp:0, valid, bonus, t:Date.now()};
 }
 function T(c){return TYPES.find(t=>t.id===c.type)}
-function E(c){return SPMAP[c.img]||CATALOG.find(e=>e.id===c.img)}
+function E(c){return SPMAP[c.img]||SHMAP[c.img]||CATALOG.find(e=>e.id===c.img)}
 // ===== 特別なキャラ（special.json の融合体と神話級）。カタログとは別で、バーコードの抽選には入らない =====
 const SPECIAL=window.SPECIAL||[], SPMAP=Object.fromEntries(SPECIAL.map(e=>[e.id,e])), FUS=SPECIAL.filter(e=>e.kind==='fusion'), MYS=SPECIAL.filter(e=>e.kind==='myth');
 SPECIAL.forEach(e=>{ if(e.p&&!IMG[e.id]) IMG[e.id]='special/'+e.id+IMGX });   // p：絵ができている。まだのものは spPic が仮の絵を描く
+// ===== お店の限定キャラ（shops.json。足し方は tools/shop.py） =====
+// お店のポスターのバーコード（BBS- と英字12文字）を読むと仲間になる。強さは、同じレア度のふつうのキャラのまんなか（特別なのは絵だけ。対戦が不公平にならないように）
+//   h：バーコードの印（中身そのものは、ゲームに入れない）　from・to：読める期間　hide：持っていない人の図鑑には出さない（見本のお店）　終わったお店も、持っている人のために消さない
+const SHOPS=window.SHOPS||[], SHMAP=Object.fromEntries(SHOPS.map(e=>[e.id,e])), SHCODE=/^BBS-[A-Z]{12}$/, isShop=c=>/^sh_\d+$/.test(c.img||'');
+SHOPS.forEach(e=>{ if(e.p&&!IMG[e.id]) IMG[e.id]='shop/'+e.id+IMGX });
+const SHFIX={blaze:{atk:1.15},aqua:{hp:1.05},volt:{spd:1.15},gale:{spd:1.2,def:.9},terra:{def:1.35,hp:1.15,spd:.85},lumina:{hp:1.1,atk:.9},noctis:{atk:1.1,hp:.85},mecha:{def:1.15}};   // 型による補正（makeChar と同じ）
+function shopChar(id,lv=1){
+  const e=SHMAP[id]; if(!e) return null; const m=RAR[RORD[e.tier]].mul, b=m*1.05*(KMUL[e.kind]||1), st={hp:900*b,atk:160*b,def:100*b,spd:100*(1+(m-1)*.4),crt:e.type==='noctis'?27:12}, f=SHFIX[e.type]; for(const k in st) st[k]=Math.round(st[k]*(f[k]||1));
+  return {code:'SH'+id.slice(3),type:e.type,rar:e.tier,kind:e.kind||'hero',role:e.role,img:id,base:e.name,title:'',name:e.name,st,hue:0,shiny:false,lv,exp:0,valid:false,bonus:'',claimed:1};
+}
 const isSpec=c=>c.kind==='fusion'||c.kind==='myth', typeOf=id=>TYPES.find(t=>t.id===id), typeOfEl=el=>TYPES.find(t=>t.el===el);
 // el2：2つめの属性。融合体はもう1体の素材の属性（同じなら特性が強くなる）、神話級は自分の属性をもう1つ
 const elsOf=c=>c.kind==='fusion'&&c.el2?[T(c).el,c.el2]:[T(c).el], elIcon=c=>elsOf(c).map(k=>EL[k]).join(''), elName=c=>elsOf(c).map(k=>ELNAME[k]).join('×');
@@ -3983,7 +3999,7 @@ function expNeed(lv){return 40+lv*25}
 function imgOf(c){
   let id = typeof c==='string' ? c : c.img;
   if(id && IMG[id]) return IMG[id];
-  if(id && SPMAP[id]) return spPic(SPMAP[id]);
+  if(id && (SPMAP[id]||SHMAP[id])) return spPic(SPMAP[id]||SHMAP[id]);
   const t = typeof c==='string' ? (TYPES.find(x=>x.id===c)||TYPES.find(x=>c.startsWith(x.id))) : T(c);
   const fb = CATALOG.find(e=>e.type===t.id);
   if(fb && IMG[fb.id]) return IMG[fb.id];
@@ -4038,7 +4054,7 @@ function bestParty(){
 const rowOf=i=>Math.floor(i/3);
 // ===== セーブ =====
 const S0=()=>({chars:[], party:[], floor:1, best:1, wins:0});
-let S = S0();   // ほかに slQ・slH 二重封印／pname 名前／who 端末の番号／tlv・texp チーム／cry 結晶／bg 今日のビンゴ／bestCh 最高チェイン／rev 書いた回数／rst データを消した時刻 など
+let S = S0();   // ほかに slQ・slH 二重封印／shv・shQ お店のバーコード／pname 名前／who 端末の番号／tlv・texp チーム／cry 結晶／bg 今日のビンゴ／bestCh 最高チェイン／rev 書いた回数／rst データを消した時刻 など
 let savRaw=null, savNew=0;   // savRaw：この画面が、最後に読み書きした記録　savNew：別の画面で進めた分を取り込んだが、まだ描き直していない
 function load(){ try{ const r=localStorage.getItem('bb_save'), d=JSON.parse(r||'null'); if(d){ S=Object.assign(S,d); savRaw=r } }catch(e){} }
 // 同じゲームを2つの画面（Safari のタブなど）で開いていると、あとから書いた画面が、もう一方で進めた分を消してしまう。
@@ -4059,8 +4075,9 @@ function blend(d){
   const grow=(s,x,w,need,l,max)=>{ if(old) return s; const sum=([v,e])=>{ let n=z(e); for(let i=l;i<z(v);i++) n+=need(i); return n }, g=sum(s)-(w?sum(w):0); if(!w) return g>sum(x)?s:x; if(g<=0) return x; let n=sum(x)+g, v=l; while(v<max&&n>=need(v)) n-=need(v++); return [v,n] };   // [レベル, 経験値]：両方の画面で増えた分を足す
   const my=by(S.chars,'code'), was=by(b.chars,'code'), its=by(d.chars,'code'), left=(o,c)=>!!o.gone&&c.code in o.gone;
   const list=[...d.chars.filter(c=>my.has(c.code)||!(old?left(S,c):was.has(c.code))), ...S.chars.filter(c=>!its.has(c.code)&&(!was.has(c.code)||!left(d,c)||old&&left(b,c)))], more=old||list.length>d.chars.length||Object.keys(S.gone||{}).some(k=>!d.gone||!(k in d.gone));
+  const lst=(s,x,w)=>{ const m=by(s,'src'), n=by(w,'src'), t=by(x,'src'); return [...(x||[]).filter(q=>m.has(q.src)||!n.has(q.src)&&!old).map(q=>m.get(q.src)||q), ...(s||[]).filter(q=>!t.has(q.src)&&(old||!n.has(q.src)))] };   // これからやることの列：両方で足した分を入れ、どちらかで済んだ分は外す
   const G=S.bg, D=d.bg, tm=grow([S.tlv,S.texp],[d.tlv,d.texp],[b.tlv,b.texp],teamExpNeed,0,1/0), out={}, how={ rev:top, floor:top, best:top, bestCh:top, claimTotal:top, wins:add, cry:add, tlv:()=>tm[0], texp:()=>tm[1], who:(s,x)=>x||s, slH:uni, gone:(s,x)=>({...x,...s}),
-    slQ:(s,x,w)=>{ const m=by(s,'src'), n=by(w,'src'), t=by(x,'src'); return [...(x||[]).filter(q=>m.has(q.src)||!n.has(q.src)&&!old).map(q=>m.get(q.src)||q), ...(s||[]).filter(q=>!t.has(q.src)&&(old||!n.has(q.src)))] },
+    slQ:lst, shQ:lst, shv:(s,x)=>{ const o={...x}; for(const k in s) if(!(o[k]>s[k])) o[k]=s[k]; return o },
     bg:()=>!D||!G||D.d!==G.d?(!G||D&&D.d>G.d?D:G):{d:D.d,o:D.o.map((v,i)=>v||G.o[i]),n:uni(D.n,G.n),ln:uni(D.ln,G.ln)} };
   for(const k of keys(S,d)) if(k!=='chars') out[k]=(how[k]||mix)(S[k],d[k],b[k]);
   S.chars=list.map(x=>{ const c=my.get(x.code), w=was.get(x.code); if(!c||c===x) return x; const g=grow([c.lv,c.exp],[x.lv,x.exp],w&&[w.lv,w.exp],expNeed,1,50);
@@ -4119,7 +4136,7 @@ function bigCard(c, withBtns=true, grow=false){
       ${skillHTML(c)}
       ${growthHTML(c)}
       ${E(c)&&E(c).motif?`<div class="muted" style="margin-top:6px">${E(c).motif}</div>`:''}
-      <div class="muted" style="margin-top:4px">${c.kind==='fusion'?`モブの融合でだけ生まれる（全${FUS.length}種類）`:c.kind==='myth'?`およそ300本に1本の「二重封印」（全${MYS.length}種類）`:`出現率 <b style="color:var(--gold)">1/${odds(c).toLocaleString()}</b>　（全${CATALOG.length}体中）`}</div>
+      <div class="muted" style="margin-top:4px">${c.kind==='fusion'?`モブの融合でだけ生まれる（全${FUS.length}種類）`:c.kind==='myth'?`およそ300本に1本の「二重封印」（全${MYS.length}種類）`:isShop(c)?'お店のバーコードでだけ仲間になる限定キャラ':`出現率 <b style="color:var(--gold)">1/${odds(c).toLocaleString()}</b>　（全${CATALOG.length}体中）`}</div>
       ${c.lv<50?`<div class="muted" style="margin-top:6px">EXP ${c.exp}/${expNeed(c.lv)}</div>`:''}
     </div>
   </div>
@@ -4127,7 +4144,7 @@ function bigCard(c, withBtns=true, grow=false){
 }
 
 // 右上の番号。バーコードは、最後の数字（ビンゴと融合に使う）を大きく出す
-const codeTag=c=>c.kind==='fusion'?(c.up?'同じ融合体 ×2':c.from?c.from.map(f=>f.d).join('＋')+(c.from[0].d?'＝10':''):'融合体'):c.kind==='myth'?'二重封印':`▥ ${c.code.slice(0,-1)}<b class="ld">${c.code.slice(-1)}</b>`;
+const codeTag=c=>c.kind==='fusion'?(c.up?'同じ融合体 ×2':c.from?c.from.map(f=>f.d).join('＋')+(c.from[0].d?'＝10':''):'融合体'):c.kind==='myth'?'二重封印':isShop(c)?'お店限定':`▥ ${c.code.slice(0,-1)}<b class="ld">${c.code.slice(-1)}</b>`;
 // 属性の特性。融合体は2つ、同じ属性どうしと神話級は1つで強い
 function traitHTML(c){ const e=elsOf(c), two=e.length>1&&e[0]!==e[1]; return (two?e:e.slice(0,1)).map(k=>`<div class="eltr el-${k}"><b>${EL[k]} ${ELNAME[k]}属性の特性「${ELTRAIT[k].n}」${isSpec(c)&&!two?'<em>強化</em>':''}</b>${trText(k,isSpec(c)&&!two)}</div>`).join('') }
 
@@ -4148,10 +4165,12 @@ async function summon(raw,fmt){
   const ev=dayRead(code,fmt); save(); hdr(); renderBingo();
   roomModal(''); await sumP;     // うしろに暗い幕を敷いておく（演出のつなぎ目で、もとの画面がちらつかないように）
   if(newWF(c)) await firstDiscovery(c);
-  $('#modalIn').innerHTML=`<div class="sumrays" style="--rc:${RAR.find(x=>x.r===c.rar).col}"></div><div class="sumttl" style="color:${RAR.find(x=>x.r===c.rar).col}">${c.rar==='UR'?'★★★ 伝説の封印が解かれた ★★★':c.rar==='SSR'?'★ SSR ブレイバー解放！ ★':'新しいブレイバーが目覚めた！'}</div>${evHTML(ev)}<div class="summon reveal r-${c.rar}" style="--rc:${RAR.find(x=>x.r===c.rar).col}">${bigCard(c)}</div>`;
-  $('#modal').classList.add('on'); renderRecent();
-  countUp($('#modalIn'));
-  voiceSoon(({UR:'ur',SSR:'ssr',SR:'sr'})[c.rar]||'newchar',250); sealSoon();
+  showNew(c,c.rar==='UR'?'★★★ 伝説の封印が解かれた ★★★':c.rar==='SSR'?'★ SSR ブレイバー解放！ ★':'新しいブレイバーが目覚めた！',evHTML(ev)); sealSoon();
+}
+// 仲間になったキャラを、大きな札で見せる
+function showNew(c,ttl,note=''){
+  const rc=RAR.find(x=>x.r===c.rar).col; roomModal(`<div class="sumrays" style="--rc:${rc}"></div><div class="sumttl" style="color:${rc}">${ttl}</div>${note}<div class="summon reveal r-${c.rar}" style="--rc:${rc}">${bigCard(c)}</div>`); renderRecent();
+  countUp($('#modalIn')); voiceSoon(({UR:'ur',SSR:'ssr',SR:'sr'})[c.rar]||'newchar',250);
 }
 
 // ===== カメラ読取（強化版：ZXing-C++ WASM ＋ 高解像度カメラ ＋ 枠内だけを読む） =====
@@ -4273,7 +4292,7 @@ $('#fPhoto').onchange=async e=>{
       const r=await ZXingWASM.readBarcodes(g.getImageData(0,0,cv.width,cv.height),{formats:ZFORMATS,tryHarder:true,tryRotate:true,tryInvert:true,tryDownscale:true,minLineCount:3,maxNumberOfSymbols:4});
       for(const x of r||[]){ const qr=/QR/.test(x.format); if(!x.isValid||qr&&!/^BB[R1]\|/.test(x.text)) continue; const h=hit[x.text]=hit[x.text]||{x,n:0,k:0}; h.n+=qr?999:x.lineCount||1; h.k++ }     // 商品の箱に印刷されたQRは、読まない
     }
-    const main=h=>/EAN-13|UPC-A|QR/.test(h.x.format), v=Object.values(hit).filter(h=>main(h)||h.k>1).sort((a,b)=>main(b)-main(a)||b.n-a.n)[0];      // 短い番号は、2回以上同じに読めたときだけ
+    const main=h=>/EAN-13|UPC-A|QR/.test(h.x.format)||SHCODE.test(h.x.text), v=Object.values(hit).filter(h=>main(h)||h.k>1).sort((a,b)=>main(b)-main(a)||b.n-a.n)[0];      // 短い番号は、2回以上同じに読めたときだけ
     if(v){ $('#scanMsg').textContent=''; return handleCode(v.x.text,v.x.format) }
     $('#scanMsg').textContent='バーコードが見つかりませんでした。明るい場所で、バーコードを画面いっぱいに大きく、ピントを合わせて撮ってください';
   }catch(err){$('#scanMsg').textContent=err.message||String(err)}
@@ -4306,7 +4325,7 @@ function renderBox(){
 }
 window.release=(code,b)=>{
   const c=charOf(code); if(!c||c.kind==='myth') return; if(S.chars.length<=1){toast('最後の1体は逃がせません');return}
-  if(isSpec(c)&&!b.dataset.ok){ b.dataset.ok=1; b.classList.replace('sub','red'); b.style.color=''; b.textContent='本当に逃がす（もう戻せません）'; return }
+  if((isSpec(c)||isShop(c))&&!b.dataset.ok){ b.dataset.ok=1; b.classList.replace('sub','red'); b.style.color=''; b.textContent=isShop(c)?'本当に逃がす（もう一度お店で読むまで戻りません）':'本当に逃がす（もう戻せません）'; return }
   letGo(c); save(); closeModal(); renderBox(); hdr(); toast('逃がしました');
 };
 
@@ -4394,11 +4413,11 @@ function dropTo(src,slot){
 
 // ===== 図鑑 =====
 let dexType='all';
-let dexTab='char';   // char：バーコードから出るキャラ　fu：融合体　my：神話級
+let dexTab='char';   // char：バーコードから出るキャラ　fu：融合体　my：神話級　sh：お店の限定キャラ
 function renderDex(){
-  const seen=seenIds(), tabs=[['char','キャラ'],['fu',`融合 ${FUS.filter(e=>seen.has(e.id)).length}/${FUS.length}`],['my',`神話 ${MYS.filter(e=>seen.has(e.id)).length}/${MYS.length}`]];
+  const seen=seenIds(), tabs=[['char','キャラ'],['fu',`融合 ${FUS.filter(e=>seen.has(e.id)).length}/${FUS.length}`],['my',`神話 ${MYS.filter(e=>seen.has(e.id)).length}/${MYS.length}`]], sh=shopList(seen); if(sh.length) tabs.push(['sh',`お店 ${sh.filter(e=>seen.has(e.id)).length}/${sh.length}`]); else if(dexTab==='sh') dexTab='char';
   $('#dexTabs').innerHTML=tabs.map(([k,t])=>`<button data-k="${k}" class="${dexTab===k?'on':''}">${t}</button>`).join(''); $('#dexTabs').querySelectorAll('button').forEach(b=>b.onclick=()=>{ dexTab=b.dataset.k; renderDex() });
-  $('#dexGrid').className={fu:'futb',my:'mytb'}[dexTab]||'grid'; if(dexTab==='fu') return dexFusion(seen); if(dexTab==='my') return dexMyth();
+  $('#dexGrid').className={fu:'futb',my:'mytb',sh:'mytb'}[dexTab]||'grid'; if(dexTab==='fu') return dexFusion(seen); if(dexTab==='my') return dexMyth(); if(dexTab==='sh') return dexShop(seen);
   $('#dexInfo').innerHTML=`発見 <b>${CATALOG.filter(e=>seen.has(e.id)).length}</b> / ${CATALOG.length}体 ・ タワー最高 ${S.best}F ・ 勝利 ${S.wins}回<br><span style="font-size:11px">ブレイバーは毎日増え続けます。高レアほど1体あたりの出現率は低くなります。</span>
   <div class="tabs" style="flex-wrap:wrap">${['all',...TYPES.map(t=>t.id)].map(k=>`<button data-k="${k}" class="${dexType===k?'on':''}" style="flex:0 0 auto">${k==='all'?'全部':EL[TYPES.find(t=>t.id===k).el]}</button>`).join('')}</div>`;
   $('#dexInfo').querySelectorAll('button').forEach(b=>b.onclick=()=>{dexType=b.dataset.k;renderDex()});
@@ -5510,14 +5529,14 @@ function renderRecent(){
 // ---------- 封印解放の演出 ----------
 let SFXskip=false;
 const sfxWait=ms=>new Promise(r=>{const t0=performance.now();(function tick(){if(SFXskip||performance.now()-t0>=ms)return r();requestAnimationFrame(tick)})()});
-async function playSummon(c,keep){     // keep：終わっても幕を残す（ラッシュの大きな絵に、そのままつなぐ）
+async function playSummon(c,keep,txt){     // keep：終わっても幕を残す（ラッシュの大きな絵に、そのままつなぐ）　txt：番号のかわりに出す文字（お店の名前）
   const el=$('#sfx'), rc=RAR.find(x=>x.r===c.rar).col, ro=RORD[c.rar];
   SFXskip=false; el.onclick=()=>{SFXskip=true}; sfx('charge');
   el.style.setProperty('--rc',rc);
   el.className='on s-'+c.rar;
   // 1) 数字の解読
-  const D=$('#sfxD'), code=c.code;
-  $('#sfxB').innerHTML=code.split('').map(d=>`<i style="width:${1+(+d%3)}px;margin-right:${1+(+d%2)*2}px"></i>`).join('');
+  const D=$('#sfxD'), code=txt||c.code; D.style.fontSize=txt?`min(${(74/txt.length).toFixed(1)}vw,30px)`:'';
+  $('#sfxB').innerHTML=code.split('').map(d=>`<i style="width:${1+d.charCodeAt()%3}px;margin-right:${1+d.charCodeAt()%2*2}px"></i>`).join('');
   const t0=performance.now();
   await new Promise(res=>{(function step(){const t=performance.now()-t0;
     D.textContent=code.split('').map((ch,i)=>t>220+i*55?ch:Math.floor(Math.random()*10)).join('');
@@ -5606,7 +5625,7 @@ function applyClaim(c,r){
   return c;
 }
 function finderHTML(c){
-  if(c.kind==='fusion') return fromHTML(c); if(c.kind==='myth') return mythHTML(c);
+  if(c.kind==='fusion') return fromHTML(c); if(c.kind==='myth') return mythHTML(c); if(isShop(c)) return shopHTML(c);
   if(!c.finder) return `<div class="finder none"><span class="fl">第一発見者</span><b>まだ登録できていません</b><small>次にゲームを開いたとき、自動で登録します</small></div>`;
   const d=c.foundAt?fmtDT(c.foundAt):'';
   if(c.first) return `<div class="finder first"><span class="fl">👑 WORLD FIRST 👑</span><b>${esc(c.finder)}</b><em>あなたが世界で最初にこの封印を解いた！</em><small>${d} 発見</small></div>`;
@@ -5631,7 +5650,7 @@ const esc=t=>String(t).replace(/[&<>"]/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;',
 // 持っているキャラを台帳と合わせる：未登録の分の登録（最初の人の結果を守るため）と、名前を決める前に自分が見つけた分への名前付け。二重封印の聞き直しも
 let syncing=false;
 async function syncLedger(){
-  if(syncing) return; syncing=true; let named=0, off=0; const un=c=>c.finder===NONAME&&pname()!==NONAME;
+  sendShop(); if(syncing) return; syncing=true; let named=0, off=0; const un=c=>c.finder===NONAME&&pname()!==NONAME;
   try{
     for(const c of S.chars.filter(c=>c.kind==='myth'?un(c):!c.claimed||c.sq||(c.first&&un(c))).slice(0,60)){
       if(c.kind==='myth'){ const r=await api('/claim',{code:c.src,img:c.img,finder:pname(),who:whoami(),seal:1},2500).catch(()=>null), s=r&&r.seal; if(!r) return; if(s&&s.no===c.no&&s.f!==NONAME){ c.finder=s.f; c.o1=s.o; named++; save() } await sleep(250); continue }
@@ -5780,6 +5799,7 @@ function handleCode(t,fmt){
   t=String(t||'').trim();
   if(t.startsWith('BBR|')){ window.__qrMode=false; return joinRoom(t.slice(4)) }
   if(t.startsWith('BB1|')) return startVsQR(t);
+  if(SHCODE.test(t)){ window.__qrMode=false; return summonShop(t) }
   if(window.__qrMode&&!/^\d{6,}$/.test(t)){window.__qrMode=false;toast('ゲームの対戦QRではありません');return}
   window.__qrMode=false; summon(t,fmt);
 }
@@ -5788,7 +5808,7 @@ function handleCode(t,fmt){
 //   カードは日付から決まる（だれが開いても、その日は同じ）。バーコードの最後の数字と同じマスが開く
 //   ひとつのバーコードは1日1回まで。前に読んだものも、次の日にはまた使える
 // ===================================================================
-const CRY={read:2, lucky:4, line:10, full:50, exp:10, seal:100, chain:10};   // もらえる結晶（読む・カードにない数字・1列・全部）と、結晶1つぶんの経験値。seal：神話級が2体目・売り切れのとき　chain：鎖1本に使う分
+const CRY={read:2, lucky:4, line:10, full:50, exp:10, seal:100, chain:10, shop:10};   // もらえる結晶（読む・カードにない数字・1列・全部）と、結晶1つぶんの経験値。shop：お店にまた来たとき（1日1回）　seal：神話級が2体目・売り切れのとき　chain：鎖1本に使う分
 const LINES=[[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]];
 const TRIAL='4901234567894';                             // はじめての人のお試し用の番号（ごほうびなし）
 function bingoCard(d){ const R=rng(hash('BINGO'+d)), a=[0,1,2,3,4,5,6,7,8,9]; for(let i=9;i>0;i--){ const j=Math.floor(R()*(i+1)); [a[i],a[j]]=[a[j],a[i]] } return a.slice(0,9) }
@@ -5901,7 +5921,9 @@ function sideClear(A,n){
 //   ・UPC-E（海外の短い番号）は、日本の商品の左半分とそっくりなので、両わきが白いときだけ信じる
 function rushSee(rs){
   const R=RUSH, now=performance.now(), rest=[]; let more=false; R.near=0;
+  const go=(t,A,f)=>{ R.cand={}; R.near=0; R.at={A,now}; R.idle=now; R.multi=false; R.hold=1; R.job=f().catch(e=>console.error(e)).then(()=>{ R.hold=0; R.job=null; R.seen[t]=performance.now(); $('#scanner').classList.remove('hit'); $('#sfx').className='' }) };
   for(const r of rs){
+    if(SHCODE.test(r.text)){ const t=r.text, on=R.seen[t]&&now-R.seen[t]<2500; more=true; if(on){ R.seen[t]=now; continue } return go(t,axisOf(r.q),()=>rushShop(t)) }     // お店のバーコード。たしかめの数字と印があるので、1回で信じる
     const qr=/QR/i.test(r.format||''), t=qr?r.text.trim():r.text.replace(/\D/g,'');
     if(qr){ if(/^BB[R1]\|/.test(t)){ endRush(false).then(()=>handleCode(t)); return } more=true; continue }     // 商品の箱に印刷されたQRは、読まない
     if(t.length<6) continue;
@@ -5916,7 +5938,7 @@ function rushSee(rs){
     const f=r.format||'', at=R.at&&now-R.at.now<450?samePlace(A,R.at.A):0; if(at===2||/UPC.?E|EAN.?8/i.test(f)&&!sideClear(A,/UPC/i.test(f)?51:67)) continue;
     const k=R.cand[t], n=k&&now-k.at<900?k.n+1:1, rival=Object.keys(R.cand).reduce((a,x)=>{ const v=R.cand[x]; return x!==t&&now-v.at<900&&samePlace(A,v.A)===2?Math.max(a,v.n):a },0);
     R.cand[t]={n,A,at:now}; if(n<Math.max((/EAN.?13|UPC.?A/i.test(f)&&/^(4[59]|97[89])/.test(t)?2:5)+at*2,rival&&rival+2)){ R.near=scanBand?1:2; continue }
-    R.cand={}; R.near=0; R.at={A,now}; R.idle=now; R.multi=false; R.hold=1; R.job=rushRead(t,r.format,r.q).catch(e=>console.error(e)).then(()=>{ R.hold=0; R.job=null; R.seen[t]=performance.now(); $('#scanner').classList.remove('hit'); $('#sfx').className='' }); return;
+    return go(t,A,()=>rushRead(t,r.format,r.q));
   }
   R.multi=more;     // 読まないものがうつっているときは、ほかのバーコードもさがす（本の裏のように2つ並んでいるとき）
 }
@@ -5934,11 +5956,12 @@ function lastDigit(q,fmt,len){
   const con=s=>{ const [a,b]=range(i=>L(r.x+(ux*i-uy*s)*m,r.y+(uy*i+ux*s)*m),-10,-3,.25); return b-a }, base=Math.max(con(-1),con(0),con(1)); let s=0; if(base>40){ while(s<75&&con(s)>base*.5) s+=.5; if(s>=75) s=3 }
   const i=upc?5:-6.5, e=s+(upc?1:5); return {x:r.x+(ux*i-uy*e)*m,y:r.y+(uy*i+ux*e)*m};
 }
-// 読み取った瞬間の画面を止めて、最後の数字に丸をつける。丸の場所（画面の中の位置）を返す
+// 読み取った瞬間の画面を止めて、光らせる
+function rushStill(){ const cv=$('#rshot'), f=$('#rfx .rfl'); try{ cv.width=scv.width; cv.height=scv.height; cv.getContext('2d').drawImage(scv,0,0) }catch(e){} cv.className='on'; f.classList.remove('go'); void f.offsetWidth; f.classList.add('go'); return cv }
+// 止めた画面の、最後の数字に丸をつける。丸の場所（画面の中の位置）を返す
 function rushShot(q,d,cls,fmt,len){
-  const box=$('#scanner').getBoundingClientRect(), cv=$('#rshot'), bw=box.width, bh=box.height, k=bw/(scv.width||bw), low=$('#rstrip').offsetTop;
-  let at=null; try{ cv.width=scv.width; cv.height=scv.height; cv.getContext('2d').drawImage(scv,0,0); if(q&&q.length===4) at=lastDigit(q,fmt,len) }catch(e){} cv.className='on';
-  const f=$('#rfx .rfl'); f.classList.remove('go'); void f.offsetWidth; f.classList.add('go');
+  const box=$('#scanner').getBoundingClientRect(), cv=rushStill(), bw=box.width, bh=box.height, k=bw/(scv.width||bw), low=$('#rstrip').offsetTop;
+  let at=null; try{ if(q&&q.length===4) at=lastDigit(q,fmt,len) }catch(e){}
   const x=Math.max(32,Math.min(bw-38,at?at.x*k:bw*.8)), y=Math.max(32,Math.min(low-24,at?at.y*k:bh*.6));
   const o=document.createElement('div'); o.className='rring '+cls+(y>low-66?' hi':''); o.style.left=x+'px'; o.style.top=y+'px'; o.innerHTML=d+(cls==='hot'?'<span>これだ！</span>':''); $('#rfx').appendChild(o);
   return {x:box.left+x,y:box.top+y,done(){ o.remove(); cv.className='off' }};
@@ -6001,11 +6024,11 @@ async function rushChest(n,ch,nap){
   const e=document.createElement('div'); e.className='rchest'; e.innerHTML=CHEST+`<b>${GEM} ＋${n}</b>`; $('#rfx').insertBefore(e,$('#rstrip')); sfx('chest'); buzz([20,60,20,60,20]);
   await nap(820); e.classList.add('open'); buzz(120); rushBurst(e,['#8ff0ff','#fff','#ffd25a'],26); if(RUSH) RUSH.pend=0; cryPop(n); await nap(1150); e.classList.add('out'); setTimeout(()=>e.remove(),260); const s=$('#cgoal span'); if(s){ s.textContent='あと10'; $('#cgoal').classList.remove('near') }
 }
-// SSR・UR と、はじめての1体。タップか、少し待つと先へ進む
+// SSR・UR と、はじめての1体と、お店の限定キャラ。タップか、少し待つと先へ進む
 function rushBig(c,first){
   return new Promise(res=>{
     const el=document.createElement('div'); el.id='rbig'; el.style.setProperty('--rc',rushCol(c));
-    el.innerHTML=`<div class="rb0"></div><div class="rbt">${c.rar==='UR'?'伝説の封印が解かれた！':c.rar==='SSR'?'SSR ブレイバー解放！':'はじめての仲間！'}</div><div class="rbp">${imgN(c)}</div><div class="rbr">${c.rar}</div><div class="rbn">${name2(c)}</div>${newWF(c)?'<div class="rbf">👑 世界初！</div>':''}<div class="rbs">タップで つづける</div>`;
+    el.innerHTML=`<div class="rb0"></div><div class="rbt">${isShop(c)?'お店の限定キャラが目覚めた！':c.rar==='UR'?'伝説の封印が解かれた！':c.rar==='SSR'?'SSR ブレイバー解放！':'はじめての仲間！'}</div><div class="rbp">${imgN(c)}</div><div class="rbr">${c.rar}</div><div class="rbn">${name2(c)}</div>${isShop(c)?`<div class="rbf sh">${esc(SHMAP[c.img].shop)}<small>${c.no?`このお店で ${c.no}番目の仲間`:'このお店だけの限定キャラ'}</small></div>`:newWF(c)?'<div class="rbf">👑 世界初！</div>':''}<div class="rbs">タップで つづける</div>`;
     document.body.appendChild(el); voiceSoon(({UR:'ur',SSR:'ssr'})[c.rar]||'newchar',200); let done=0;
     const sx=$('#sfx'); if(sx.classList.contains('on')){ el.style.animation='none'; const a=sx.animate([{opacity:1},{opacity:0}],{duration:220,fill:'forwards'}); Promise.race([a.finished.catch(()=>0),sleep(500)]).then(()=>{ sx.className=''; a.cancel() }) }
     const end=()=>{ if(done) return; done=1; el.classList.add('out'); setTimeout(()=>{ el.remove(); res() },230) }; setTimeout(()=>el.onclick=end,450); setTimeout(end,first?3600:3000);
@@ -6032,7 +6055,7 @@ async function endRush(show=true){
 function startVsQR(t){
   window.__qrMode=false;
   const [,nm,tl,list]=t.split('|'); const name=decodeURIComponent(nm||'');
-  const es=(list||'').split(',').filter(Boolean).slice(0,9).map(s=>{const [code,lv,img]=s.split('.'), sp=SPMAP[img]&&(SPMAP[img].kind==='myth'?myChar:fuChar)(img,code,Math.max(1,Math.min(50,+lv||1))); if(sp) return sp; const c=makeChar(code);c.lv=Math.max(1,Math.min(50,+lv||1));
+  const es=(list||'').split(',').filter(Boolean).slice(0,9).map(s=>{const [code,lv,img]=s.split('.'), L=Math.max(1,Math.min(50,+lv||1)), sp=SHMAP[img]?shopChar(img,L):SPMAP[img]&&(SPMAP[img].kind==='myth'?myChar:fuChar)(img,code,L); if(sp) return sp; const c=makeChar(code);c.lv=L;
     const e=CATALOG.find(x=>x.id===img); if(e&&e.type===c.type){c.img=e.id;c.base=e.name;c.kind=e.kind||'hero';c.name=c.title+e.name;delete c._sk;delete c._gr} return c});
   if(!es.length){toast('QRを読み取れませんでした');return}
   toast(`${name} のパーティーと対戦！`); go('battle'); startBattle(es,'vs',+tl||0,name);
@@ -6281,6 +6304,64 @@ function dexMyCard(id){
 }
 
 // ===================================================================
+// お店のバーコード：お店にあるポスターを読むと、そのお店だけの限定キャラが仲間になる（1つのお店につき1体）
+//   どのお店かは、バーコードの印（shMark）を SHOPS と見くらべて、この端末だけで分かる。だから電波が悪いお店でも、すぐ仲間になる
+//   読んだ記録はサーバーへ送り、お店ごとの数になる（1台につき1日1回）。届かなかった分は S.shQ に残し、次に開いたときに送り直す
+//   S.shv：お店ごとの、さいごに読んだ日
+// ===================================================================
+async function shMark(t){ const d=await crypto.subtle.digest('SHA-256',new TextEncoder().encode('barcode-bravers shop '+t)); return Array.from(new Uint8Array(d,0,16),x=>x.toString(16).padStart(2,'0')).join('') }   // tools/build.py と worker/bb-api.js の mark と同じ
+const dayStr=(n=0)=>new Date(Date.now()+n*864e5).toLocaleDateString('sv'), dayJP=d=>`${+d.slice(5,7)}月${+d.slice(8)}日`;
+// 読んだときに何が起きるかを決めて、記録する。k：new 仲間になった／again また来た（来店ボーナス）／today 今日はもう読んだ／soon まだ／end 終わった／none 知らないお店
+async function shopRead(code){
+  const h=await shMark(code).catch(()=>''), e=SHOPS.find(x=>x.h===h), d=dayStr(); if(!e){ verCheck(0); return {k:'none'} } if(e.from&&d<e.from) return {k:'soon',e}; if(e.to&&d>e.to) return {k:'end',e};
+  let c=S.chars.find(x=>x.img===e.id), k=c?(S.shv||{})[e.id]===d?'today':'again':'new'; const cry=k==='again'?CRY.shop:0, src=e.id+'|'+d; if(k==='today') return {k,e,c,cry};
+  if(!c){ c=shopChar(e.id); c.t=Date.now(); S.chars.push(c); if(S.party.length<PMAX&&canJoin(c.code,S.party)) S.party.push(c.code) }
+  S.cry=(S.cry||0)+cry; S.shv={...S.shv,[e.id]:d}; if(!(S.shQ||[]).some(q=>q.src===src)) S.shQ=[...S.shQ||[],{src,c:code,d}]; save(); return {k,e,c,cry};
+}
+const SHMSG={none:()=>'お店のバーコードです。<br>ゲームを開き直してから、また読んでね',soon:e=>`「${esc(e.shop)}」の限定キャラは、<br>${dayJP(e.from)}から読めます`,end:e=>`「${esc(e.shop)}」の限定キャラは、<br>${dayJP(e.to)}で終わりました`};
+// まだ届いていない記録を送る。返事で、そのお店の何番目の仲間かが分かる
+let shBusy=null;
+function sendShop(){ return shBusy=shBusy||(async()=>{
+  const done=new Set(), old=dayStr(-7); let q;
+  while(q=(S.shQ||[]).find(x=>!done.has(x.src))){
+    done.add(q.src); let r=null; if(q.d>=old) try{ r=await api('/shop',{code:q.c,who:whoami(),day:q.d},5000) }catch(x){ if(x instanceof TypeError||x.name==='AbortError') return; continue }   // つながらないときは、ここでやめる。断られたときは残しておく（混み合っているときなど。7日で捨てる）
+    S.shQ=(S.shQ||[]).filter(x=>x.src!==q.src); const c=r&&r.no&&S.chars.find(x=>x.img===r.shop); if(c) c.no=r.no; save();
+    const f=c&&$(`#modal.on .big[data-code="${c.code}"] .finder`); if(f) f.outerHTML=finderHTML(c);
+  }
+})().finally(()=>{ shBusy=null }) }
+function shopHTML(c){ const e=SHMAP[c.img]; return `<div class="finder shop"><span class="fl">お店限定キャラ</span><b>${e?esc(e.shop):'どこかのお店'}</b><small>${c.no?`このお店で ${+c.no}番目の仲間`:'何番目の仲間かは、つながったときに分かります'}</small></div>` }
+// 写真で読んだとき
+async function summonShop(code){
+  const {k,e,c,cry}=await shopRead(code); if(!c) return roomModal(`<div class="box" style="text-align:center;font-weight:700">${SHMSG[k](e)}</div><button class="btn sub" onclick="closeModal()">閉じる</button>`);
+  const sent=sendShop(); hdr(); if(k!=='new') return roomModal(`<div class="evn">${k==='again'?`また来てくれた！　来店ボーナス　結晶 <b>＋${cry}</b>`:'今日の来店ボーナスは、もう受け取りました'}</div>`+bigCard(c,true,true));
+  const show=playSummon(c,0,e.shop); await Promise.race([sent,sleep(2500)]); roomModal(''); await show; showNew(c,'お店の限定キャラが目覚めた！');
+}
+// ラッシュ中：限定キャラは、いつも大きく見せる。チェインとビンゴには入らない
+async function rushShop(code){
+  const R=RUSH, live=()=>RUSH===R&&!R.quick, nap=ms=>R.quick?0:Promise.race([sleep(ms),R.stop]);
+  $('#scanner').classList.add('hit'); sfx('scan'); buzz(40); const cv=rushStill(), off=()=>{ cv.className='off' }, {k,e,c,cry}=await shopRead(code);
+  if(!c){ sfx('ng'); if(live()) rushStrip('msg in',SHMSG[k](e)); await nap(1700); return off() }
+  R.cry+=cry; if(k==='new') R.got.push(c.code); else if(cry) R.again++; const sent=sendShop(), im=new Image(); im.src=imgOf(c);
+  if(k==='new'){
+    rushDecode(e.shop); await nap(650); if(!live()) return; const show=playSummon(c,1,e.shop); await Promise.race([Promise.all([sent,im.decode().catch(()=>0)]),sleep(2600)]); await show; if(!live()) return; await rushBig(c); if(!live()) return;
+    rushStrip('in',rushRow(c,'<em class="sh">お店限定！</em>仲間になった！'),rushCol(c)); rushFoot(); hdr();
+  } else {
+    await Promise.race([im.decode().catch(()=>0),nap(500)]); if(!live()) return; if(k==='today'){ sfx('ng'); rushStrip('dup in',rushRow(c,'今日はもう<br>受け取りました'),rushCol(c)) }
+    else { rushStrip('in',rushRow(c,'<em class="sh">また来てくれた！</em>来店ボーナス'),rushCol(c)); rushBurst($('#rstrip'),['#3fd8b0','#fff'],16); cryPop(cry) }
+  }
+  off(); await nap(500);
+}
+// 図鑑の「お店」。見本のお店（hide）は、持っている人にだけ出す
+const shopList=seen=>SHOPS.filter(e=>!e.hide||seen.has(e.id));
+function dexShop(seen){
+  const L=shopList(seen), d=dayStr();
+  $('#dexInfo').innerHTML=`仲間になった限定キャラ <b>${L.filter(e=>seen.has(e.id)).length}</b> / ${L.length}体<br><span style="font-size:11px">お店にあるポスターのバーコードを読むと、<b>そのお店だけの限定キャラ</b>が仲間になります。次の日からは、また読むと1日1回、結晶${CRY.shop}がもらえます。</span>`;
+  $('#dexGrid').innerHTML=L.map(e=>`<button class="myc sh${seen.has(e.id)?' on':''}" data-id="${e.id}"><img src="${seen.has(e.id)?imgOf(e.id):spPic(e,FUQ)}" alt=""><b>${seen.has(e.id)?esc(e.name):'？？？'}</b><span>${esc(e.shop)}</span></button>`).join('');
+  $('#dexGrid').querySelectorAll('.myc').forEach(x=>x.onclick=()=>{ sfx('sel'); const e=SHMAP[x.dataset.id], c=S.chars.find(y=>y.img===e.id), cl='<button class="btn sub" onclick="closeModal()">閉じる</button>'; if(seen.has(e.id)) return roomModal(bigCard(c||shopChar(e.id),false,!!c)+cl);
+    roomModal(`<div class="box fuask"><img src="${spPic(e,FUQ)}" alt=""><div class="q">？？？</div><div class="e">${esc(e.shop)} の限定キャラ</div><p class="muted">${e.to&&d>e.to?`${dayJP(e.to)}で終わりました。`:`${e.from&&d<e.from?dayJP(e.from)+'から、':''}お店のポスターのバーコードを読むと、仲間になります。${e.to?`<br>${dayJP(e.to)}まで`:''}`}</p></div>${cl}`) });
+}
+
+// ===================================================================
 // 演出の部品（突進・撃破・バナー・紙吹雪）と遊び方ガイド
 // ===================================================================
 // 数字がカウントアップする（ステータス・経験値）
@@ -6388,6 +6469,7 @@ const HELP=[
    <p><b>「レベルをそろえる」</b>が入っていると、全員が、2人の中でいちばん高いレベルになります。育てたぶんで勝負したいときは、部屋を作る人が切ってください。</p>
   <p class="muted">右上の 🔊 を押すたびに「全部あり → 音楽だけなし → 音なし」と変わります。？ でこの説明をいつでも見られます。</p>`},
 ];
+if(SHOPS.some(e=>!e.hide)) HELP.splice(-1,0,{t:'お店のバーコード',h:`<p>お店にあるポスターのバーコードを読むと、<b>そのお店だけの限定キャラ</b>が仲間になります。</p><p>次の日からは、また読むと1日1回、結晶${CRY.shop}がもらえます。どこのお店にいるかは、「図鑑」の「お店」で見られます。</p>`});   // 本物のお店が1つもないうちは、出さない
 const NEWS=2;   // いまのお知らせの番号。中身を変えたら1つ増やす（見た人には、もう出さない）
 function newsLine(){ $('#news').hidden=!(S.chars.length&&S.seenHelp&&!(S.news>=NEWS)) }
 $('#news').onclick=()=>{ sfx('sel'); S.news=NEWS; save(); newsLine(); roomModal(`<div class="box"><div style="font-size:19px;font-weight:900">バトルが新しくなりました</div><div class="newsl">
