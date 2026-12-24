@@ -306,6 +306,8 @@ input.code{width:100%;font-size:22px;letter-spacing:.15em;text-align:center;padd
   text-shadow:0 0 10px #ff5ac8,0 0 30px #ff5ac8,4px 4px 0 #7a1aff;animation:vsx .5s .8s cubic-bezier(.2,1.6,.4,1) both}
 @keyframes vsx{from{transform:translate(-50%,-50%) scale(4);opacity:0}to{transform:translate(-50%,-50%) scale(1);opacity:1}}
 #vsi.p2 .vsx{animation:none;opacity:0;transition:opacity .3s}
+#vsi .vseq{position:absolute;left:50%;top:calc(50% + 80px);z-index:3;transform:translateX(-50%);white-space:nowrap;font-size:12.5px;font-weight:800;line-height:1;color:#04231a;padding:7px 14px;border-radius:15px;background:linear-gradient(180deg,#d6fff0,#3ae0aa);box-shadow:0 0 0 1.5px #fff,0 3px 12px #000c;animation:fin .3s .5s both}
+#vsi .vseq b{margin-left:7px;font-size:15px}
 #vsi.p2 .vsp{filter:brightness(.45);transition:filter .4s}
 #vsi .vsc{position:absolute;left:0;right:0;top:50%;transform:translateY(-50%);text-align:center;font-weight:900;font-style:italic;color:#fff;opacity:0}
 #vsi .vsc.go{animation:vsc .65s cubic-bezier(.2,1.5,.4,1) both}
@@ -347,6 +349,13 @@ header .coins{font-size:11px;white-space:nowrap;overflow:hidden;text-overflow:el
 @keyframes dpop{from{transform:scale(.8)}to{transform:none}}
 .tabs button{white-space:nowrap;font-size:12px;padding-left:4px;padding-right:4px}
 #iRoom{margin:0;min-width:0}
+#bRoom,#bReadQR{padding-left:2px;padding-right:2px;letter-spacing:0;white-space:nowrap}
+@media(max-width:340px){#bRoom,#bReadQR{font-size:14px}}
+  .eqr{display:flex;align-items:center;gap:10px;margin-top:9px;padding:9px 11px;border-radius:12px;background:#0b1236;box-shadow:inset 0 0 0 1px #3a4a90;font-size:11.5px;line-height:1.45;color:var(--sub);cursor:pointer}
+  .eqr b{display:block;font-size:14px;color:#fff}.eqr input{position:absolute;opacity:0;width:0;height:0}
+  .eqr i{position:relative;flex:none;width:46px;height:27px;border-radius:14px;background:#2a3364;box-shadow:inset 0 0 0 1.5px #6a78c0;transition:background .16s}
+  .eqr i::after{content:'';position:absolute;left:3px;top:3px;width:21px;height:21px;border-radius:50%;background:#fff;box-shadow:0 1px 3px #000a;transition:transform .16s}
+  .eqr input:checked+i{background:linear-gradient(180deg,#5affc0,#12b080)}.eqr input:checked+i::after{transform:translateX(19px)}.eqr input:focus-visible+i{outline:2px solid #fff}
 
 
 /* 属性特性 */
@@ -522,6 +531,7 @@ header .coins{font-size:11px;white-space:nowrap;overflow:hidden;text-overflow:el
 .fighter.act{z-index:7;transform:scale(1.05);background:linear-gradient(180deg,#fff,#ffe65a 34%,#ff9a1a);box-shadow:0 0 0 2px #fff4b8,0 0 22px 4px #ffc21a}
 .fighter.act::after{content:'';position:absolute;left:50%;bottom:calc(100% + 2px);margin-left:-8px;border:8px solid transparent;border-top:10px solid #ffe65a;border-bottom:0;filter:drop-shadow(0 0 4px #ffb000);animation:bob .45s ease-in-out infinite alternate}
 .fighter.act.leader::after{bottom:calc(100% + 9px)}
+.fighter.act.fr::after{display:none}
 @keyframes bob{to{transform:translateY(-5px)}}
 .fighter.lunge.sd-a{transform:translateY(-9px) scale(1.12)}.fighter.lunge.sd-e{transform:translateY(9px) scale(1.12)}
 .fighter.think .pic{animation:think 1s ease-in-out infinite}
@@ -551,11 +561,34 @@ header .coins{font-size:11px;white-space:nowrap;overflow:hidden;text-overflow:el
 .fighter.sd-e.area{--ac:#ff7a3a}
 .fighter.area{z-index:6;box-shadow:0 0 0 2px var(--ac,#5affb0),0 0 16px 2px var(--ac,#5affb0)}
 
-/* 行動順 */
-#order{flex:none;height:var(--ord);position:relative;z-index:5;display:flex;align-items:center;gap:6px;padding:0 0 0 9px;margin:2px 0;background:linear-gradient(90deg,#000b,#0007 60%,transparent);box-shadow:0 -1px 0 #ffffff30,0 1px 0 #ffffff30}
+/* まん中の帯：だれの番か（表が青・裏が赤の駒がひっくり返る）・動く順・ターン数。かならず交互に動くので、1回ごとに色が入れかわる */
+#battle[data-turn=a]{--tl:#8fd0ff;--tg:#2f8cffb0;--tw:linear-gradient(90deg,#2379f2,#1450c0 42%,#0a2a7090 76%,transparent)}
+#battle[data-turn=e]{--tl:#ff9aa6;--tg:#ff2f4ab0;--tw:linear-gradient(90deg,#e6223e,#a81030 42%,#5a081c90 76%,transparent)}
+#order{flex:none;height:var(--ord);position:relative;z-index:5;display:flex;align-items:center;gap:6px;padding:0 9px 0 0;margin:2px 0;background:#05081ccc;box-shadow:0 -1.5px 0 var(--tl,#ffffff30),0 1.5px 0 var(--tl,#ffffff30),0 0 16px var(--tg,transparent)}
+#order::before{content:'';position:absolute;inset:0;z-index:-1;background:var(--tw,none)}
+#battle[data-turn=a] #order::before{animation:twA .34s cubic-bezier(.2,.8,.3,1)}#battle[data-turn=e] #order::before{animation:twE .34s cubic-bezier(.2,.8,.3,1)}
+@keyframes twA{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0)}}@keyframes twE{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0)}}
+.twp{flex:none;display:flex;align-items:center;gap:6px;height:100%;padding-left:7px;perspective:240px;color:#fff;font-size:calc(var(--ord)*.47);line-height:1;font-style:italic;white-space:nowrap;text-shadow:0 1px 2px #000,0 0 8px #000a}
+.twp b{display:block;min-width:5.1em;font-weight:900;transform-origin:0 50%}
+#battle[data-turn=a] #twT{animation:tpA .3s cubic-bezier(.2,1.8,.4,1)}#battle[data-turn=e] #twT{animation:tpE .3s cubic-bezier(.2,1.8,.4,1)}
+@keyframes tpA{from{transform:scale(1.45);opacity:.1}}@keyframes tpE{from{transform:scale(1.45);opacity:.1}}
+.dsc{--d:calc(var(--ord) - 7px);position:relative;flex:none;width:var(--d);height:var(--d);transform-style:preserve-3d;transition:transform .42s cubic-bezier(.3,1.5,.5,1)}
+#battle[data-turn=e] .dsc{transform:rotateY(180deg)}
+.dsc i{position:absolute;inset:0;border-radius:50%;display:grid;place-items:center;backface-visibility:hidden;-webkit-backface-visibility:hidden;box-shadow:inset 0 0 0 2px #fff,0 1px 4px #000}
+.dsc i::after{content:'';border:calc(var(--d)*.2) solid transparent}
+.dsc .da{background:radial-gradient(circle at 35% 22%,#cdeaff,#2f8cff 46%,#0c3aa0)}.dsc .da::after{border-top-color:#fff;border-bottom:0}
+.dsc .de{background:radial-gradient(circle at 35% 22%,#ffd6cc,#ff2f4a 46%,#8a0a20);transform:rotateY(180deg)}.dsc .de::after{border-bottom-color:#fff;border-top:0}
 #order .tn{flex:none;font-size:9px;font-weight:900;letter-spacing:.06em;color:#ffe6a8;line-height:1;text-align:center;text-shadow:0 1px 2px #000}
 #order .tn b{display:block;font-size:18px;font-style:italic;color:#fff}
+#bHeat{flex:none;font-size:9px;font-weight:900;line-height:1.05;text-align:center;color:#fff;border-radius:6px;padding:2px 5px;background:linear-gradient(180deg,#ff8a2a,#cc1420);box-shadow:0 0 0 1px #ffe0a0,0 0 9px #ff5a1a}
+#bHeat b{display:block;font-size:13px;font-style:italic}#bHeat:empty{display:none}
 #order .ol{flex:1;min-width:0;height:100%;display:flex;align-items:center;gap:5px;overflow:hidden;padding-left:3px;-webkit-mask-image:linear-gradient(90deg,#000 86%,transparent);mask-image:linear-gradient(90deg,#000 86%,transparent)}
+/* 番の側が光る（.tm には position や filter を付けない。駒の場所の計算と重なりの順がくずれる） */
+.tm{transition:background-color .2s,box-shadow .2s}
+#battle[data-turn=a] .tm.a{background-color:#1f6dff30;box-shadow:inset 0 0 0 1.5px #7fc0ff90,inset 0 0 30px #3f9cff80}
+#battle[data-turn=e] .tm.e{background-color:#ff1f3e2c;box-shadow:inset 0 0 0 1.5px #ff8a9a90,inset 0 0 30px #ff3a5680}
+#battle[data-turn=a] .hud.a .face,#battle[data-turn=e] .hud.e .face{box-shadow:0 0 0 1.5px #2c1606,0 0 0 3.5px var(--tl),0 0 18px 4px var(--sc)}
+#battle[data-turn=e] #cmd{background:linear-gradient(180deg,#6a2440 0,#341026 16px,#180a1c 62%,#0a0612)}
 .oi{position:relative;flex:none;width:calc(var(--ord) - 11px);height:calc(var(--ord) - 11px);border-radius:50%;padding:2px;overflow:hidden;transition:width .18s,height .18s,margin .18s,opacity .18s,padding .18s}
 .oi.sd-a{background:linear-gradient(180deg,#bfe6ff,#1f74ee)}.oi.sd-e{background:linear-gradient(180deg,#ffc8bc,#d81e3e)}
 .oi img{width:100%;height:100%;object-fit:cover;object-position:50% 14%;border-radius:50%;display:block}
@@ -563,12 +596,12 @@ header .coins{font-size:11px;white-space:nowrap;overflow:hidden;text-overflow:el
 .oi.gone{width:0;padding:0;margin-right:-5px;opacity:0}
 
 /* まん中の合計ダメージ */
-#total{position:absolute;left:0;right:0;top:50%;z-index:9;height:0;display:flex;align-items:center;justify-content:center;pointer-events:none;opacity:0;transition:opacity .2s}
+#total{position:absolute;left:calc(var(--ord)*3.5);right:0;top:50%;z-index:9;height:0;display:flex;align-items:center;justify-content:center;pointer-events:none;opacity:0;transition:opacity .2s}
 #total.on{opacity:1;transition:none}
-#total .tt{display:flex;align-items:baseline;gap:9px;padding:3px 46px;transform:skewX(-10deg);background:linear-gradient(90deg,transparent,#120308e8 18%,#120308e8 82%,transparent);box-shadow:0 -1.5px 0 #ffd25a90,0 1.5px 0 #ffd25a90}
-#total em{font-size:14px;font-weight:900;color:#ffe6a0;text-shadow:0 1px 2px #000;white-space:nowrap}
-#total em.cb{color:#ff9a4a;font-size:17px}
-#total b{font-size:33px;line-height:1.1;font-weight:900;color:#fff;text-shadow:0 0 12px #ff5a1a,0 2px 0 #7a1206;font-variant-numeric:tabular-nums}
+#total .tt{display:flex;align-items:baseline;gap:7px;padding:3px 30px;transform:skewX(-10deg);background:linear-gradient(90deg,transparent,#120308e8 18%,#120308e8 82%,transparent);box-shadow:0 -1.5px 0 #ffd25a90,0 1.5px 0 #ffd25a90}
+#total em{font-size:calc(14px*var(--k,1));font-weight:900;color:#ffe6a0;text-shadow:0 1px 2px #000;white-space:nowrap}
+#total em.cb{color:#ff9a4a;font-size:calc(17px*var(--k,1))}
+#total b{font-size:calc(var(--ord)*.9*var(--k,1));line-height:1.1;font-weight:900;color:#fff;text-shadow:0 0 12px #ff5a1a,0 2px 0 #7a1206;font-variant-numeric:tabular-nums}
 #total.pop .tt{animation:tpop .2s cubic-bezier(.2,1.8,.4,1)}
 @keyframes tpop{from{transform:skewX(-10deg) scale(1.28)}}
 
@@ -720,6 +753,10 @@ header .coins{font-size:11px;white-space:nowrap;overflow:hidden;text-overflow:el
 #bnr.win::before{content:'';position:absolute;left:50%;top:50%;width:500px;height:500px;margin:-250px;background:repeating-conic-gradient(from 0deg,#ffe08a66 0 5deg,transparent 5deg 15deg);-webkit-mask-image:radial-gradient(circle,#000,transparent 66%);mask-image:radial-gradient(circle,#000,transparent 66%);animation:srot3 14s linear infinite}
 #bnr.win b{font-size:min(15.6vw,72px);color:#fff3b8;text-shadow:0 0 18px #ffb000,0 0 44px #ff7a00,3px 5px 0 #9a4600}
 #bnr.fin b{font-size:min(17vw,78px);color:#fff;text-shadow:0 0 18px #ff3a1a,0 0 50px #ff3a1a,4px 5px 0 #7a0a14}
+#bnr small{display:block;margin-top:7px;font-size:13.5px;font-weight:800;color:#dbe6ff;text-shadow:0 1px 3px #000}
+#bnr.tf b{font-size:min(9.6vw,42px)}#bnr.ta b{text-shadow:0 0 14px #3a9aff,0 0 34px #3a9aff,3px 4px 0 #14389a}#bnr.te b{text-shadow:0 0 14px #ff3a4a,0 0 34px #ff3a4a,3px 4px 0 #7a0a1c}
+#bnr.tf .bx{perspective:420px}#bnr .dsc{display:block;--d:66px;margin:0 auto 9px;transition:none}#bnr.ta .dsc{animation:dcA .85s cubic-bezier(.2,.7,.3,1) both}#bnr.te .dsc{animation:dcE .85s cubic-bezier(.2,.7,.3,1) both}
+@keyframes dcA{from{transform:rotateY(-1080deg) scale(.3)}to{transform:none}}@keyframes dcE{from{transform:rotateY(-900deg) scale(.3)}to{transform:rotateY(180deg)}}
 #bnr.lose{background:#04060fd0}#bnr.lose b{font-size:min(12vw,54px);color:#c4c8dc;text-shadow:0 0 14px #5a5a8a,3px 4px 0 #1a1c2c}
 @keyframes bnrI{from{transform:scaleY(0)}}
 /* 勝ったときの MVP */
@@ -1225,7 +1262,7 @@ nav button.dot b{position:relative}nav button.dot b::after{content:'';position:a
   </div>
   <button class="btn scanbtn" id="bCam"><span class="ic">◉</span> 封印をスキャン</button>
   <div class="bingo" id="bingo"></div>
-  <button class="newsb" id="news" hidden><em>NEW</em><span><b>新しい遊びが3つ増えました</b>二重封印・モブの融合・総コスト</span><i>›</i></button>
+  <button class="newsb" id="news" hidden><em>NEW</em><span><b>バトルが新しくなりました</b>かならず交互・対戦にも AUTO</span><i>›</i></button>
   <div class="rfoot"><div class="rc0">今回<b><span id="rN">0</span>体</b>結晶<b id="rC">＋0</b></div><button class="btn sub" id="bEndRush">おわる</button></div>
   <button class="btn sub" id="bPhoto">📷 撮影して解放（読み取りにくいとき）</button>
   <input type="file" id="fPhoto" accept="image/*" capture="environment" hidden>
@@ -1270,8 +1307,9 @@ nav button.dot b{position:relative}nav button.dot b::after{content:'';position:a
   </div>
   <div class="box">
     <div class="bxh"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 9.500a2.500 2.500 0 1 1 0 5 2.500 2.500 0 0 1 0-5z"/><g fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round"><path d="M7.600 16.400a6.200 6.200 0 0 1 0-8.800M16.400 7.600a6.200 6.200 0 0 1 0 8.800M4.600 19.400a10.500 10.500 0 0 1 0-14.800M19.400 4.600a10.500 10.500 0 0 1 0 14.800"/></g></svg>近くの人と通信対戦</div>
-    <div class="muted">片方が部屋を作ってQRを出し、もう片方が読み取ると、2人の画面に同じバトルが始まります。行動は自分で選ぶ手動バトル（1手30秒）。</div>
+    <div class="muted">片方が部屋を作ってQRを出し、もう片方が読み取ると、2人の画面に同じバトルが始まります。行動は自分で選びます（1手30秒）。AUTO にもできます。</div>
     <input class="code" id="pName" maxlength="12" placeholder="プレイヤー名（第一発見者にも表示）" style="font-size:16px;letter-spacing:.05em;margin-top:6px">
+    <label class="eqr"><input type="checkbox" id="eqLv"><i></i><span><b>レベルをそろえる</b>部屋を作る人が選びます。全員が、2人の中でいちばん高いレベルになるので、はじめたばかりの人とも、いい勝負になります</span></label>
     <div class="row2" style="margin-top:8px"><button class="btn" id="bRoom">対戦部屋をつくる</button><button class="btn red" id="bReadQR">相手のQRを読む</button></div>
     <div style="margin-top:6px;display:flex;gap:6px;align-items:stretch"><input class="code" id="iRoom" maxlength="6" placeholder="部屋番号で入る" autocapitalize="characters" style="font-size:16px;flex:1;letter-spacing:.2em"><button class="btn sub" id="bRoomIn" style="flex:0 0 72px;margin:0">入る</button></div>
     <div style="margin-top:8px;text-align:right"><a href="javascript:void 0" id="bMyQR" style="color:var(--sub);font-size:12px">通信なしで戦う（パーティーQR）</a></div>
@@ -1322,7 +1360,7 @@ nav button.dot b{position:relative}nav button.dot b::after{content:'';position:a
   <div id="board">
     <div class="hud e" id="hudE"></div>
     <div class="tm e"><div class="side" id="enemySide"></div></div>
-    <div id="order"><div class="tn">TURN<b id="bTurn">1</b></div><div class="ol" id="ordL"></div></div>
+    <div id="order"><div class="twp"><span class="dsc"><i class="da"></i><i class="de"></i></span><b id="twT"></b></div><div class="ol" id="ordL"></div><div id="bHeat"></div><div class="tn">TURN<b id="bTurn">1</b></div></div>
     <div class="tm a"><div class="side" id="allySide"></div></div>
     <div class="hud a" id="hudA"></div>
     <div id="dimmer"></div>
@@ -3645,7 +3683,7 @@ var qrcode = function() {
 <script>
 /*__DATA__*/
 window.SPECIAL=[{"id":"my_01","kind":"myth","type":"blaze","name":"煌陽神ソルヴァレオ","gender":"男","motif":"朝が来るのは、彼が毎日ちゃんと起きるから。"},{"id":"my_02","kind":"myth","type":"aqua","name":"蒼海神マリネレイア","gender":"女","motif":"海の水がしょっぱいのは、昔いちど大泣きしたせいらしい。"},{"id":"my_03","kind":"myth","type":"volt","name":"雷皇神ゼルトニス","gender":"男（獣人）","motif":"くしゃみをすると、どこかの町が停電する。"},{"id":"my_04","kind":"myth","type":"gale","name":"天翔神アウラシエル","gender":"中性的","motif":"空が青いのは、この神のお気に入りの色だから。"},{"id":"my_05","kind":"myth","type":"terra","name":"創地神ガルドマグナ","gender":"竜","motif":"寝返りをうつたびに、山がひとつ増える。"},{"id":"my_06","kind":"myth","type":"lumina","name":"創世神ルクセレーネ","gender":"女","motif":"世界をつくった日のことを「昨日みたいに覚えている」と言う。"},{"id":"my_07","kind":"myth","type":"noctis","name":"終焉神ノクスヴェイル","gender":"男","motif":"だれよりも静かで、だれよりも約束を守る神。"},{"id":"my_08","kind":"myth","type":"mecha","name":"機巧神ギガントレクス","gender":"機械","motif":"この世のすべての機械の、ひいひいおじいさん。"},{"id":"my_09","kind":"myth","type":"aqua","name":"月鏡神セレナリス","gender":"女","motif":"満月の夜だけ、少しおしゃべりになる。"},{"id":"my_10","kind":"myth","type":"gale","name":"花嵐神ハルミヤビ","gender":"女","motif":"通りすぎたあとは、真冬でも花が咲く。"},{"id":"my_11","kind":"myth","type":"terra","name":"世界樹神ユグドリエル","gender":"神獣","motif":"角になる実を食べると、百年分の夢を見る。"},{"id":"my_12","kind":"myth","type":"mecha","name":"時計神クロノメイア","gender":"女","motif":"待ち合わせには、かならず一秒早く着いている。"},{"id":"fu_blaze_blaze","kind":"fusion","type":"blaze","sub":"blaze","word":"業火","name":"業火の獅子王","gender":"モンスター","motif":"火に火をくべたら、王さまになった。"},{"id":"fu_blaze_aqua","kind":"fusion","type":"blaze","sub":"aqua","word":"蒸気","name":"蒸気の竜","gender":"モンスター","motif":"怒ると頭から湯気が出る。うれしくても出る。"},{"id":"fu_blaze_volt","kind":"fusion","type":"blaze","sub":"volt","word":"爆雷","name":"爆雷の猛虎","gender":"モンスター","motif":"足あとが、ぜんぶ小さく爆発する。"},{"id":"fu_blaze_gale","kind":"fusion","type":"gale","sub":"blaze","word":"熱風","name":"熱風の魔神","gender":"男","motif":"ドライヤーの千倍くらい熱い風を、ため息で出す。"},{"id":"fu_blaze_terra","kind":"fusion","type":"terra","sub":"blaze","word":"溶岩","name":"溶岩の巨人","gender":"モンスター","motif":"手をつなぐのが夢だけど、まだだれも応じてくれない。"},{"id":"fu_blaze_lumina","kind":"fusion","type":"lumina","sub":"blaze","word":"太陽","name":"太陽の鳳凰","gender":"モンスター","motif":"この鳥が飛んだ日は、洗濯物が五分でかわく。"},{"id":"fu_blaze_noctis","kind":"fusion","type":"noctis","sub":"blaze","word":"黒炎","name":"黒炎の魔狼","gender":"モンスター","motif":"夜より黒い火を吐くので、明かりのかわりにはならない。"},{"id":"fu_blaze_mecha","kind":"fusion","type":"blaze","sub":"mecha","word":"溶鉄","name":"溶鉄の鍛冶王","gender":"男","motif":"曲がったことがきらい。鉄を曲げるのは大好き。"},{"id":"fu_aqua_aqua","kind":"fusion","type":"aqua","sub":"aqua","word":"深海","name":"深海の王鯨","gender":"モンスター","motif":"あくびひとつで、潮の満ち引きが変わる。"},{"id":"fu_aqua_volt","kind":"fusion","type":"aqua","sub":"volt","word":"雷雨","name":"雷雨の海竜","gender":"モンスター","motif":"傘をさしていると、わざと横から降らせてくる。"},{"id":"fu_aqua_gale","kind":"fusion","type":"gale","sub":"aqua","word":"吹雪","name":"吹雪の狐姫","gender":"女","motif":"こたつに入ると、少しとける。"},{"id":"fu_aqua_terra","kind":"fusion","type":"terra","sub":"aqua","word":"密林","name":"密林の大蛇","gender":"モンスター","motif":"背中の花に水をやるのが日課。"},{"id":"fu_aqua_lumina","kind":"fusion","type":"lumina","sub":"aqua","word":"虹","name":"虹の一角獣","gender":"モンスター","motif":"雨上がりにしか現れないので、天気予報にくわしい。"},{"id":"fu_aqua_noctis","kind":"fusion","type":"aqua","sub":"noctis","word":"幻霧","name":"幻霧の亡霊船長","gender":"男","motif":"船はとっくに沈んだのに、まだ出航の合図をしている。"},{"id":"fu_aqua_mecha","kind":"fusion","type":"aqua","sub":"mecha","word":"潜水艦","name":"潜水艦の大鮫","gender":"モンスター","motif":"サメなのに、息つぎの代わりに給油をする。"},{"id":"fu_volt_volt","kind":"fusion","type":"volt","sub":"volt","word":"雷神","name":"雷神の鬼将","gender":"男","motif":"へそを出して寝る子のところへ、注意しに来る。"},{"id":"fu_volt_gale","kind":"fusion","type":"volt","sub":"gale","word":"台風","name":"台風の大鷲","gender":"モンスター","motif":"目の中だけは、いつもとても静か。"},{"id":"fu_volt_terra","kind":"fusion","type":"volt","sub":"terra","word":"磁石","name":"磁石の番人","gender":"モンスター","motif":"鍵をなくしたら、とりあえず聞いてみるとよい。"},{"id":"fu_volt_lumina","kind":"fusion","type":"lumina","sub":"volt","word":"オーロラ","name":"オーロラの大鹿","gender":"モンスター","motif":"角にかかった光は、触るとほんのり暖かい。"},{"id":"fu_volt_noctis","kind":"fusion","type":"volt","sub":"noctis","word":"黒雷","name":"黒雷の忍","gender":"男","motif":"音より先に来て、音が着くころにはもういない。"},{"id":"fu_volt_mecha","kind":"fusion","type":"mecha","sub":"volt","word":"電脳","name":"電脳の守護者","gender":"女性型","motif":"パスワードは百万個覚えている。自分の誕生日は忘れた。"},{"id":"fu_gale_gale","kind":"fusion","type":"gale","sub":"gale","word":"竜巻","name":"竜巻の武人","gender":"男","motif":"本気で回ると、自分でも止まれない。"},{"id":"fu_gale_terra","kind":"fusion","type":"terra","sub":"gale","word":"砂嵐","name":"砂嵐の獣王","gender":"モンスター","motif":"宝のありかを知っているが、砂に埋もれて自分でも思い出せない。"},{"id":"fu_gale_lumina","kind":"fusion","type":"gale","sub":"lumina","word":"天空","name":"天空の翼騎士","gender":"女","motif":"雲の上で昼寝をするので、日焼け止めが手放せない。"},{"id":"fu_gale_noctis","kind":"fusion","type":"noctis","sub":"gale","word":"夜嵐","name":"夜嵐の魔女","gender":"女","motif":"窓をたたく音がしたら、たぶんお茶に誘われている。"},{"id":"fu_gale_mecha","kind":"fusion","type":"gale","sub":"mecha","word":"飛空艇","name":"飛空艇の操縦士","gender":"少年","motif":"高い所は平気。でも、はしごは苦手。"},{"id":"fu_terra_terra","kind":"fusion","type":"terra","sub":"terra","word":"巨山","name":"巨山の大亀","gender":"モンスター","motif":"背中の山に登った人が、まだ一人も下りてこない。居心地がよいらしい。"},{"id":"fu_terra_lumina","kind":"fusion","type":"lumina","sub":"terra","word":"宝石","name":"宝石の竜姫","gender":"女","motif":"ほめると、しっぽの宝石がひとつ増える。"},{"id":"fu_terra_noctis","kind":"fusion","type":"terra","sub":"noctis","word":"化石","name":"化石の恐竜王","gender":"モンスター","motif":"一億年ぶりに起きたら、朝ごはんがなくなっていた。"},{"id":"fu_terra_mecha","kind":"fusion","type":"mecha","sub":"terra","word":"要塞","name":"要塞の将軍","gender":"男","motif":"「守りは最大の守り」が口ぐせ。"},{"id":"fu_lumina_lumina","kind":"fusion","type":"lumina","sub":"lumina","word":"銀河","name":"銀河の歌姫","gender":"女","role":"buff","motif":"声が星に届くまで、あと四百年かかる。"},{"id":"fu_lumina_noctis","kind":"fusion","type":"noctis","sub":"lumina","word":"日食","name":"日食の竜","gender":"モンスター","motif":"昼を食べて、夜を吐く。"},{"id":"fu_lumina_mecha","kind":"fusion","type":"mecha","sub":"lumina","word":"聖剣","name":"聖剣の守護騎士","gender":"男","motif":"剣がまぶしすぎて、自分ではまだちゃんと見たことがない。"},{"id":"fu_noctis_noctis","kind":"fusion","type":"noctis","sub":"noctis","word":"虚無","name":"虚無の魔王","gender":"モンスター","motif":"何もないところに座っている。何もないのに、偉そう。"},{"id":"fu_noctis_mecha","kind":"fusion","type":"mecha","sub":"noctis","word":"魔剣","name":"魔剣の剣鬼","gender":"男","motif":"剣に「どっちが主人だ」と、毎朝聞かれる。"},{"id":"fu_mecha_mecha","kind":"fusion","type":"mecha","sub":"mecha","word":"鋼鉄","name":"鋼鉄の巨兵","gender":"機械","motif":"さびが天敵。梅雨のあいだは、ずっと機嫌が悪い。"}];
-window.VER='ede6833f1f';
+window.VER='e8e5cb0a52';
 window.VO=["awaken", "boss", "catch", "combo", "crit", "fight", "first", "ko", "leader", "levelup", "lose", "newchar", "one", "ready", "skill", "sr", "ssr", "start", "three", "title", "two", "ult", "unseal", "ur", "vs", "weak", "win", "yourturn"];window.BGM_LOOPS={"battle": {"a": 21.16, "b": 93.34531}, "boss": {"a": 19.09, "b": 86.99624}, "home": {"a": 27.65, "b": 91.77218}, "win": {"a": 18.66, "b": 46.12315}};
 // ===================================================================
 // サウンド：効果音（WebAudioでその場で合成）、ボイス（Geminiで生成した ui/vo/*.mp3）、音楽（Geminiで作った ui/bgm/*.mp3）
@@ -3732,6 +3770,7 @@ const SFX={
   combo(n){ arp([79+n*2,86+n*2],.06,{d:.3,v:.11,o:{type:'square',lp:3500}}) },
   ult(){ tone({f:40,f2:25,type:'sine',d:1.6,v:.6}); noise({type:'lowpass',f:4000,f2:200,d:1.6,v:.5,rev:1}); arp([60,67,72,79,84,91],.06,{d:1.2,v:.1,o:{type:'sawtooth',lp:2500}}) },
   turn(){ tone({f:1046,type:'sine',d:.12,v:.07}); tone({f:1568,type:'sine',t:.08,d:.18,v:.06}) },
+  turn2(){ tone({f:392,type:'sine',d:.12,v:.06}); tone({f:262,type:'sine',t:.08,d:.18,v:.06}) },
   count(){ tone({f:880,type:'square',d:.12,v:.09,lp:3000}) },
   go(){ tone({f:1760,type:'square',d:.4,v:.1,lp:4000}); noise({type:'highpass',f:3000,d:.5,v:.2,rev:1}); tone({f:55,f2:35,type:'sine',d:.6,v:.5}) },
   slam(){ tone({f:70,f2:30,type:'sine',d:.7,v:.6}); noise({type:'lowpass',f:2500,f2:200,d:.6,v:.45,rev:1}) },
@@ -4542,7 +4581,7 @@ function skillsOf(c){
 const PAS={
   atkUp:{n:'剛力',d:'攻撃+15%'}, defUp:{n:'堅牢',d:'防御+20%'}, hpUp:{n:'頑健',d:'最大HP+15%'}, spdUp:{n:'俊足',d:'速さ+15%'},
   crit:{n:'鷹の目',d:'会心率+12%'}, regen:{n:'再生',d:'毎ターンの終わりに最大HPの5%回復'}, thorns:{n:'棘の鎧',d:'攻撃を受けると25%の確率で反撃'},
-  first:{n:'先駆け',d:'1ターン目は必ず先に動く'}, guts:{n:'根性',d:'1戦に1回、倒れるダメージを受けてもHP1で耐える'},
+  first:{n:'先駆け',d:'1ターン目は、味方の中で最初に動く。先攻もとりやすい'}, guts:{n:'根性',d:'1戦に1回、倒れるダメージを受けてもHP1で耐える'},
   affin:{n:'弱点看破',d:'有利属性へのダメージ+20%'}, last:{n:'背水の陣',d:'HP30%以下で攻撃+40%'}, pierce:{n:'陣破り',d:'敵の陣形による守りを半分無視'}};
 const PASPOOL={blaze:['atkUp','last','crit','affin','first'],aqua:['regen','hpUp','defUp','affin'],volt:['spdUp','first','crit','pierce'],gale:['spdUp','first','pierce','affin'],
   terra:['defUp','hpUp','thorns','guts'],lumina:['regen','hpUp','guts','defUp'],noctis:['crit','last','pierce','affin'],mecha:['defUp','atkUp','thorns','pierce']};
@@ -4712,12 +4751,13 @@ async function startBattle(enemies, mode, etl, vsName, opt={}){
     party=S.party.map(code=>S.chars.find(c=>c.code===code)).filter(Boolean);
   }
   if(!party.length){toast('編成でパーティーを組んでください');go('party');return}
-  // はじめは手動。AUTO を押した人は、次からも AUTO で始まる
-  B={mode, allies:party.map((c,i)=>mkUnit(c,'a',i,mtl)), enemies:enemies.map((c,i)=>mkUnit(c,'e',i,etl!=null?etl:(mode==='tower'?Math.floor(S.floor*.8):(S.tlv||0)))), turn:0, queue:[], busy:false, auto:S.auto===true};
-  if(opt.pvp){ B.pvp=opt.pvp; B.auto=false; B.rng=rng(opt.pvp.seed>>>0); B.seq=1; B.inbox={}; }
+  // はじめは手動。AUTO を押した人は、次からも AUTO で始まる（塔と対戦は、べつべつに覚える）
+  B={mode, allies:party.map((c,i)=>mkUnit(c,'a',i,mtl)), enemies:enemies.map((c,i)=>mkUnit(c,'e',i,etl!=null?etl:(mode==='tower'?Math.floor(S.floor*.8):(S.tlv||0)))), turn:0, side:null, first:null, busy:false, auto:S.auto===true};
+  if(opt.pvp){ B.pvp=opt.pvp; B.auto=S.pauto===true; B.rng=rng(opt.pvp.seed>>>0); B.seq=1; B.inbox={}; }
   const boss=mode==='tower'&&S.floor%5===0;
+  if(mode==='tower'){ const k=.82*Math.pow(B.enemies.length/9,.9); B.enemies.forEach(u=>u.atk*=k) }   // 交互に動くので、人数の少ない階の敵は1体が何度も動く。その分、攻撃を弱めてつり合いをとる
   B.foe=mode==='tower'?`バーコードタワー ${S.floor}F`:vsName||'バーコード対決';
-  $('#log').innerHTML=''; $('#battle').classList.add('on'); $('#battle').classList.remove('pinch'); $('#bsheet').className=''; $('#ordL').innerHTML=''; $('#bTurn').textContent=1;
+  $('#log').innerHTML=''; $('#battle').classList.add('on'); $('#battle').classList.remove('pinch'); $('#bsheet').className=''; $('#ordL').innerHTML=''; $('#bTurn').textContent=1; $('#bHeat').innerHTML=''; setTurn(null);
   drawSides(); hideCmd(); focusOn(null); totReset();
   bgm(boss||opt.pvp?'boss':'battle');
   if(opt.pvp) await vsIntro(B.allies[0].c, opt.pvp.me, B.enemies[0].c, opt.pvp.opp);
@@ -4757,7 +4797,7 @@ const imgN=c=>imgTag(c).replace(' loading="lazy"','');
 const unm=u=>u.name.replace('【ボス】',''), snm=u=>u.c.base||unm(u);   // snm：二つ名なしの短い名前
 function fighterHTML(u){
   const id=u.side+u.i;
-  return `<div class="fighter sd-${u.side} ${u.i===0?'leader':''} ${u.c.boss?'boss':''}" id="f-${id}" data-u="${id}"><div class="pic ${rcls(u.c)}">${imgN(u.c)}<div class="fx" id="fx-${id}"></div><div class="stat-ef" id="ef-${id}"></div></div>
+  return `<div class="fighter sd-${u.side} ${u.i===0?'leader':''} ${u.side==='a'&&rowOf(u.i)===0?'fr':''} ${u.c.boss?'boss':''}" id="f-${id}" data-u="${id}"><div class="pic ${rcls(u.c)}">${imgN(u.c)}<div class="fx" id="fx-${id}"></div><div class="stat-ef" id="ef-${id}"></div></div>
    <div class="bar"><u id="lg-${id}"></u><i id="hp-${id}"></i><s id="bs-${id}"></s><q></q></div>${elg(u.el)}${u.c.kind==='fusion'?elg(u.el2).replace('elg ','elg e2 '):''}<div class="ctb" id="ct-${id}"></div>${u.i===0?`<div class="ldr">${ic(ICO.crown)}</div>`:''}</div>`;
 }
 function gridHTML(list,enemy){
@@ -4770,13 +4810,13 @@ function hudHTML(s){
   const nm=s==='a'?(B.pvp?B.pvp.me.name:S.pname||'マイチーム'):B.foe;
   return `<div class="face">${imgN(f.c)}</div><div class="hbd"><div class="hl"><b${s==='e'?' id="bTitle"':''}>${esc(nm)}</b><span id="hc-${s}"></span></div><div class="tbar" id="tb-${s}"><u></u><i></i></div></div>`
     +(s==='e'?`<button class="hbt" id="bMenu" aria-label="メニュー">${ic(ICO.menu).replace('<svg','<svg style="width:62%;margin:auto"')}</button>`
-    :`<button class="tg" id="bFast" aria-label="速さ"></button>`+(B.pvp?'<button class="tg" id="cO" disabled>おまかせ</button>':'<button class="tg" id="bAuto">AUTO</button>'));
+    :`<button class="tg" id="bFast" aria-label="速さ"></button>`+'<button class="tg" id="bAuto">AUTO</button>');
 }
 function drawSides(){
   $('#hudE').innerHTML=hudHTML('e'); $('#hudA').innerHTML=hudHTML('a');
   $('#enemySide').innerHTML=gridHTML(B.enemies,true); $('#allySide').innerHTML=gridHTML(B.allies,false);
   $('#pops').innerHTML=[...B.enemies,...B.allies].map(u=>`<div class="pw" id="pw-${u.side+u.i}"></div>`).join('');
-  $('#bMenu').onclick=()=>openSheet(); $('#bFast').onclick=toggleFast; if(!B.pvp) $('#bAuto').onclick=toggleAuto;
+  $('#bMenu').onclick=()=>openSheet(); $('#bFast').onclick=toggleFast; $('#bAuto').onclick=toggleAuto;
   buildPanel(); swLabels(); fitBoard(); hudUpd();
 }
 // 駒の大きさを、操作パネルまで必ず画面に収まるように決める
@@ -4840,6 +4880,7 @@ function totReset(){ TOT.n=TOT.d=TOT.c=0; clearTimeout(TOT.t); $('#total').class
 function totShow(){
   if(TOT.n<2&&!TOT.c) return; const el=$('#total');
   el.innerHTML=`<div class="tt">${TOT.c?`<em class="cb">${TOT.c}コンボ</em>`:''}${TOT.n>1?`<em>${TOT.n}ヒット</em><b>${TOT.d.toLocaleString()}</b>`:''}</div>`;
+  const o=$('#order'); el.style.right=o.offsetWidth-o.querySelector('.tn').offsetLeft+'px'; el.style.setProperty('--k',1); el.style.setProperty('--k',Math.max(.6,Math.min(1,(el.clientWidth+4)/(el.firstChild.offsetWidth-44))));   // 「TURN」の数字に重ならないように、長いときは小さくする
   el.className='on'; void el.offsetWidth; el.className='on pop'; clearTimeout(TOT.t); TOT.t=setTimeout(()=>el.className='',S.fast?700:1300);
 }
 
@@ -4959,13 +5000,13 @@ async function hit(u,t,mul,o={}){
   const aff=affinity(u.el,t.el), f=fel(t);
   if(trv(t,'wind')&&!o.pierce&&!o.noDodge&&RND()<trv(t,'wind')){ f?.animate([{transform:'none'},{transform:'translateX(18px) skewX(-8deg)',opacity:.35,offset:.35},{transform:'none'}],{duration:340}); popNum(t,'MISS','miss'); sfx('whoosh'); log(`${t.name} は風のように攻撃をかわした`); await wait(280); return 0 }
   let base=eff(u,'atk')*mul*(100/(100+eff(t,'def')*0.9))*2.2;
-  const crit=o.crit||RND()*100<u.crt+(u.crtB?u.crtB.v:0); if(crit) base*=trv(u,'dark');
+  const crit=o.crit||RND()*100<u.crt+(u.crtB?u.crtB.v:0)+fleet(u,t); if(crit) base*=trv(u,'dark');
   base*=trv(t,'earth');
   if(t.guard) base*=.5;
   if(!o.pierce){const rf=[1,.9,.8][rowOf(t.i)]; base*=u.pas&&u.pas.has('pierce')?1-(1-rf)*.5:rf}
   if(u.pas&&u.pas.has('affin')&&affinity(u.el,t.el)>1) base*=1.2;
   if(u.pas&&u.pas.has('last')&&u.hp/u.mhp<=.3) base*=1.4;
-  base*=aff*(.92+RND()*.16);
+  base*=aff*(.92+RND()*.16)*heat();
   let d=Math.max(1,Math.round(base)), ab=0;
   if(t.barrier>0){ab=Math.min(t.barrier,d);t.barrier-=ab;d-=ab}
   if(t.hp-d<=0&&t.pas&&t.pas.has('guts')&&!t.gutsUsed){t.gutsUsed=true;d=t.hp-1;log(`<b>${t.name} は根性で耐えた！</b>`);popTag(t,'根性！','ty lowr')}
@@ -5057,17 +5098,40 @@ function reach(u,s,t){
 }
 
 // ---------- ターン進行 ----------
-function nextRound(){
+// かならず交互：1体動いたら、相手の番。どちらの側も、速い順にまわる。残りの人数が少ない側は、同じ味方がまた動く（動ける回数は、いつも相手と同じ）。
+// 全員が1回は動いたら、そのターンは終わり。先攻は、1ターン目にチームの速さの平均で決めて、最後まで変えない
+const other=s=>s==='a'?'e':'a';
+// その側で次に動くキャラ（n：このターンに動いた回数。先を見通すときは写しを渡す）。null＝ターンの終わり
+function upNext(side,n=x=>x.n){
+  const l=alive([...B.allies,...B.enemies]); if(side===B.first&&l.every(x=>n(x)>0)) return null;
+  return l.filter(x=>x.side===side).sort((a,b)=>n(a)-n(b)||a.ord-b.ord)[0]||null;
+}
+// ヒートアップ：4ターン目から、1ターンごとに与えるダメージ +20%（交互だと長引くので、かならず決着がつくように）
+const HEAT0=4, heat=()=>1+.2*Math.max(0,B.turn-HEAT0+1);
+// 速さの差：相手より速いほど、会心が出やすい（+25%まで）
+const fleet=(u,t)=>Math.max(0,Math.min(25,60*(eff(u,'spd')/eff(t,'spd')-1)));
+async function nextRound(){
   if(checkEnd()) return;
   B.turn++;
-  for(const x of [...B.allies,...B.enemies]) x.comboUsed=false;
+  for(const x of [...B.allies,...B.enemies]){ x.comboUsed=false; x.n=0; x.ord=50+x.i }
   const all=alive(canon());
   const key=new Map(all.map(u=>[u,eff(u,'spd')*(B.turn===1&&u.pas&&u.pas.has('first')?5:1)*(0.9+RND()*0.2)]));
-  B.queue=all.sort((a,b)=>key.get(b)-key.get(a));
+  if(!B.first){ const h=all[0].side, m=s=>{ const q=all.filter(u=>u.side===s); return q.reduce((t,u)=>t+key.get(u),0)/q.length }; B.first=m(h)>=m(other(h))?h:other(h) }   // 同じ速さなら、部屋を作った側（2台で同じ答えになるように）
+  all.sort((a,b)=>key.get(b)-key.get(a)).forEach((u,i)=>u.ord=i); B.side=B.first;
   log(`<span class="tn">― ${B.turn}ターン目 ―</span>`);
   const tn=$('#bTurn'); tn.textContent=B.turn; tn.animate([{transform:'scale(2.2)'},{transform:'none'}],{duration:360,easing:'cubic-bezier(.2,1.6,.4,1)'});
+  $('#bHeat').innerHTML=heat()>1?`威力<b>×${heat().toFixed(1)}</b>`:'';
+  if(B.turn===1){ log(`先攻は${B.first==='a'?'あなた':'相手'}。1体ずつ、かわりばんこに動く`); if(!B.auto) await firstFx(); if(!B) return }
+  if(B.turn===HEAT0){ log('<b>ヒートアップ！ ここからは1ターンごとに、与えるダメージが20%ずつ増える</b>'); await banner('ヒートアップ！','bs',1050,()=>sfx('warn'),{sub:'1ターンごとに、与えるダメージが20%ずつ増えます'}) }
   nextActor();
 }
+// はじめに1回：どちらが先に動くかを、駒の表と裏で見せる
+function firstFx(){
+  const me=B.first==='a'; setTurn(B.first);
+  return banner(me?'あなたが先攻':'相手が先攻','tf '+(me?'ta':'te'),1250,()=>sfx(me?'turn':'turn2'),{top:'<span class="dsc"><i class="da"></i><i class="de"></i></span>',sub:'1体ずつ、かわりばんこに動きます'});
+}
+// だれの番かを、まん中の帯・光る側・パネルの色で見せる
+function setTurn(s){ const b=$('#battle'); if((b.dataset.turn||'')===(s||'')) return; if(s) b.dataset.turn=s; else delete b.dataset.turn; $('#twT').textContent=s?s==='a'?'あなたの番':'相手の番':'' }
 async function endOfRound(){
   focusOn(null); totReset();
   if(canon().some(x=>x.hp>0&&(x.poison||x.burn||x.bombs.some(b=>b.t<=1)||(x.hp<x.mhp&&(trv(x,'light')||x.pas.has('regen')))))) narMsg('ターンの終わり','毒・やけど・爆弾・回復の効果が出ます');
@@ -5091,25 +5155,31 @@ async function endOfRound(){
   focusOn(null); await wait(420);
 }
 // 動くキャラを決めて、駒と行動順の列に印を付ける
-function setActor(u){ document.querySelectorAll('.fighter.act').forEach(f=>f.classList.remove('act')); if(u) fel(u)?.classList.add('act'); drawOrder(u) }
+function setActor(u){ document.querySelectorAll('.fighter.act').forEach(f=>f.classList.remove('act')); if(u){ fel(u)?.classList.add('act'); setTurn(u.side) } drawOrder(u) }
+// これから動く順（このターンの終わりまで）。人数の少ない側は、同じ顔がまた出る
 function drawOrder(now){
-  const L=$('#ordL'), key=u=>u.side+u.i, list=[...(now?[now]:[]),...B.queue.filter(x=>x.hp>0)], keep=new Set(list.map(key));
+  const L=$('#ordL'), n=new Map([...B.allies,...B.enemies].map(x=>[x,x.n])), list=now?[[now,now.n]]:[];
+  for(let s=B.side;list.length<10;s=other(s)){ const u=upNext(s,x=>n.get(x)); if(!u) break; n.set(u,n.get(u)+1); list.push([u,n.get(u)]) }
+  const key=([u,k])=>u.side+u.i+'.'+B.turn+'.'+k, keep=new Set(list.map(key));
   const have=new Map([...L.children].filter(e=>!e.classList.contains('gone')).map(e=>[e.dataset.u,e]));
   have.forEach((e,k)=>{ if(!keep.has(k)){ e.classList.add('gone'); setTimeout(()=>e.remove(),240) } });
-  list.forEach(u=>{ let e=have.get(key(u)); if(!e){ e=document.createElement('div'); e.className='oi sd-'+u.side; e.dataset.u=key(u); e.innerHTML=imgN(u.c); L.appendChild(e) } e.classList.toggle('now',u===now) });
+  const live=e=>{ while(e&&e.classList.contains('gone')) e=e.nextElementSibling; return e }; let at=live(L.firstElementChild);
+  list.forEach((x,i)=>{ let e=have.get(key(x)); if(!e){ e=document.createElement('div'); e.className='oi sd-'+x[0].side; e.dataset.u=key(x); e.innerHTML=imgN(x[0].c) }
+    if(e===at) at=live(at.nextElementSibling); else L.insertBefore(e,at); e.classList.toggle('now',!!now&&!i) });   // だれかが倒れると、うしろの順番がつまる
 }
 async function nextActor(){
   if(checkEnd()) return;
-  let u; do{u=B.queue.shift()}while(u&&u.hp<=0);
+  const u=upNext(B.side);
   if(!u){ setActor(null); await endOfRound(); return nextRound(); }
+  u.n++; B.side=other(B.side);
   u.guard=false;
   setActor(u);
   if(u.cd>0) u.cd--; if(u.cd2>0) u.cd2--; upd(u);
   if(u.skipNext){ u.skipNext=false; hideCmd(); focusOn([u]); nar(u,'ひと休み','連携技を使ったので、この番は動けません'); popTag(u,'休み','tn2'); log(`${u.name} は連携の反動で一休み`); await wait(520); return nextActor() }
   if(u.ult&&!u.ultUsed&&u.stun<=0&&(u.hp/u.mhp<=.5||B.turn>=5)){ hideCmd(); totReset(); await doUlt(u); await wait(200); return nextActor() }
   if(u.stun>0){u.stun--;hideCmd();focusOn([u]);nar(u,'スタン','しびれて動けない！');popTag(u,'動けない','ty');log(`${u.name} は動けない！`);upd(u);await wait(560);return nextActor()}
-  if(B.pvp){
-    if(u.side==='a'){ yourTurn(); return showCmd(u) }
+  if(u.side==='e'&&!B.auto) sfx('turn2');
+  if(B.pvp&&u.side==='e'){
     hideCmd(); focusOn(null); nar(u,'<span class="dots">相手が選んでいます</span>',`スキル「${u.sk.skill.name}」${u.cd>0?`（あと${u.cd}ターン）`:'（使える）'}`); fel(u)?.classList.add('think');
     const d=await recvAct(); fel(u)?.classList.remove('think');
     if(!B) return;
@@ -5117,8 +5187,11 @@ async function nextActor(){
     if(d.u!==u.i) log('<span style="color:#ff8a8a">（同期のずれを検出）</span>');
     await perform(u,d.a,refUnit(d.t),d.p); return nextActor();
   }
-  if(u.side==='a' && !B.auto){ yourTurn(); showCmd(u) }
-  else { hideCmd(); focusOn([u]); await wait(B.allies.length+B.enemies.length>8?200:340); await aiAct(u); nextActor(); }
+  const mine=()=>u.side==='a'&&!B.auto; if(mine()){ yourTurn(); return showCmd(u) }
+  hideCmd(); focusOn([u]); await wait(!B.auto?460:B.allies.length+B.enemies.length>8?200:340);
+  if(checkEnd()) return; if(mine()){ yourTurn(); return showCmd(u) }                              // 待っているあいだに、やめた・手動にもどした
+  if(B.pvp){ const d=decide(u,Math.random)||{act:'guard',tgt:null}; return doAct(u,d.act,d.tgt,d.p) }   // 対戦の AUTO：自分の端末だけで決めて、相手に送る
+  await aiAct(u); nextActor();
 }
 
 // ---------- 操作パネル ----------
@@ -5128,7 +5201,7 @@ let CMD=null;   // 自分の番に選んでいるもの {u:動くキャラ, mode
 function buildPanel(){
   $('#cmd').innerHTML=`<div class="tmr" id="tmr"><i id="tmrBar"></i><span id="tmrTx"></span></div><div class="plate" id="plate"></div>
    <div class="cmdrow">${MB.map(([id,c,l])=>`<button class="mb mb-${c}" id="${id}"><i class="rg"></i><i class="cg"></i><i class="bd"></i><span class="lb">${l}</span></button>`).join('')}<button class="autolay" id="cAuto"><b>AUTO</b><span>タップで手動にもどす</span></button></div>`;
-  MB.forEach(([id])=>$('#'+id).onclick=()=>tapBtn(MODE[id])); $('#cAuto').onclick=toggleAuto; if(B.pvp) $('#cO').onclick=omakase;
+  MB.forEach(([id])=>$('#'+id).onclick=()=>tapBtn(MODE[id])); $('#cAuto').onclick=toggleAuto;
   setBtn('cG',{ok:1,ic:ICO.guard}); setBtn('cL',{ok:1,ic:ICO.link}); setBtn('cS2',{ok:1,ic:ICO.wake}); setBtn('cS',{ok:1,ic:ICO.star}); setBtn('cA',{ok:1,ic:ICO.atk});
   $('#cmd').classList.toggle('auto',!!B.auto); const L=B.allies[0]; nar(L,'バトル開始！',`リーダースキル「${L.sk.leader.name}」<br>${L.sk.leader.d}`);
 }
@@ -5144,10 +5217,10 @@ function narMsg(a,b){ plate('nar msg',`<div class="pt"><div class="p2">${a}</div
 const toWho=t=>`▶ ${t.side==='e'?'相手の':'味方の'} <b>${snm(t)}</b>`;
 function hideCmd(){
   CMD=null; clearMarks(); $('#cmd').classList.remove('my'); $('#tmr')?.classList.remove('on');
-  document.querySelectorAll('#cmd .mb').forEach(b=>b.classList.remove('sel','rdy')); const o=$('#cO'); if(o) o.disabled=true;
+  document.querySelectorAll('#cmd .mb').forEach(b=>b.classList.remove('sel','rdy'));
 }
-window.toggleAuto=()=>{ if(!B||B.pvp) return; B.auto=!B.auto; S.auto=B.auto; save(); swLabels(); $('#cmd').classList.toggle('auto',B.auto);
-  if(B.auto&&B.cur&&!B.busy){ const u=B.cur; B.cur=null; hideCmd(); B.busy=true; focusOn([u]); aiAct(u).then(()=>{ if(B){ B.busy=false; nextActor() } }) } };
+window.toggleAuto=()=>{ if(!B) return; B.auto=!B.auto; S[B.pvp?'pauto':'auto']=B.auto; save(); swLabels(); $('#cmd').classList.toggle('auto',B.auto);
+  if(B.auto&&B.cur&&!B.busy){ if(B.pvp) return omakase(); const u=B.cur; B.cur=null; hideCmd(); B.busy=true; focusOn([u]); aiAct(u).then(()=>{ if(B){ B.busy=false; nextActor() } }) } };
 const omakase=()=>{ if(!CMD||B.busy) return; const u=CMD.u, d=decide(u,Math.random)||{act:'guard',tgt:null}; doAct(u,d.act,d.tgt,d.p) };
 function chooseTarget(u,r=RND){
   const foes=foesOf(u); if(!foes.length) return null;
@@ -5176,7 +5249,7 @@ function aim(u,m){
 function guess(u,t,mul,pierce){
   let b=eff(u,'atk')*mul*(100/(100+eff(t,'def')*.9))*2.2*trv(t,'earth'); if(t.guard) b*=.5;
   if(!pierce){ const rf=[1,.9,.8][rowOf(t.i)]; b*=u.pas.has('pierce')?1-(1-rf)*.5:rf }
-  if(u.pas.has('affin')&&affinity(u.el,t.el)>1) b*=1.2; if(u.pas.has('last')&&u.hp/u.mhp<=.3) b*=1.4; return b*affinity(u.el,t.el);
+  if(u.pas.has('affin')&&affinity(u.el,t.el)>1) b*=1.2; if(u.pas.has('last')&&u.hp/u.mhp<=.3) b*=1.4; return b*affinity(u.el,t.el)*heat();
 }
 const SKMUL={strike:1.9,pierce:1.7,row:1.25,all:.85,drain:1.5,finisher:1.3,bomb:.4,poison:1,stun:1.2,armorBreak:.5}, LKMUL={twin:1.05,cross:.75,guardian:.85,renew:.85,seal:.9,hex:.9,flame:1,haste:.95};
 function foresee(u,m,t,pi){
@@ -5235,7 +5308,7 @@ function showCmd(u){
   setBtn('cS2',{ok:b.ok,ic:ICO.wake,cd:b.cd,ct:u.sk2?u.sk2.ct:1,glow:1,lb:b.lock?'Lv30':'覚醒'}); setBtn('cL',{ok:l.ok,ic:ICO.link});
   $('#cmd').classList.add('my'); refreshCmd();
   if(B.pvp){
-    $('#cO').disabled=false; $('#tmr').classList.add('on');
+    $('#tmr').classList.add('on');
     if(!B.tmr||B.tmr.u!==u){ clearInterval(B.tmr&&B.tmr.id); const t0=Date.now(), LIM=30000;
       B.tmr={u,id:setInterval(()=>{ if(!B||B.cur!==u){return}
         const left=LIM-(Date.now()-t0), b=$('#tmrBar'), tx=$('#tmrTx');
@@ -5290,7 +5363,7 @@ async function doLink(a,b,t){
   upd(b); await wait(160);
 }
 async function doAct(u,act,tgt,partner){
-  if(!B||B.busy) return; B.busy=true; B.cur=null; hideCmd(); sfx('ok');
+  if(!B||B.busy) return; B.busy=true; B.cur=null; hideCmd(); B.auto||sfx('ok');
   if(partner==null) partner=undefined;
   if(B.pvp){ clearInterval(B.tmr&&B.tmr.id); B.tmr=null; sendAct({u:u.i,a:act,t:unitRef(tgt),p:partner}) }
   await perform(u,act,tgt,partner); if(!B) return; B.busy=false; nextActor();
@@ -5580,13 +5653,16 @@ function myTeam(){
   const party=mine.map(c=>{const o=Object.assign({},c);delete o._sk;delete o._gr;delete o.from;delete o.src;delete o.o1;return o});
   return {mine, me:{v:NETV, name:(S.pname||'ブレイバー').slice(0,12), tlv:S.tlv||0, party}};
 }
-const NETV=2;   // 通信対戦の版。2：融合体・神話級が入った
-const oldNet=(me,op)=>me.party.some(isSpec)&&!(op&&op.v>=NETV);
-const oldNetMsg=()=>{ ROOM=null; roomModal('<div class="box">相手のゲームが、前の版のままです。<br>融合体や神話級を編成に入れているときは、相手に<b>ページを読み込み直してもらって</b>から、もう一度つないでください。</div><button class="btn sub" onclick="closeModal()">閉じる</button>') };
+const NETV=3;   // 通信対戦の版。2：融合体・神話級が入った　3：かならず交互に動く（順番の決まりが違うので、前の版とはつながない）
+const oldNet=op=>!(op&&op.v>=NETV);
+// レベルをそろえる対戦：両方の全員を、いちばん高いレベルに上げる（だれも下がらない）。2台とも、同じ中身から同じ計算をする
+function evenUp(...ts){ const L=Math.max(1,...ts.flatMap(t=>t.party.map(c=>c.lv||1))), T=Math.max(...ts.map(t=>t.tlv||0)); return ts.map(t=>Object.assign({},t,{tlv:T,party:t.party.map(c=>Object.assign({},c,{lv:L}))})) }
+const oldNetMsg=()=>{ ROOM=null; roomModal('<div class="box">相手のゲームが、前の版のままです。<br>相手に、ゲームを<b>いったん閉じて開き直してもらって</b>から、もう一度つないでください。</div><button class="btn sub" onclick="closeModal()">閉じる</button>') };
 function roomModal(html){ $('#modalIn').innerHTML=html; $('#modal').classList.add('on') }
 async function createRoom(){
   const {mine,me}=myTeam(); if(!mine.length){toast('先にパーティーを組んでください');return}
   roomModal(`<div class="box" style="text-align:center"><div class="dots">対戦部屋を作っています</div></div>`);
+  me.eq=S.eqoff?0:1;
   let r; try{ r=await api('/room',{host:me}) }catch(e){ roomModal(`<div class="box">部屋を作れませんでした（${esc(e.message)}）<br>電波の良いところでもう一度試してください。</div><button class="btn sub" onclick="closeModal()">閉じる</button>`); return }
   const room=ROOM={code:r.code, seed:r.seed, host:true, me, stop:false};
   const q=qrcode(0,'M'); q.addData('BBR|'+r.code); q.make();
@@ -5603,7 +5679,7 @@ async function createRoom(){
     await sleep(1200); if(room.stop) return;
     let g=null; try{ g=await api('/room/'+r.code) }catch(e){}
     if(g&&g.guest){
-      if(oldNet(me,g.guest)) return oldNetMsg();
+      if(oldNet(g.guest)) return oldNetMsg();
       $('#roomWait').textContent=`${g.guest.name} が入室！`;
       for(let k=0;k<5;k++){ try{ await api(`/room/${r.code}/act`,{seq:0,data:{go:1}}); break }catch(e){ await sleep(800) } }
       closeModal(); return startPvP(room,g.guest);
@@ -5617,7 +5693,7 @@ async function joinRoom(code){
   const {mine,me}=myTeam(); if(!mine.length){toast('先にパーティーを組んでください');go('party');return}
   go('battle');
   roomModal(`<div class="box" style="text-align:center"><div class="dots">部屋 ${code} に接続しています</div></div>`);
-  if(me.party.some(isSpec)){ let g=null; try{ g=await api('/room/'+code) }catch(e){} if(g&&g.host&&oldNet(me,g.host)) return oldNetMsg() }
+  { let g=null; try{ g=await api('/room/'+code) }catch(e){} if(g&&g.host&&oldNet(g.host)) return oldNetMsg() }
   let r; try{ r=await api(`/room/${code}/join`,{guest:me}) }catch(e){ roomModal(`<div class="box">入れませんでした：${esc(e.message)}</div><button class="btn sub" onclick="closeModal()">閉じる</button>`); return }
   const room=ROOM={code, seed:r.seed, host:false, me};
   const t0=Date.now();
@@ -5636,10 +5712,11 @@ function cleanFoe(o){
   c.lv=num(c.lv,1); c.hue=num(c.hue,0); const st=c.st||{}; c.st={}; for(const k of ['hp','atk','def','spd','crt']) c.st[k]=num(st[k],1); return c;
 }
 function startPvP(room,opp){
-  const es=(Array.isArray(opp.party)?opp.party:[]).slice(0,9).map(cleanFoe); opp={name:cleanName(opp.name)||'相手',tlv:Number(opp.tlv)||0,party:es};
+  const es=(Array.isArray(opp.party)?opp.party:[]).slice(0,9).map(cleanFoe), eq=(room.host?room.me:opp).eq; let me=room.me; opp={name:cleanName(opp.name)||'相手',tlv:Number(opp.tlv)||0,party:es};
   if(!es.length){toast('相手のパーティーが空でした');return}
   go('battle');
-  startBattle(es,'pvp',opp.tlv||0,opp.name||'相手',{pvp:{code:room.code,seed:room.seed,host:room.host,me:room.me,opp}});
+  if(eq) [me,opp]=evenUp(me,opp);
+  startBattle(opp.party,'pvp',opp.tlv||0,opp.name||'相手',{pvp:{code:room.code,seed:room.seed,host:room.host,me,opp,eq:eq?me.party[0].lv:0}});
 }
 // 行動の送受信（両方の端末が同じ順番で同じ行動を処理する）
 function unitRef(t){ if(!t||!B) return null; const mine=B.pvp.host?'H':'G'; return {r:t.side==='a'?mine:(mine==='H'?'G':'H'), i:t.i} }
@@ -5649,13 +5726,13 @@ async function sendAct(data){
   for(let k=0;k<8&&!pv.done;k++){ try{ await api(`/room/${pv.code}/act`,{seq,data}); return }catch(e){ await sleep(700+k*400) } }
 }
 async function recvAct(){
-  const pv=B.pvp, seq=B.seq, t0=Date.now();
+  const pv=B.pvp, seq=B.seq, t0=Date.now(); let k=0;
   while(B&&B.pvp===pv&&!pv.done){
     if(B.inbox[seq]){ const d=B.inbox[seq]; delete B.inbox[seq]; B.seq++; return d }
     try{ const a=await api(`/room/${pv.code}/acts?since=${seq}`,null,6000); for(const x of a.acts) if(x.seq>=seq&&B) B.inbox[x.seq]=x.data }catch(e){}
     if(B&&B.inbox[seq]) continue;
     if(Date.now()-t0>80000) return null;
-    await sleep(800);
+    await sleep(k++<4?400:800);   // 相手が AUTO ならすぐ届くので、はじめだけ細かく見に行く
   }
   return null;
 }
@@ -5667,7 +5744,7 @@ async function vsIntro(myL,me,opL,op){
   el.innerHTML=`<div class="vsbg"></div>
     <div class="vsp top" style="--c:${T(opL).col}"><div class="pic">${imgN(opL)}</div><div class="who"><small>CHALLENGER</small><b>${esc(op.name||'相手')}</b><span>チームLv ${op.tlv||0} ／ 戦力 ${pow(op)}</span>${ls(opL)}</div></div>
     <div class="vsp bot" style="--c:${T(myL).col}"><div class="pic">${imgN(myL)}</div><div class="who"><small>YOU</small><b>${esc(me.name)}</b><span>チームLv ${me.tlv||0} ／ 戦力 ${pow(me)}</span>${ls(myL)}</div></div>
-    <div class="vsx">VS</div><div class="vsc" id="vsc"></div>`;
+    <div class="vsx">VS</div>${B&&B.pvp&&B.pvp.eq?`<div class="vseq">レベルをそろえて対戦<b>全員 Lv ${B.pvp.eq}</b></div>`:''}<div class="vsc" id="vsc"></div>`;
   el.className='on'; if(navigator.vibrate) navigator.vibrate(40);
   const c=$('#vsc'); const say=async(t,cls,ms)=>{c.className='vsc';void c.offsetWidth;c.textContent=t;c.className='vsc go '+cls;await sleep(ms)};
   setTimeout(()=>{sfx('slam');voice('vs')},800);
@@ -5682,7 +5759,7 @@ async function vsIntro(myL,me,opL,op){
 // ===== 近くの人と対戦 =====
 (function(){
   const n=$('#pName'); n.value=S.pname||''; n.onchange=()=>setName(cleanName(n.value));
-  $('#bRoom').onclick=createRoom;
+  $('#bRoom').onclick=createRoom; $('#eqLv').checked=!S.eqoff; $('#eqLv').onchange=e=>{ S.eqoff=e.target.checked?0:1; save(); sfx('sel') };
   $('#bReadQR').onclick=()=>{ go('scan'); openCam(true) };
   $('#bRoomIn').onclick=()=>{const v=$('#iRoom').value;$('#iRoom').value='';joinRoom(v)};
   $('#bMyQR').onclick=()=>{
@@ -6248,9 +6325,9 @@ function shatter(u){
 // 自分の番
 function yourTurn(){ sfx('turn'); if(B&&!B.vTurn){ B.vTurn=1; voice('yourturn') } }
 // 画面中央の大きな文字（BATTLE START / FINISH / VICTORY など）。1文字ずつ飛び込んでくる
-function banner(txt,cls,ms,onShow){
+function banner(txt,cls,ms,onShow,o={}){
   return new Promise(res=>{ const el=$('#bnr'); if(!el||(B&&B.quit)) return res();
-    el.innerHTML=`<div class="bx"><b>${[...txt].map((c,i)=>`<span style="animation-delay:${i*32}ms">${c}</span>`).join('')}</b></div>`; el.className='on '+cls; onShow&&onShow();
+    el.innerHTML=`<div class="bx">${o.top||''}<b>${[...txt].map((c,i)=>`<span style="animation-delay:${i*32}ms">${c}</span>`).join('')}</b>${o.sub?`<small>${o.sub}</small>`:''}</div>`; el.className='on '+cls; onShow&&onShow();
     setTimeout(()=>{ el.className=''; el.innerHTML=''; res() },ms*(S.fast&&cls!=='win'&&cls!=='lose'?.6:1)) });
 }
 function confetti(){ const W=$('#battle').clientWidth, cols=['#ffd25a','#ff5ac8','#4fd8ff','#7dffb0','#ff8a3d','#b28cff'];
@@ -6274,21 +6351,22 @@ const HELP=[
   <li>左上（前衛の左）が<b>リーダー</b>。リーダースキルがチーム全体にかかります</li>
   <li>強いランクほど<b>コスト</b>が高く、全員の合計は<b>総コスト ${COSTMAX}</b> まで。だれに多く割りふるかが作戦です</li></ul>
   <div class="ctab">${RANKS.map(r=>`<span><b style="--rk:${RANKCOL[r]}">${rkName(r)}</b>${COST[r]}</span>`).join('')}</div>`},
- {t:'④ バトルの流れ',h:`<p><b>速い順</b>に1人ずつ行動します。順番は画面のまん中に並んでいます。自分の番が来たら、下のボタンで選びます。</p>
+ {t:'④ バトルの流れ',h:`<p>あなたと相手が、<b>1体ずつ、かわりばんこ</b>に動きます。まん中の帯が<b style="color:#7fc0ff">青</b>ならあなたの番、<b style="color:#ff8a9a">赤</b>なら相手の番。残りの人数が減っても、<b>動ける回数は相手と同じ</b>です。</p>
   <ul><li><b>攻撃</b>：はじめから選ばれています。<b>敵をタップするだけ</b>で攻撃。たおせそうな敵には印が出ます</li>
   <li><b>スキル</b>：まわりの輪がたまると使えます（数字は残りターン）。1回押すと中身が出て、<b>敵をタップ</b>か<b>もう一度押す</b>と発動。キャラごとに<b>発動条件</b>があります</li>
   <li><b>覚醒</b>：Lv30で使えるようになる2つ目のスキル</li>
   <li><b>連携</b>：<b>上下左右のとなりの味方</b>が緑に光ります。組む味方→攻撃する敵の順にタップすると、2人で<b>連携技</b>。<b>「★共鳴」</b>の味方と組むと威力1.5倍。組んだ味方は次の番を休みます</li>
   <li><b>防御</b>：次の自分の番まで、受けるダメージが半分</li>
   <li><b>コンボ</b>：となりの味方が、自動で追撃や応援をしてくれます</li>
-  <li><b>奥義</b>：Lv50で解放。HP50%以下か5ターン目に自動で発動</li></ul>
+  <li><b>速さ</b>：味方の中では速い順に動きます。チームの平均が高いほうが<b>先攻</b>。相手より速いほど、会心も出やすくなります</li>
+  <li><b>ヒートアップ</b>：4ターン目から、ダメージが1ターンごとに20%ずつ増えます</li></ul>
   <p>駒を<b>長押し</b>すると、その駒のスキルや効果が見られます。<b>AUTO</b>でおまかせ、<b>×2</b>で早送り。</p>`},
  {t:'⑤ 属性の相性',h:`<p>有利な相手には<b>1.5倍</b>、不利だと0.7倍。自分の番になると、敵の駒に<b>「有利」「不利」</b>と出ます。</p>
   <div class="hring">🔥炎 → 🌪風 → ⛰地 → ⚡雷 → 💧水 → 🔥炎</div>
   <p>✨光 と 🌑闇 はお互いに1.5倍。⚙鋼 は有利も不利もなし。</p>
   <p><b>属性ごとの特性</b>（自動で発動）</p><ul class="eltl">${Object.keys(ELTRAIT).map(k=>`<li>${EL[k]}<b>${ELNAME[k]}「${ELTRAIT[k].n}」</b>：${ELTRAIT[k].d}</li>`).join('')}</ul>
   <p class="muted">会心は1.6倍。バトルの駒は、左上が属性、右上の★が「スキルが使える」、王冠がリーダーの印です。</p>`},
- {t:'⑥ 育てる',h:`<ul><li>勝つと<b>経験値</b>。キャラはLv50まで上がり、<b>Lv10 特性／Lv20 スキル強化／Lv30 覚醒スキル／Lv40 特性／Lv50 奥義</b>が解放</li>
+ {t:'⑥ 育てる',h:`<ul><li>勝つと<b>経験値</b>。キャラはLv50まで上がり、<b>Lv10 特性／Lv20 スキル強化／Lv30 覚醒スキル／Lv40 特性／Lv50 奥義</b>が解放。奥義は、HP50%以下か5ターン目に自動で出ます</li>
   <li>たまった<b>封印の結晶</b> ${GEM} でも、レベルを上げられます。「ボックス」でキャラを選んでください</li>
   <li>勝つほど<b>チームLv</b>が上がり、パーティー全員が強くなります（HP・攻撃・防御アップ、会心、コンボ率、バリアなど）</li>
   <li><b>バーコードタワー</b>を1階ずつ登ろう。5階ごとにボス</li></ul>`},
@@ -6306,15 +6384,17 @@ const HELP=[
    <li>鎖を1本切るのに、結晶を ${CRY.chain} 使います（足りなくても切れます）</li></ul>
    <p class="muted">見つけた神話級は、「図鑑」の「神話」に並びます。電波がないときは、次にゲームを開いたときに調べます。</p>`},
  {t:'⑨ 友だちと対戦',h:`<p>バトル画面の<b>「近くの人と通信対戦」</b>：</p>
-  <ol><li>片方が<b>「対戦部屋をつくる」</b>→QRが出る</li><li>もう片方が<b>「相手のQRを読む」</b>（部屋番号の入力でもOK）</li><li>VS演出のあと、2人の画面で<b>同じバトル</b>が始まる。行動は自分で選ぶ（1手30秒）</li></ol>
+  <ol><li>片方が<b>「対戦部屋をつくる」</b>→QRが出る</li><li>もう片方が<b>「相手のQRを読む」</b>（部屋番号の入力でもOK）</li><li>VS演出のあと、2人の画面で<b>同じバトル</b>が始まる。行動は自分で選ぶ（1手30秒。<b>AUTO</b> にもできます）</li></ol>
+   <p><b>「レベルをそろえる」</b>が入っていると、全員が、2人の中でいちばん高いレベルになります。育てたぶんで勝負したいときは、部屋を作る人が切ってください。</p>
   <p class="muted">右上の 🔊 を押すたびに「全部あり → 音楽だけなし → 音なし」と変わります。？ でこの説明をいつでも見られます。</p>`},
 ];
-function newsLine(){ $('#news').hidden=!(S.chars.length&&S.seenHelp&&!S.news) }
-$('#news').onclick=()=>{ sfx('sel'); S.news=1; save(); newsLine(); roomModal(`<div class="box"><div style="font-size:19px;font-weight:900">新しい遊びが3つ増えました</div><div class="newsl">
-  <div><b>二重封印と神話級</b>商品のバーコードの、およそ300本に1本。UR より上のキャラが眠っています。前に読んだバーコードも、もう一度読むと分かります。</div>
-  <div><b>モブの融合</b>最後の数字を足すと10になるモブ2体が、1体の強いキャラになります。「ボックス」のいちばん上の「融合の炉」から。</div>
-  <div><b>総コスト</b>編成は、ランクごとの人数の代わりに、コストの合計が ${COSTMAX} までになりました。強いランクほど、コストが高くなります。</div></div></div>
-  <button class="btn red" onclick="closeModal()">わかった</button><button class="btn sub" onclick="showHelp(2)">遊び方でくわしく見る</button>`) };
+const NEWS=2;   // いまのお知らせの番号。中身を変えたら1つ増やす（見た人には、もう出さない）
+function newsLine(){ $('#news').hidden=!(S.chars.length&&S.seenHelp&&!(S.news>=NEWS)) }
+$('#news').onclick=()=>{ sfx('sel'); S.news=NEWS; save(); newsLine(); roomModal(`<div class="box"><div style="font-size:19px;font-weight:900">バトルが新しくなりました</div><div class="newsl">
+  <div><b>1体ずつ、かわりばんこ</b>あなたと相手が、かならず交互に動きます。まん中の帯が青ならあなたの番、赤なら相手の番です。残りの人数が減っても、動ける回数は同じです。</div>
+  <div><b>レベルをそろえる対戦</b>はじめたばかりの人とも、いい勝負になります。「バトル」の画面で、部屋を作る人が選べます。</div>
+  <div><b>対戦にも AUTO</b>バトル中に、右下の AUTO を押すと、おまかせで戦います。</div></div></div>
+  <button class="btn red" onclick="closeModal()">わかった</button><button class="btn sub" onclick="showHelp(3)">遊び方でくわしく見る</button>`) };
 function showHelp(i=0){
   i=Math.max(0,Math.min(HELP.length-1,i));
   $('#modalIn').innerHTML=`<div class="box help"><div class="hdots">${HELP.map((_,k)=>`<i class="${k===i?'on':''}" onclick="showHelp(${k})"></i>`).join('')}</div>
@@ -6351,7 +6431,7 @@ document.addEventListener('click',e=>{ if(e.target.closest('.btn,nav button,.hb'
       g.globalAlpha=a; g.fillStyle=q.c; g.shadowColor=q.c; g.shadowBlur=12*devicePixelRatio;
       g.beginPath(); g.arc(q.x*W,q.y*H,q.r*devicePixelRatio,0,7); g.fill(); }
     requestAnimationFrame(loop)})(0);
-  t.onclick=()=>{ sfx('start'); voiceSoon('title',120); voiceSoon('catch',2100); bgm('home'); setTimeout(()=>askName(()=>{ setTimeout(syncLedger,4000); sealIdle(3000); if(!S.seenHelp){ S.seenHelp=S.news=1; save(); showHelp(0) } }),900); const f=$('#flash'); f.classList.remove('go'); void f.offsetWidth; f.classList.add('go'); t.classList.add('out'); setTimeout(()=>{run=false;t.style.display='none'},700); };
+  t.onclick=()=>{ sfx('start'); voiceSoon('title',120); voiceSoon('catch',2100); bgm('home'); setTimeout(()=>askName(()=>{ setTimeout(syncLedger,4000); sealIdle(3000); if(!S.seenHelp){ S.seenHelp=1; S.news=NEWS; save(); showHelp(0) } }),900); const f=$('#flash'); f.classList.remove('go'); void f.offsetWidth; f.classList.add('go'); t.classList.add('out'); setTimeout(()=>{run=false;t.style.display='none'},700); };
 })();
 
 // ===== 新しい版のお知らせ =====
