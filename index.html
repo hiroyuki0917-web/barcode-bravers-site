@@ -112,7 +112,7 @@ input.code{width:100%;font-size:22px;letter-spacing:.15em;text-align:center;padd
 .camtools button{border:1px solid #fff6;background:#000a;color:#fff;border-radius:999px;padding:6px 10px;font-size:12px;font-family:inherit}
 .camtools button.on{background:#ffd25a;color:#000}
 /* 封印解放の演出 */
-#sfx{position:fixed;inset:0;z-index:95;display:none;background:radial-gradient(circle at 50% 46%,#0d1a3a,#02030a 70%);overflow:hidden;cursor:pointer}
+#sfx{position:fixed;inset:0;z-index:95;display:none;background:radial-gradient(circle at 50% 46%,#0d1a3a,#02030a 70%) #02030a;overflow:hidden;cursor:pointer}
 #sfx.on{display:block}
 #sfx canvas{position:absolute;inset:0;width:100%;height:100%;z-index:4;pointer-events:none}
 #sfx .dg{position:absolute;left:0;right:0;top:44%;transform:translateY(-50%);text-align:center;z-index:5;transition:all .6s}
@@ -798,6 +798,193 @@ nav button.on svg{filter:drop-shadow(0 0 6px #ffb42a)}
 .tpow .jd{font-size:11.5px;font-weight:900;padding:1px 9px;border-radius:8px;color:#04131a;background:#5affb0}.tpow .jd.ev{background:#ffd25a}.tpow .jd.hd{background:#ff5a4a;color:#fff}
 .tcard .btn{font-size:19px;padding:15px;letter-spacing:.12em}
 .bxh{display:flex;align-items:center;gap:7px;font-weight:800}.bxh svg{width:20px;height:20px;color:#ffd98a}
+/* ===================================================================
+   封印ラッシュ（カメラを開いたまま次々に読む）・今日のビンゴ・封印の結晶
+   =================================================================== */
+.cry{position:relative;display:inline-flex;align-items:center;gap:4px;flex:none;height:26px;padding:0 10px 0 7px;border-radius:999px;font-size:13px;font-weight:900;line-height:1;color:#e6fbff;font-variant-numeric:tabular-nums;background:linear-gradient(180deg,#14466c,#07192e);box-shadow:inset 0 0 0 1.3px #4fd8ffa0,0 0 10px #4fd8ff38}
+.gem{width:13px;height:13px;flex:none;display:inline-block;vertical-align:-2px;filter:drop-shadow(0 0 3px #4fd8ff)}
+.cry.up{animation:cryup .42s cubic-bezier(.2,1.8,.4,1)}
+@keyframes cryup{40%{transform:scale(1.22);box-shadow:inset 0 0 0 1.5px #fff,0 0 22px #4fd8ff}}
+.cryp{position:absolute;right:calc(100% + 8px);top:2px;z-index:3;font-size:20px;line-height:22px;font-weight:900;font-style:italic;color:#8ff0ff;white-space:nowrap;pointer-events:none;text-shadow:0 0 8px #0a6aff,0 2px 2px #000;animation:cryp 1.1s ease-out both}
+@keyframes cryp{0%{opacity:0;transform:translateX(-14px) scale(1.7)}18%{opacity:1;transform:none}72%{opacity:1;transform:none}100%{opacity:0;transform:translateX(16px) scale(.7)}}
+@media (max-width:400px){header h1{font-size:14px}.cry{padding:0 8px 0 6px;font-size:12px}}
+@media (max-width:350px){header .coins{display:none}}
+
+/* カメラを開く前は低めにして、今日のビンゴが見えるようにする */
+.scanner:not(.live){aspect-ratio:auto;height:min(66vw,256px)}
+@media (max-height:740px){.scanner:not(.live){height:28vh}}
+@media (max-height:600px){.scanner:not(.live){height:24vh}.scanner:not(.live) .emblem{width:24%}.scanner:not(.live) .tick{display:none}.scanner:not(.live) .hud.bot{bottom:12px}}
+
+/* 今日のビンゴ */
+.bingo{position:relative;margin:12px 0 10px;padding:9px 10px 10px;border-radius:14px;background:linear-gradient(180deg,#27357a,#131a40);box-shadow:inset 0 0 0 1.5px #5b6fd0,0 8px 20px #0007;--ch:clamp(38px,7vh,56px)}
+.bgh{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin:0 2px 7px;white-space:nowrap}
+.bgh b{font-size:16px;font-weight:900;color:#ffe08a;text-shadow:0 1px 2px #000}
+.bgh span{font-size:12px;color:#b6c3f5;overflow:hidden;text-overflow:ellipsis}
+.bgg{position:relative;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}
+.bgc{position:relative;height:var(--ch);border-radius:9px;overflow:hidden;display:grid;place-items:center;background:linear-gradient(180deg,#090e26,#0e1538);box-shadow:inset 0 0 0 1.5px #3f4e98}
+.bgc>b{font-size:calc(var(--ch)*.54);font-weight:900;line-height:1;color:#7485d2}
+.bgc.re{background:radial-gradient(circle at 50% 40%,#c0182f,#4a0614);animation:bgre .62s ease-in-out infinite alternate}
+.bgc.re>b{font-size:calc(var(--ch)*.64);color:#fff;text-shadow:0 0 12px #ff9aa8,0 2px 3px #000}
+@keyframes bgre{from{box-shadow:inset 0 0 0 2px #ff4a62,0 0 6px #ff2a4a}to{box-shadow:inset 0 0 0 2px #ffc0c8,0 0 18px 3px #ff2a4a}}
+.bgc.on{box-shadow:0 0 0 2px #ffd25a,0 2px 7px #0008;background:linear-gradient(180deg,#ffd25a,#b9792a)}
+.bgc.on img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 24%}
+.bgc.on>b{position:absolute;left:0;top:0;z-index:1;min-width:20px;text-align:center;font-size:13px;line-height:18px;padding:0 6px 0 5px;border-radius:0 0 8px 0;color:#3a1c00;background:linear-gradient(180deg,#fff3b8,#ffc23a)}
+.bgc.ln{z-index:1;box-shadow:0 0 0 2.5px #fff,0 0 13px 3px #ffc21a}
+.bgc.ln::after{content:'';position:absolute;inset:0;background:linear-gradient(115deg,transparent 35%,#ffffffa0 50%,transparent 65%);transform:translateX(-120%);animation:sweep 3s ease-in-out infinite}
+.bgc.pop{z-index:2;animation:bgpop .46s cubic-bezier(.2,1.5,.4,1)}
+@keyframes bgpop{0%{transform:perspective(400px) rotateY(88deg) scale(.7);filter:brightness(4)}55%{transform:perspective(400px) rotateY(0) scale(1.14);filter:brightness(1.7)}100%{transform:none;filter:none}}
+.bgc.bump{animation:bgbump .32s ease-out}
+@keyframes bgbump{40%{transform:scale(1.1);filter:brightness(1.6)}}
+.bgm{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;min-height:46px;margin-top:7px;text-align:center;font-size:13px;font-weight:700;line-height:1.35;color:#dfe7ff}
+.bgm .bgr{font-size:20px;line-height:1.2;font-style:italic;font-weight:900;letter-spacing:.04em;color:#ffb3c0;text-shadow:0 0 10px #ff2a4a,0 2px 0 #4a0614}
+.bgm .bgr.ok{color:#ffe9a0;text-shadow:0 0 12px #ffb000,0 2px 0 #7a3a00}
+.bgm em{font-style:normal;font-size:20px;line-height:1;font-weight:900;color:#ffd25a;padding:0 3px;text-shadow:0 0 8px #ff8a00}
+.bgm .mny em{font-size:16px;padding:0 1px}
+.bgm.new .bgr{animation:ttlin .45s cubic-bezier(.2,1.6,.4,1) both}
+.bgm.fig{flex-direction:row;gap:12px;text-align:left}
+/* 「最後の数字」がどこかを見せる小さなバーコード */
+.jan{position:relative;flex:none;width:118px;height:42px;border-radius:5px;background:#fff;box-shadow:0 2px 6px #0008}
+.jan::before{content:'';position:absolute;left:14px;right:8px;top:5px;height:21px;background:repeating-linear-gradient(90deg,#111 0 2px,transparent 2px 3px,#111 3px 4px,transparent 4px 7px,#111 7px 10px,transparent 10px 12px,#111 12px 13px,transparent 13px 15px)}
+.jan s{position:absolute;left:5px;bottom:2px;text-decoration:none;font:700 11px/13px ui-monospace,Menlo,Consolas,monospace;letter-spacing:.3px;color:#111;white-space:pre}
+.jan i{position:absolute;right:1px;bottom:-5px;width:23px;height:23px;border-radius:50%;box-shadow:inset 0 0 0 2.5px #ff2a4a;font:900 15px/23px ui-monospace,Menlo,Consolas,monospace;text-align:center;color:#e0102c;background:#fff}
+/* 列がそろったとき */
+.bgbeam{position:absolute;z-index:3;height:8px;border-radius:4px;transform-origin:0 50%;pointer-events:none;background:linear-gradient(90deg,#fff0,#fff 12%,#ffe65a 50%,#fff 88%,#fff0);box-shadow:0 0 16px 4px #ffb000;animation:bgbeam 1.05s ease-out both}
+@keyframes bgbeam{0%{clip-path:inset(-20px 100% -20px 0)}30%{clip-path:inset(-20px 0 -20px 0);opacity:1}70%{opacity:1}100%{opacity:0;clip-path:inset(-20px 0 -20px 0)}}
+.bgo{position:absolute;inset:0;z-index:4;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;border-radius:14px;pointer-events:none;background:radial-gradient(ellipse at 50% 50%,#1a0a00d8,#1a0a0060 70%,transparent);animation:fin .15s .22s both}
+.bgo b{font-size:min(14vw,60px);line-height:1;font-style:italic;font-weight:900;white-space:nowrap;color:#fff3b8;text-shadow:0 0 18px #ffb000,0 0 40px #ff7a00,3px 4px 0 #9a4600;animation:ttlin .42s .22s cubic-bezier(.2,1.7,.4,1) both}
+.bgo span{font-size:18px;font-weight:900;color:#bff4ff;text-shadow:0 0 10px #0a8aff,0 2px 3px #000;animation:rowin .3s .5s both}
+
+/* ラッシュ中の画面：この画面だけを全面に広げる */
+.rtop,.rfoot,#rfx{display:none}
+#p-scan.rush{position:fixed;inset:0;z-index:30;max-width:520px;margin:0 auto;display:flex;flex-direction:column;gap:9px;padding:calc(7px + env(safe-area-inset-top)) 11px calc(10px + env(safe-area-inset-bottom));overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none;}
+#p-scan.rush::before{content:'';position:fixed;inset:0;z-index:-1;background:radial-gradient(ellipse at 50% 0,#2a3a8c 0,#0f1538 48%,#070a1a 100%)}
+#p-scan.rush>*{flex:none;margin:0}
+#p-scan.rush>.btn,#p-scan.rush>#scanMsg,#p-scan.rush>#recent,#p-scan.rush>#hero{display:none}
+#p-scan.rush .rtop{display:flex;align-items:center;justify-content:space-between;height:30px;padding:0 3px}
+.rtop h2{margin:0;font-size:18px;font-weight:900;font-style:italic;letter-spacing:.05em;background:linear-gradient(180deg,#fffbe0,#ffd98a 45%,#c98a34 60%,#ffe9b0);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 1px 1px #000)}
+#p-scan.rush .rfoot{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:0 3px}
+.rfoot .rc0{font-size:12.5px;font-weight:700;color:#aebcf0;white-space:nowrap}.rfoot .rc0 b{font-size:18px;font-weight:900;color:#fff;margin:0 9px 0 4px;font-variant-numeric:tabular-nums}
+.rfoot .btn{width:auto;min-width:112px;margin:0;padding:11px 20px;font-size:16px}
+#p-scan.rush .scanner{flex:1 1 0;min-height:0;width:100%;aspect-ratio:auto;max-height:none;border:0;border-radius:16px;box-shadow:0 0 0 1.5px #f0c878,0 0 0 3.5px #2c1606,0 0 16px #0008;transition:box-shadow .3s}
+#p-scan.rush .scanner .hud,#p-scan.rush .scanner .cn{display:none}
+#p-scan.rush .scanner .guide{top:27%;bottom:31%;box-shadow:0 0 0 9999px #0006}
+#p-scan.rush .scanner .scanline{animation-name:sl2}
+@keyframes sl2{0%,100%{top:30%}50%{top:66%}}
+#p-scan.rush .scanner.hit .scanline{opacity:0}
+#p-scan.rush .camtools{top:auto;right:9px;bottom:74px}
+#p-scan.rush #rfx{display:block;position:absolute;inset:0;z-index:4;pointer-events:none}
+#rshot{position:absolute;inset:0;width:100%;height:100%;opacity:0}
+#rshot.on{opacity:1}#rshot.off{opacity:0;transition:opacity .3s}
+#rfx .rfl{position:absolute;inset:0;background:#fff;opacity:0}#rfx .rfl.go{animation:rfl .28s ease-out}
+@keyframes rfl{from{opacity:.75}to{opacity:0}}
+/* チェインが伸びるほど、まわりの光が強くなる */
+#rfx::after{content:'';position:absolute;inset:0;border-radius:16px;opacity:0;transition:opacity .3s;box-shadow:inset 0 0 0 3px var(--cg),inset 0 0 34px var(--cg)}
+#scanner{--cg:#4fd8ff}#scanner[data-ch="2"]{--cg:#ffc21a}#scanner[data-ch="3"]{--cg:#ff6a1a}#scanner[data-ch="4"]{--cg:#ff5ac8}
+#scanner[data-ch="1"] #rfx::after{opacity:.55}#scanner[data-ch="2"] #rfx::after{opacity:.8}
+#scanner[data-ch="3"] #rfx::after,#scanner[data-ch="4"] #rfx::after{opacity:1;animation:chg .5s ease-in-out infinite alternate}
+#scanner[data-ch="4"] #rfx::after{animation:chg .5s ease-in-out infinite alternate,hue 2s linear infinite}
+@keyframes chg{to{box-shadow:inset 0 0 0 4px var(--cg),inset 0 0 60px var(--cg)}}
+.chn{position:absolute;left:12px;top:8px;z-index:3;opacity:0;transform:translateX(-14px);transition:opacity .3s,transform .3s}
+.chn.on{opacity:1;transform:none}
+.chn .cl{display:flex;align-items:baseline;gap:5px;font-style:italic;font-weight:900;line-height:1;color:#ffe07a;-webkit-text-stroke:5px #3a1600;paint-order:stroke fill;filter:drop-shadow(0 2px 3px #000)}
+.chn .cl b{font-size:48px;letter-spacing:-.02em}.chn .cl span{font-size:20px}
+.chn.pop .cl{animation:chpop .3s cubic-bezier(.2,1.9,.4,1);transform-origin:0 40%}
+@keyframes chpop{from{transform:scale(1.5)}}
+.chn .tb{width:min(41vw,178px);height:8px;margin-top:3px;border-radius:4px;overflow:hidden;background:#000b;box-shadow:0 0 0 1.3px #ffffff70}
+.chn .tb i{display:block;height:100%;transform-origin:0 50%;background:linear-gradient(90deg,#ffe99a,#ff9a2a);transition:transform .1s linear}
+.chn.low .tb i{background:linear-gradient(90deg,#ff8a8a,#ff1a3a)}
+#scanner[data-ch="3"] .chn .cl{color:#ffb03a}#scanner[data-ch="4"] .chn .cl{color:#ff9be0}
+.cgoal{position:absolute;right:9px;top:8px;z-index:3;display:flex;flex-direction:column;align-items:center;opacity:0;transition:opacity .3s}
+.cgoal.on{opacity:1}
+.cgoal svg{width:38px;height:32px;filter:drop-shadow(0 2px 3px #000)}.cgoal .lt{display:none}
+.cgoal span{margin-top:-2px;font-size:11px;font-weight:900;line-height:16px;padding:0 7px;border-radius:8px;white-space:nowrap;color:#ffe9a0;background:#000b}
+.cgoal.near svg{animation:cgn .35s ease-in-out infinite alternate}@keyframes cgn{from{transform:rotate(-7deg)}to{transform:rotate(7deg) scale(1.12)}}
+/* 読み取った瞬間：最後の数字に丸をつける */
+.rring{position:absolute;z-index:4;width:52px;height:52px;margin:-26px 0 0 -26px;border-radius:50%;display:grid;place-items:center;font-size:34px;font-weight:900;line-height:1;color:#ff1a3a;background:#ffffffe8;box-shadow:0 0 0 4px #ff2a4a,0 0 18px #ff2a4a;animation:rrg .3s cubic-bezier(.2,1.8,.4,1) both}
+@keyframes rrg{from{transform:scale(2.4);opacity:0}}
+.rring.hi span{top:auto;bottom:calc(100% + 6px)}.rring.no{color:#5a6488;box-shadow:0 0 0 3px #8a98d8}.rring.cr{color:#0a7ac0;box-shadow:0 0 0 4px #4fd8ff,0 0 18px #4fd8ff}
+.rring span{position:absolute;right:-6px;top:calc(100% + 7px);font-size:17px;font-weight:900;line-height:28px;padding:0 13px;border-radius:9px;white-space:nowrap;color:#fff;background:linear-gradient(180deg,#ff5a6e,#e0102c);box-shadow:0 0 0 1.5px #fff,0 3px 8px #000a;transform:rotate(-4deg);animation:rtg .3s .12s cubic-bezier(.2,1.8,.4,1) both}
+@keyframes rtg{from{transform:rotate(-4deg) scale(0)}}
+.rfly{position:fixed;left:0;top:0;z-index:32;font-size:40px;font-weight:900;line-height:1;color:#fff;pointer-events:none;text-shadow:0 0 6px #ff1a3a,0 0 18px #ff1a3a,0 2px 3px #000}
+.rspk{position:fixed;left:0;top:0;z-index:33;width:7px;height:7px;border-radius:50%;pointer-events:none}
+/* 仲間になったキャラの帯 */
+.rstrip{position:absolute;left:8px;right:8px;bottom:8px;z-index:5;height:60px;display:flex;align-items:center;gap:10px;padding:5px 11px 5px 5px;border-radius:12px;overflow:hidden;color:#fff;background:linear-gradient(90deg,#0a0e24f4,#1c2250f0);box-shadow:0 0 0 1.8px var(--rc,#6a7ab8),0 4px 12px #000a}
+.rstrip.in{animation:rsin .3s cubic-bezier(.2,1.3,.4,1)}
+@keyframes rsin{from{transform:translateX(26%);opacity:0}}
+.rstrip.in::after{content:'';position:absolute;inset:0;background:linear-gradient(100deg,transparent 30%,#ffffffb0 50%,transparent 70%);animation:rssh .6s .08s ease-out both}
+@keyframes rssh{from{transform:translateX(-100%)}to{transform:translateX(100%)}}
+.rstrip .rsp{position:relative;flex:none;width:50px;height:50px;border-radius:9px;overflow:hidden;background:#000;box-shadow:0 0 0 1.5px var(--rc,#6a7ab8)}
+.rstrip .rsp img{width:100%;height:100%;object-fit:cover;object-position:50% 20%;display:block}
+.rstrip .rsn{flex:1;min-width:0;line-height:1.3}
+.rstrip .rsn small{display:block;font-size:12px;font-weight:900;color:var(--rc)}
+.rstrip .rsn b{display:block;font-size:17px;font-weight:900;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rstrip .rsm{flex:none;text-align:right;font-size:13px;font-weight:900;line-height:1.35;color:#ffd98a}
+.rstrip .rsm em{display:block;font-style:normal;color:#3a1c00;font-size:12px;line-height:19px;padding:0 8px;border-radius:7px;text-align:center;background:linear-gradient(180deg,#fff6b0,#ffb42a);box-shadow:0 0 10px #ffb000}
+.rstrip .rsm small{display:block;font-size:11px;font-weight:700;color:#aebcf0}.rstrip .rsm .x2{font-size:12px;font-weight:900;color:#8ff0ff}
+.rstrip.dup{filter:saturate(.45)}.rstrip.dup .rsm{color:#cdd6fb}
+.rstrip.msg{justify-content:center;padding:5px 12px;text-align:center;font-size:14px;font-weight:800;line-height:1.45}
+.rstrip.dec{justify-content:center;gap:12px;font:900 19px/1 ui-monospace,Menlo,Consolas,monospace;letter-spacing:.1em;color:#bdf3ff;text-shadow:0 0 10px #4fd8ff;--rc:#4fd8ff}
+/* 宝箱 */
+.rchest{position:absolute;left:50%;top:45%;z-index:6;width:170px;margin-left:-85px;transform:translateY(-50%);text-align:center;animation:rcin .45s cubic-bezier(.2,1.5,.4,1) both}
+@keyframes rcin{from{transform:translateY(-190%) scale(.6)}}
+.rchest::before{content:'';position:absolute;left:50%;top:44%;width:340px;height:340px;margin:-170px;border-radius:50%;opacity:0;background:repeating-conic-gradient(from 0deg,#ffe08a 0 6deg,transparent 6deg 17deg);-webkit-mask-image:radial-gradient(circle,#000,transparent 66%);mask-image:radial-gradient(circle,#000,transparent 66%)}
+.rchest::before{z-index:-1}.rchest::after{content:'';position:absolute;inset:-70vh -70vw;z-index:-2;background:#05060fa8}
+.rchest.open::before{opacity:.85;animation:srot 7s linear infinite}
+.rchest>svg{position:relative;display:block;width:128px;height:108px;margin:0 auto;overflow:visible;filter:drop-shadow(0 6px 8px #000a);animation:rcsh .09s .42s linear 5 alternate}
+@keyframes rcsh{from{transform:rotate(-4deg)}to{transform:rotate(4deg)}}
+.rchest .lid{transition:transform .25s cubic-bezier(.2,1.6,.4,1);transform-origin:12px 44px}.rchest.open .lid{transform:rotate(-26deg) translate(2px,-7px)}
+.rchest .lt{opacity:0;transition:opacity .15s}.rchest.open .lt{opacity:1}
+.rchest b .gem{width:.86em;height:.95em;vertical-align:-.1em;filter:drop-shadow(0 0 8px #4fd8ff)}
+.rchest b{position:relative;display:block;margin-top:4px;font-size:38px;line-height:1.1;white-space:nowrap;font-weight:900;font-style:italic;color:#c8f8ff;opacity:0;-webkit-text-stroke:5px #06305a;paint-order:stroke fill}
+.rchest.open b{opacity:1;animation:ttlin .35s cubic-bezier(.2,1.8,.4,1)}
+.rchest.out{opacity:0;transition:opacity .25s}
+#p-scan.rush .rchest~.rstrip{opacity:0}
+/* SSR・UR と、はじめての1体は大きく見せる */
+#rbig{position:fixed;inset:0;z-index:94;display:flex;flex-direction:column;align-items:center;justify-content:center;overflow:hidden;background:#05060f;background:radial-gradient(circle at 50% 42%,color-mix(in srgb,var(--rc) 45%,#05060f),#05060f 72%);animation:fin .15s both}
+#rbig.out{opacity:0;transition:opacity .22s}
+#rbig .rb0{position:absolute;left:50%;top:44%;width:460px;height:460px;margin:-230px;background:repeating-conic-gradient(from 0deg,var(--rc) 0 5deg,transparent 5deg 15deg);opacity:.5;-webkit-mask-image:radial-gradient(circle,#000,transparent 68%);mask-image:radial-gradient(circle,#000,transparent 68%);animation:srot3 14s linear infinite}
+#rbig .rbt{position:relative;font-size:min(6vw,25px);font-weight:900;letter-spacing:.06em;color:#fff;text-shadow:0 0 12px var(--rc),0 2px 3px #000;animation:ttlin .5s cubic-bezier(.2,1.6,.4,1) both}
+#rbig .rbp{position:relative;width:min(74vw,46vh,330px);aspect-ratio:1;margin:14px 0 12px;border-radius:20px;overflow:hidden;box-shadow:0 0 0 4px var(--rc),0 0 0 7px #fff,0 0 60px var(--rc);animation:flipIn2 .7s cubic-bezier(.2,1.3,.4,1) both}
+#rbig .rbp img{width:100%;height:100%;object-fit:cover;display:block}
+#rbig .rbr{position:relative;margin-top:-34px;font-size:46px;line-height:1;font-weight:900;font-style:italic;color:#fff;-webkit-text-stroke:8px #14082a;paint-order:stroke fill;text-shadow:0 0 18px var(--rc);animation:ttlin .4s .35s cubic-bezier(.2,1.8,.4,1) both}
+#rbig .rbn{position:relative;margin-top:8px;padding:0 18px;text-align:center;font-size:23px;font-weight:900;line-height:1.3;text-shadow:0 2px 4px #000}
+#rbig .rbn em{display:block;font-style:normal;font-size:14px;color:#dfe6ff}
+#rbig .rbf{position:relative;margin-top:9px;font-size:17px;font-weight:900;line-height:28px;padding:0 16px;border-radius:14px;color:#3a1c00;background:linear-gradient(180deg,#fff6b0,#ffb42a);box-shadow:0 0 18px #ffb000}
+#rbig .rbs{position:absolute;left:0;right:0;bottom:calc(22px + env(safe-area-inset-bottom));text-align:center;font-size:12px;color:#ffffffa0}
+/* ラッシュの結果 */
+.rushres .rtitle span{font-size:min(9.4vw,38px);letter-spacing:.06em}
+.rsts{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin:0 0 11px}
+.rsts div{padding:7px 2px 6px;border-radius:11px;text-align:center;font-size:11.5px;font-weight:700;line-height:1.35;color:#c6d2fb;background:#0a0e24b8;box-shadow:inset 0 0 0 1px #ffffff22}
+.rsts b{display:block;font-size:23px;font-weight:900;font-style:italic;color:#fff;white-space:nowrap}.rsts b small{font-size:13px;margin-left:1px}
+.rsts .rnew{color:#ffd25a}
+.rgot{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin:0 0 8px}
+.rgot .mini{aspect-ratio:1;border-radius:9px;cursor:pointer}.rgot .mini .rar{font-size:9.5px;padding:0 4px}
+.rgot .wf{position:absolute;right:1px;top:-1px;font-size:14px;filter:drop-shadow(0 1px 2px #000)}
+.rushres .rbg{margin:0 0 8px;padding:8px 10px;border-radius:11px;text-align:center;font-size:13px;font-weight:700;background:#0a0e24b8}
+.rushres .rbg span{display:inline-block}.rushres .rbg em{font-style:normal;font-size:19px;font-weight:900;color:#ffd25a;padding:0 3px}
+/* 世界初がいくつもあるとき */
+#fdx .fdpics{display:flex;flex-wrap:wrap;justify-content:center;gap:9px;max-width:330px;margin:16px auto 10px}
+#fdx .fdpics .fdpic{width:74px;height:74px;margin:0;border-width:3px;box-shadow:0 0 0 2px #fff,0 0 18px var(--rc)}
+#fdx .fdmore{align-self:center;font-size:16px;font-weight:900;color:#ffe9a0}
+/* 結晶で育てる（キャラの画面） */
+.growb{margin-top:9px;padding:9px 10px 10px;border-radius:12px;background:linear-gradient(180deg,#123a5c,#0a1d38);box-shadow:inset 0 0 0 1.3px #4fd8ff80}
+.growb .gbh{display:flex;align-items:center;justify-content:space-between;font-size:14px;font-weight:900;color:#c8f6ff}
+.growb .gbm{margin-top:7px;padding:6px 8px;border-radius:9px;text-align:center;font-size:13px;font-weight:900;color:#ffe9a8;background:linear-gradient(90deg,#ffc23a00,#ffc23a4d,#ffc23a00);animation:gbm .5s cubic-bezier(.2,1.5,.4,1)}.growb .gbm b{font-size:18px;color:#fff}.growb .gbm span{display:block;line-height:1.35}
+@keyframes gbm{from{transform:scale(.6);opacity:0}}
+.growb .row2{margin-top:8px}.growb .btn{flex:1;min-width:0;padding:8px 4px 9px;font-size:14px;line-height:1.35;white-space:nowrap}
+.growb .btn small{display:block;font-size:13px;font-weight:900;color:#c8f8ff}
+.growb p{margin:8px 0 0;font-size:12.5px;line-height:1.5;color:#c6d2fb}
+.big.lvfx{animation:lvfx .7s ease-out}
+@keyframes lvfx{0%{box-shadow:0 0 0 0 #fff;filter:brightness(2.2)}100%{box-shadow:0 0 44px 14px transparent;filter:none}}
+.evn{margin:0 0 8px;padding:7px 10px;border-radius:11px;text-align:center;font-size:13px;font-weight:700;color:#dff7ff;background:linear-gradient(180deg,#14466c,#0a1d38);box-shadow:inset 0 0 0 1.3px #4fd8ff80}
+.evn b{color:#ffe08a;font-size:16px}
+/* 背の低い画面 */
+#p-scan.rush .bingo{--ch:clamp(29px,7.3vh,66px)}
+@media (max-height:700px){#p-scan.rush{gap:7px;padding-bottom:calc(8px + env(safe-area-inset-bottom))}#p-scan.rush .bingo{padding:7px 9px 7px}#p-scan.rush .bgh{margin-bottom:5px}#p-scan.rush .bgm{min-height:40px;margin-top:5px;font-size:12.5px}#p-scan.rush .bgm .bgr{font-size:17px}.rfoot .btn{padding:9px 20px}.chn .cl b{font-size:38px}.chn .cl span{font-size:17px}
+  .rstrip{height:50px}.rstrip .rsp{width:40px;height:40px}.rstrip .rsn b{font-size:15.5px}#p-scan.rush .camtools{bottom:64px}.rchest{top:43%}.rchest>svg{width:92px;height:78px}.rchest b{font-size:29px}}
+@media (max-height:560px){#p-scan.rush{gap:6px}#p-scan.rush .rtop{height:25px}.rtop h2{font-size:15px}#p-scan.rush .bgm{flex-direction:row;gap:9px;min-height:26px}#p-scan.rush .bgm .jan{transform:scale(.72);margin:-8px -14px -8px -12px}.chn{top:5px;left:9px}.chn .cl b{font-size:28px}.chn .cl span{font-size:14px}.chn .tb{height:6px;margin-top:1px}.cgoal{top:4px}.cgoal svg{width:28px;height:24px}.cgoal span{font-size:10px;line-height:14px}
+  .rstrip{height:42px;left:6px;right:6px;bottom:6px}.rstrip .rsp{width:33px;height:33px}.rstrip .rsn{line-height:1.2}.rstrip .rsn small{font-size:10.5px}.rstrip .rsn b{font-size:14px}.rstrip.msg{font-size:12.5px;line-height:1.35}.rring{width:42px;height:42px;margin:-21px 0 0 -21px;font-size:27px}.rchest>svg{width:70px;height:59px}.rchest b{font-size:23px;margin-top:-3px}.rfoot .btn{padding:7px 20px;font-size:15px}#p-scan.rush .camtools{bottom:52px}}
+@media (max-width:350px){.rstrip .rsm{font-size:11.5px}.bgh span{font-size:11px}.rfoot .rc0 b{font-size:16px;margin-right:6px}.rfoot .btn{min-width:92px}}
 </style>
 </head>
 <body>
@@ -809,10 +996,11 @@ nav button.on svg{filter:drop-shadow(0 0 6px #ffb42a)}
   <div class="ver">v0.3</div>
 </div>
 <div id="app">
-<header><h1>BARCODE BRAVERS</h1><div class="hr"><div class="coins" id="hdr"></div><button class="hb" id="bHelp" aria-label="遊び方">？</button><button class="hb" id="bSnd" aria-label="音">🔊</button></div></header>
+<header><h1>BARCODE BRAVERS</h1><div class="hr"><div class="coins" id="hdr"></div><span class="cry" aria-label="封印の結晶"><b class="cryn">0</b></span><button class="hb" id="bHelp" aria-label="遊び方">？</button><button class="hb" id="bSnd" aria-label="音">🔊</button></div></header>
 
 <!-- SCAN -->
 <section class="page on" id="p-scan">
+  <div class="rtop"><h2>封印ラッシュ</h2><span class="cry" id="rCry"><b class="cryn">0</b></span></div>
   <div class="scanner" id="scanner">
     <video id="video" playsinline muted></video>
     <div class="gridbg"></div>
@@ -826,8 +1014,11 @@ nav button.on svg{filter:drop-shadow(0 0 6px #ffb42a)}
     <div class="hud bot"><span id="scanState">STANDBY ― 封印を探しています</span></div>
     <div class="tick" id="ticker"></div>
     <div class="meter"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    <div id="rfx"></div>
   </div>
   <button class="btn scanbtn" id="bCam"><span class="ic">◉</span> 封印をスキャン</button>
+  <div class="bingo" id="bingo"></div>
+  <div class="rfoot"><div class="rc0">今回<b><span id="rN">0</span>体</b>結晶<b id="rC">＋0</b></div><button class="btn sub" id="bEndRush">おわる</button></div>
   <button class="btn sub" id="bPhoto">📷 撮影して解放（読み取りにくいとき）</button>
   <input type="file" id="fPhoto" accept="image/*" capture="environment" hidden>
   <div class="muted" id="scanMsg" style="text-align:center"></div>
@@ -3333,6 +3524,13 @@ const SFX={
   lose(){ arp([67,63,60,55],.22,{d:.8,v:.11,o:{type:'sawtooth',lp:1200}}); tone({f:55,type:'sine',t:.7,d:1.5,v:.3}) },
   levelup(){ arp([72,76,79,84,88,91],.05,{d:.45,v:.09}) },
   start(){ arp([60,64,67,72,76,79,84],.045,{d:.6,v:.1}); tone({f:55,f2:40,type:'sine',d:.8,v:.4}) },
+  // 封印ラッシュと今日のビンゴ
+  chain(n){ const b=67+[0,2,4,5,7,9,11,12,14,16,17,19,21,23,24][Math.min(n-1,14)]; arp([b,b+4,b+7].concat(n>=5?[b+12]:[],n>=10?[b+16]:[]),.045,{d:.34,v:.1,o:n>=10?{type:'square',lp:4200}:{}}); if(n>=5) noise({type:'highpass',f:6000,d:.16,v:.07}); if(n>=10) tone({f:98,f2:49,type:'sine',d:.3,v:.35}) },
+  cell(){ tone({f:190,f2:70,type:'sine',d:.14,v:.4}); tone({f:1318,type:'triangle',t:.02,d:.22,v:.1,rev:1}); tone({f:1976,type:'sine',t:.07,d:.3,v:.07,rev:1}) },
+  reach(){ for(let i=0;i<2;i++) tone({f:740,f2:1108,type:'sawtooth',t:i*.2,a:.02,d:.16,v:.07,lp:3200,rev:1}); tone({f:62,f2:40,type:'sine',t:.02,d:.28,v:.5}); tone({f:62,f2:40,type:'sine',t:.42,d:.34,v:.4}) },
+  line(n){ const k=Math.min(n-1,3)*2; tone({f:70,f2:32,type:'sine',d:.6,v:.5}); arp([72,76,79,84,88,91].map(x=>x+k),.06,{t:.04,d:.55,v:.12}); arp([84,88,91].map(x=>x+k),.0,{t:.46,d:1,v:.08}); noise({type:'highpass',f:6000,a:.12,d:1.1,v:.09,rev:1,t:.3}) },
+  chest(){ for(let i=0;i<7;i++) noise({type:'lowpass',f:900,t:.36+i*.05,d:.05,v:.12+i*.03}); tone({f:120,f2:50,type:'sine',t:.3,d:.2,v:.4}); tone({f:70,f2:32,type:'sine',t:.8,d:.6,v:.55}); arp([79,84,88,91,96,100],.055,{t:.82,d:.7,v:.1,o:{type:'sine'}}); noise({type:'highpass',f:6500,a:.1,t:.82,d:1,v:.09,rev:1}) },
+  gem(){ arp([96,103],.05,{d:.22,v:.05,o:{type:'sine'}}) },
   sel(){ tone({f:880,f2:1320,type:'triangle',d:.07,v:.09}); tone({f:2640,type:'sine',t:.03,d:.08,v:.035}) },
   ok(){ tone({f:523,f2:1046,type:'square',d:.09,v:.06,lp:3600}); tone({f:1568,type:'triangle',t:.05,d:.16,v:.07,rev:1}); noise({type:'highpass',f:5000,d:.07,v:.12}) },
   ng(){ tone({f:196,type:'square',d:.08,v:.07,lp:900}); tone({f:165,type:'square',t:.1,d:.12,v:.07,lp:900}) },
@@ -3523,20 +3721,22 @@ function canJoin(code,codes){const c=S.chars.find(x=>x.code===code);if(!c)return
 function fixParty(){const keep=[],drop=[];for(const code of S.party){if(keep.length<PMAX&&canJoin(code,keep))keep.push(code);else drop.push(code)}S.party=keep;return drop.length}
 const rowOf=i=>Math.floor(i/3);
 // ===== セーブ =====
-let S = {chars:[], party:[], floor:1, best:1, wins:0};
+let S = {chars:[], party:[], floor:1, best:1, wins:0};   // ほかに pname 名前／who 端末の番号／tlv・texp チーム／cry 結晶／bg 今日のビンゴ／bestCh 最高チェイン など
 function load(){try{const d=JSON.parse(localStorage.getItem('bb_save')||'null'); if(d) S=Object.assign(S,d)}catch(e){}}
-function save(){try{localStorage.setItem('bb_save',JSON.stringify(S))}catch(e){}}
+function save(){ try{ localStorage.setItem('bb_save',JSON.stringify(S)) }catch(e){ try{ localStorage.setItem('bb_save',JSON.stringify(S,(k,v)=>k==='_sk'||k==='_gr'?undefined:v)) }catch(e){} } }   // いっぱいのときは、計算し直せる控え（技と成長）を外す
 load();
 
 // ===== UI 共通 =====
 const $=s=>document.querySelector(s);
 function toast(m){const t=$('#toast');t.textContent=m;t.style.display='block';clearTimeout(t._t);t._t=setTimeout(()=>t.style.display='none',2200)}
-function hdr(){$('#hdr').innerHTML=`<b>${S.chars.length}</b>体 ・ <b>${S.best}</b>F`}
+const GEM='<svg class="gem" viewBox="0 0 20 22" aria-hidden="true"><path d="M10 1l8 7-8 13L2 8z" fill="#3ac6ff"/><path d="M10 1l4 7-4 13L6 8z" fill="#c9f6ff"/><path d="M2 8h16" stroke="#fff" stroke-width="1.200"/></svg>';
+document.querySelectorAll('header .cry,#rCry').forEach(e=>e.insertAdjacentHTML('afterbegin',GEM));
+function hdr(){ $('#hdr').innerHTML=`<b>${S.chars.length}</b>体 ・ <b>${S.best}</b>F`; document.querySelectorAll('.cryn').forEach(e=>e.textContent=((S.cry||0)-(RUSH?RUSH.pend:0)).toLocaleString()) }
 document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>go(b.dataset.p));
 function go(p){
   document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b.dataset.p===p));
   document.querySelectorAll('.page').forEach(x=>x.classList.toggle('on',x.id==='p-'+p));
-  if(p!=='scan') stopCam();
+  if(p!=='scan'){ window.__qrMode=false; if(RUSH){ $('#p-scan').classList.remove('rush'); endRush(false) } else stopCam() } else renderBingo();
   if(p==='battle'){ bgmRaw('battle'); S.party.forEach(x=>{ const c=S.chars.find(y=>y.code===x); if(c) new Image().src=imgOf(c) }) }   // バトルの曲と、出撃する仲間の絵を先に取ってきておく
   ({scan:renderRecent,box:renderBox,party:renderParty,battle:renderBattleMenu,dex:renderDex})[p]?.();
   hdr(); window.scrollTo(0,0);
@@ -3544,7 +3744,7 @@ function go(p){
 function closeModal(){$('#modal').classList.remove('on')}
 $('#modal').onclick=e=>{if(e.target.id==='modal'&&!$('#fName'))closeModal()};
 
-function bigCard(c, withBtns=true){
+function bigCard(c, withBtns=true, grow=false){
   const t=T(c), rr=RAR.find(x=>x.r===c.r||x.r===c.rar);
   return `<div class="big r-${c.rar}" style="border-color:${rr.col}">
     ${imgTag(c)}${RORD[c.rar]>=3?'<div class="shine"></div>':''}
@@ -3562,6 +3762,7 @@ function bigCard(c, withBtns=true){
         <div>会心<b>${c.st.crt}%</b></div><div>戦力<b>${power(c)}</b></div>
       </div>
       ${c.t?`<div class="muted" style="font-size:11px;margin-top:2px">あなたが解放した日時：${fmtDT(c.t)}</div>`:''}
+      ${grow?growHTML(c,grow===true?'':grow):''}
       ${skillHTML(c)}
       ${growthHTML(c)}
       ${E(c)&&E(c).motif?`<div class="muted" style="margin-top:6px">${E(c).motif}</div>`:''}
@@ -3573,11 +3774,11 @@ function bigCard(c, withBtns=true){
 }
 
 // ===== 召喚 =====
-async function summon(raw){
+async function summon(raw,fmt){
   const code=(raw||'').replace(/\D/g,'');
   if(code.length<6){toast('番号が短すぎます（6桁以上）');return}
   const ex=S.chars.find(c=>c.code===code);
-  if(ex){ $('#modalIn').innerHTML=`<div class="muted" style="text-align:center;margin-bottom:8px">この封印はすでに解放済み</div>`+bigCard(ex); $('#modal').classList.add('on'); return }
+  if(ex){ const ev=dayRead(code,fmt); save(); hdr(); renderBingo(); $('#modalIn').innerHTML=`<div class="muted" style="text-align:center;margin-bottom:8px">この封印はすでに解放済み</div>`+evHTML(ev)+bigCard(ex,true,true); $('#modal').classList.add('on'); return }
   let c=makeChar(code);
   // 封印台帳に問い合わせ：先に誰かが解放していれば、その人と同じキャラになる
   const ck=claimChar(c);
@@ -3585,17 +3786,17 @@ async function summon(raw){
   c=applyClaim(c,await ck);
   S.chars.push(c);
   if(S.party.length<PMAX&&canJoin(code,S.party)) S.party.push(code);
-  save(); hdr();
-  await sumP;
+  const ev=dayRead(code,fmt); save(); hdr(); renderBingo();
+  roomModal(''); await sumP;     // うしろに暗い幕を敷いておく（演出のつなぎ目で、もとの画面がちらつかないように）
   if(c.first) await firstDiscovery(c);
-  $('#modalIn').innerHTML=`<div class="sumrays" style="--rc:${RAR.find(x=>x.r===c.rar).col}"></div><div class="sumttl" style="color:${RAR.find(x=>x.r===c.rar).col}">${c.rar==='UR'?'★★★ 伝説の封印が解かれた ★★★':c.rar==='SSR'?'★ SSR ブレイバー解放！ ★':'新しいブレイバーが目覚めた！'}</div><div class="summon reveal r-${c.rar}" style="--rc:${RAR.find(x=>x.r===c.rar).col}">${bigCard(c)}</div>`;
+  $('#modalIn').innerHTML=`<div class="sumrays" style="--rc:${RAR.find(x=>x.r===c.rar).col}"></div><div class="sumttl" style="color:${RAR.find(x=>x.r===c.rar).col}">${c.rar==='UR'?'★★★ 伝説の封印が解かれた ★★★':c.rar==='SSR'?'★ SSR ブレイバー解放！ ★':'新しいブレイバーが目覚めた！'}</div>${evHTML(ev)}<div class="summon reveal r-${c.rar}" style="--rc:${RAR.find(x=>x.r===c.rar).col}">${bigCard(c)}</div>`;
   $('#modal').classList.add('on'); renderRecent();
   countUp($('#modalIn'));
   voiceSoon(({UR:'ur',SSR:'ssr',SR:'sr'})[c.rar]||'newchar',250);
 }
 
 // ===== カメラ読取（強化版：ZXing-C++ WASM ＋ 高解像度カメラ ＋ 枠内だけを読む） =====
-let stream=null, track=null, scanBusy=false, scanOn=false, scanN=0, lastHit='', hitCount=0;
+let stream=null, track=null, scanBusy=false, scanOn=false, scanId=0, scanN=0, scanBand=false, camWait=false, RUSH=null;   // RUSH：封印ラッシュ中の記録（下のほうの「封印ラッシュ」）
 const ZFORMATS=['EAN-13','EAN-8','UPC-A','UPC-E','Code128','Code39','ITF','Codabar','QRCode'];
 const BDFORMATS=['ean_13','ean_8','upc_a','upc_e','code_128','code_39','itf','codabar','qr_code'];
 let ZXP=null;
@@ -3617,72 +3818,86 @@ function loadZXW(){
 loadZXW(); // 先に読み込んでおく
 const scv=document.createElement('canvas'), sctx=scv.getContext('2d',{willReadFrequently:true});
 let bdet=null;
+// 1コマを読む。見つけた分を {text,format,q:四すみ（scv の中の位置。左上・右上・右下・左下）} で返す
 async function decodeFrame(v){
-  const W=v.videoWidth,H=v.videoHeight; if(!W||!H) return null;
-  // 枠（中央の横長の帯）だけを切り出して読む。3回に1回は画面全体も試す
-  const full=window.__qrMode?true:(scanN++%3===2);
-  const sw=full?W:Math.round(W*.9), sh=full?H:Math.round(H*.42), sx=Math.round((W-sw)/2), sy=Math.round((H-sh)/2);
-  const k=Math.min(1,1920/sw); scv.width=Math.round(sw*k); scv.height=Math.round(sh*k);
-  sctx.drawImage(v,sx,sy,sw,sh,0,0,scv.width,scv.height);
-  if(bdet){try{const r=await bdet.detect(scv);if(r.length)return {text:r[0].rawValue,format:r[0].format}}catch(e){}}
+  const W=v.videoWidth,H=v.videoHeight; if(!W||!H) return [];
+  // 封印ラッシュ：画面に見えている所だけ。対戦QR：カメラに写っている全部から、QRだけ
+  const qr=window.__qrMode, b=$('#scanner'), c=Math.max(b.clientWidth/W,b.clientHeight/H), sw=Math.round(qr?W:Math.min(W,b.clientWidth/c)), sh=Math.round(qr?H:Math.min(H,b.clientHeight/c)), k=Math.min(1,1920/sw);
+  const w=scv.width=Math.round(sw*k), h=scv.height=Math.round(sh*k); sctx.drawImage(v,Math.round((W-sw)/2),Math.round((H-sh)/2),sw,sh,0,0,w,h);
+  if(bdet){try{const r=(await bdet.detect(scv)).filter(x=>!qr||/qr/.test(x.format));if(r.length)return r.map(x=>({text:x.rawValue,format:x.format,q:x.cornerPoints||[]}))}catch(e){}}
   if(window.ZXingWASM){
-    const r=await ZXingWASM.readBarcodes(sctx.getImageData(0,0,scv.width,scv.height),{formats:ZFORMATS,tryHarder:true,tryRotate:true,tryInvert:false,tryDownscale:true,maxNumberOfSymbols:1});
-    if(r&&r.length&&r[0].isValid) return {text:r[0].text,format:r[0].format};
+    const near=RUSH&&RUSH.near, band=scanBand=!qr&&(near?near===1:scanN++%3!==2), bh=band?Math.round(h*.64):h, y0=Math.round((h-bh)*.45);      // まんなかの帯を2回、全体を1回。番号をたしかめているあいだは、見つけたときと同じ所
+    const r=await ZXingWASM.readBarcodes(sctx.getImageData(0,y0,w,bh),{formats:qr?['QRCode']:ZFORMATS,tryHarder:true,tryRotate:true,tryInvert:false,tryDownscale:true,minLineCount:RUSH&&RUSH.multi?6:3,maxNumberOfSymbols:RUSH&&RUSH.multi?4:1});
+    return (r||[]).filter(x=>x.isValid).map(({text,format,position:p})=>({text,format,q:p?[p.topLeft,p.topRight,p.bottomRight,p.bottomLeft].map(a=>({x:a.x,y:a.y+y0})):[]}));
   }
-  return null;
+  return [];
 }
 function beep(){try{const A=new (window.AudioContext||window.webkitAudioContext)(),o=A.createOscillator(),g=A.createGain();o.type='square';o.frequency.value=1760;g.gain.value=.08;o.connect(g);g.connect(A.destination);o.start();o.stop(A.currentTime+.09)}catch(e){}}
-async function scanLoop(){
-  if(!scanOn) return;
+async function scanLoop(id){
+  if(!scanOn||id!==scanId) return;
   const v=$('#video');
-  if(!scanBusy&&v.readyState>=2){
+  if(!scanBusy&&v.readyState>=2&&!(RUSH&&RUSH.hold)){
     scanBusy=true;
     try{
-      const r=await decodeFrame(v);
-      if(r&&r.text){
-        const t=/QR|qr/.test(r.format||'')?r.text.trim():r.text.replace(/\s/g,''), ean=/EAN|UPC|ean|upc|QR|qr/.test(r.format||'');
-        hitCount=(t===lastHit)?hitCount+1:1; lastHit=t;
-        if(ean||hitCount>=2){ $('#scanner').classList.add('hit'); sfx('scan'); if(navigator.vibrate)navigator.vibrate(80); scanOn=false; setTimeout(()=>gotCode(t),250); scanBusy=false; return }
+      const rs=await decodeFrame(v);
+      if(scanOn&&id===scanId){
+        if(RUSH){ if(rs.length) rushSee(rs); else RUSH.near=0 }
+        else if(rs.length&&rs[0].text.trim()){       // 対戦QR：1つ読んだら止める
+          const r=rs[0]; $('#scanner').classList.add('hit'); sfx('scan'); if(navigator.vibrate)navigator.vibrate(80); scanOn=false; setTimeout(()=>gotCode(r.text.trim(),r.format),250); scanBusy=false; return
+        }
       }
     }catch(e){}
     scanBusy=false;
   }
-  setTimeout(scanLoop,90);
+  setTimeout(()=>scanLoop(id),RUSH&&RUSH.near?35:90);
 }
 function stopCam(){
   scanOn=false;
-  if(stream){stream.getTracks().forEach(t=>t.stop());stream=null;track=null}
+  if(stream){stream.getTracks().forEach(t=>t.stop());stream=null;track=null;$('#scanMsg').textContent=''}
   $('#video').style.display='none'; $('#scanline').style.display='none'; $('#camTools').style.display='none';
   $('#scanner').classList.remove('hit');
   $('#bCam').innerHTML='<span class="ic">◉</span> 封印をスキャン'; setScanState('STANDBY ― 封印を探しています',false);
 }
-function gotCode(code){stopCam(); handleCode(code)}
+function gotCode(code,fmt){stopCam(); handleCode(code,fmt)}
 async function setZoom(z){
   if(!track) return; const c=track.getCapabilities?track.getCapabilities():{};
   if(!c.zoom) return; z=Math.max(c.zoom.min,Math.min(c.zoom.max,z));
   try{await track.applyConstraints({advanced:[{zoom:z}]});$('#bZoom').textContent=`🔍 ${Math.round(z*10)/10}x`;$('#bZoom').dataset.z=z}catch(e){}
 }
-$('#bCam').onclick=async()=>{
-  if(stream){stopCam();return}
-  const v=$('#video'); $('#scanMsg').innerHTML='バーコードを<b>横向き</b>にして、光る枠の中に。<br>近すぎるとピントが合いません（15〜20cmくらい離して）';
+const camOpen=()=>navigator.mediaDevices.getUserMedia({audio:false,video:{facingMode:{ideal:'environment'},width:{ideal:1920},height:{ideal:1080},frameRate:{ideal:30}}});
+async function camPlay(){
+  const v=$('#video'); track=stream.getVideoTracks()[0];
+  const caps=track.getCapabilities?track.getCapabilities():{};
+  try{ if(caps.focusMode&&caps.focusMode.includes('continuous')) await track.applyConstraints({advanced:[{focusMode:'continuous'}]}) }catch(e){}
+  v.srcObject=stream; v.setAttribute('playsinline',''); v.muted=true; await v.play();
+  // ズーム・ライト（使える端末だけ表示）
+  $('#camTools').style.display='flex'; $('#bZoom').style.display=caps.zoom?'':'none'; $('#bTorch').style.display=caps.torch?'':'none'; torchOn=false; $('#bTorch').classList.remove('on');
+  if(caps.zoom) setZoom(Math.min(caps.zoom.max,2));
+}
+// カメラを開く。ふだんは封印ラッシュ（開いたまま次々に読む）、qr のときは対戦のQRを1つ読んだら閉じる
+async function openCam(qr=false){
+  if(stream||camWait) return; camWait=true; window.__qrMode=qr;
+  $('#scanMsg').innerHTML=qr?'相手の<b>対戦QR</b>を枠の中に入れてください':'カメラを開いています…';
   try{
     const zxOk=loadZXW();
     if('BarcodeDetector' in window){try{const fs=(await BarcodeDetector.getSupportedFormats()).filter(f=>BDFORMATS.includes(f));if(fs.length)bdet=new BarcodeDetector({formats:fs})}catch(e){}}
-    stream=await navigator.mediaDevices.getUserMedia({audio:false,video:{facingMode:{ideal:'environment'},width:{ideal:1920},height:{ideal:1080},frameRate:{ideal:30}}});
-    track=stream.getVideoTracks()[0];
-    const caps=track.getCapabilities?track.getCapabilities():{};
-    try{ if(caps.focusMode&&caps.focusMode.includes('continuous')) await track.applyConstraints({advanced:[{focusMode:'continuous'}]}) }catch(e){}
-    v.srcObject=stream; v.setAttribute('playsinline',''); v.muted=true; await v.play();
-    v.style.display='block'; $('#scanline').style.display='block'; $('#bCam').innerHTML='■ スキャンを止める';
-    setScanState('SCANNING ― 枠の中にバーコードを',true);
-    // ズーム・ライト（使える端末だけ表示）
-    const tools=$('#camTools'); tools.style.display='flex';
-    $('#bZoom').style.display=caps.zoom?'':'none'; $('#bTorch').style.display=caps.torch?'':'none';
-    if(caps.zoom) setZoom(Math.min(caps.zoom.max,2));
+    stream=await camOpen(); await camPlay();
+    if(!$('#p-scan').classList.contains('on')){ stopCam(); return }      // 許可を待つあいだに、ほかの画面へ移っていた
     if(!bdet&&!await zxOk) throw new Error('読み取り機能を読み込めませんでした（ネット接続を確認）');
-    scanOn=true; scanN=0; hitCount=0; lastHit=''; scanLoop();
+    $('#video').style.display='block'; $('#scanline').style.display='block'; $('#bCam').innerHTML='■ スキャンを止める';
+    setScanState('SCANNING ― 枠の中に対戦QRを',true); if(!qr){ $('#scanMsg').textContent=''; startRush() }
+    scanOn=true; scanN=0; scanLoop(++scanId);
   }catch(e){ stopCam(); $('#scanMsg').textContent='カメラを使えません：'+(e.message||e)+'　→ 設定でカメラを許可するか、「撮影して解放」をお使いください'; }
-};
+  finally{ camWait=false }
+}
+$('#bCam').onclick=()=>{ if(stream){ window.__qrMode=false; stopCam() } else openCam() };
+$('#bEndRush').onclick=()=>endRush();
+// ほかのアプリから戻ったとき、カメラが止まっていたら開き直す
+document.addEventListener('visibilitychange',async()=>{
+  if(document.hidden||!stream) return; if(RUSH) keepAwake(true);
+  if(track&&track.readyState==='live'){ $('#video').play().catch(()=>{}); return }
+  try{ const s=await camOpen(); if(!scanOn){ s.getTracks().forEach(t=>t.stop()); return } stream=s; await camPlay() }catch(e){ if(RUSH) endRush(); else stopCam() }
+});
 $('#bZoom').onclick=e=>{e.stopPropagation();const c=track&&track.getCapabilities?track.getCapabilities():{};if(!c.zoom)return;const z=+($('#bZoom').dataset.z||1);setZoom(z>=Math.min(c.zoom.max,3)-.1?Math.max(1,c.zoom.min):z+1)};
 let torchOn=false;
 $('#bTorch').onclick=async e=>{e.stopPropagation();if(!track)return;torchOn=!torchOn;try{await track.applyConstraints({advanced:[{torch:torchOn}]})}catch(err){}$('#bTorch').classList.toggle('on',torchOn)};
@@ -3692,13 +3907,15 @@ $('#fPhoto').onchange=async e=>{
   $('#scanMsg').textContent='読み取り中…';
   try{
     if(!await loadZXW()) throw new Error('読み取り機能を読み込めませんでした（ネット接続を確認）');
-    const img=await createImageBitmap(f);
-    for(const w of [1600,1000,2400]){
+    const img=await createImageBitmap(f), hit={};
+    for(const w of [1600,1000,2400]){       // 読みまちがいを防ぐため、大きさを変えて3回読み、いちばん多くの線で読めた番号にする
       const k=Math.min(1,w/img.width), cv=document.createElement('canvas'); cv.width=Math.round(img.width*k); cv.height=Math.round(img.height*k);
       const g=cv.getContext('2d',{willReadFrequently:true}); g.drawImage(img,0,0,cv.width,cv.height);
-      const r=await ZXingWASM.readBarcodes(g.getImageData(0,0,cv.width,cv.height),{formats:ZFORMATS,tryHarder:true,tryRotate:true,tryInvert:true,tryDownscale:true,maxNumberOfSymbols:1});
-      if(r&&r.length&&r[0].isValid){ $('#scanMsg').textContent=''; return handleCode(r[0].text) }
+      const r=await ZXingWASM.readBarcodes(g.getImageData(0,0,cv.width,cv.height),{formats:ZFORMATS,tryHarder:true,tryRotate:true,tryInvert:true,tryDownscale:true,minLineCount:3,maxNumberOfSymbols:4});
+      for(const x of r||[]){ const qr=/QR/.test(x.format); if(!x.isValid||qr&&!/^BB[R1]\|/.test(x.text)) continue; const h=hit[x.text]=hit[x.text]||{x,n:0,k:0}; h.n+=qr?999:x.lineCount||1; h.k++ }     // 商品の箱に印刷されたQRは、読まない
     }
+    const main=h=>/EAN-13|UPC-A|QR/.test(h.x.format), v=Object.values(hit).filter(h=>main(h)||h.k>1).sort((a,b)=>main(b)-main(a)||b.n-a.n)[0];      // 短い番号は、2回以上同じに読めたときだけ
+    if(v){ $('#scanMsg').textContent=''; return handleCode(v.x.text,v.x.format) }
     $('#scanMsg').textContent='バーコードが見つかりませんでした。明るい場所で、バーコードを画面いっぱいに大きく、ピントを合わせて撮ってください';
   }catch(err){$('#scanMsg').textContent=err.message||String(err)}
 };
@@ -3723,7 +3940,7 @@ function renderBox(){
   $('#boxGrid').innerHTML=sorted().map(c=>miniHTML(c, S.party.includes(c.code)?`<div class="pin">${S.party.indexOf(c.code)+1}</div>`:'')).join('');
   $('#boxGrid').querySelectorAll('.mini').forEach(m=>m.onclick=()=>{
     const c=S.chars.find(x=>x.code===m.dataset.code);
-    $('#modalIn').innerHTML=bigCard(c,false)+`<button class="btn sub" onclick="closeModal()">閉じる</button><button class="btn sub" style="font-size:12px;color:#ff8a8a" onclick="release('${c.code}')">逃がす</button>`;
+    $('#modalIn').innerHTML=bigCard(c,false,true)+`<button class="btn sub" onclick="closeModal()">閉じる</button><button class="btn sub" style="font-size:12px;color:#ff8a8a" onclick="release('${c.code}')">逃がす</button>`;
     $('#modal').classList.add('on');
   });
 }
@@ -4807,7 +5024,7 @@ function endBattle(win){
 function openSheet(){ $('#bsheet').className='on'; $('#mSnd').textContent='音：'+sndName(); $('#mQuit').textContent='あきらめる'; $('#mQuit').style.display=B&&!B.pvp?'':'none' }
 function closeSheet(){ $('#bsheet').className='' }
 $('#mGo').onclick=closeSheet; $('#mBack').onclick=openSheet; $('#mLog').onclick=()=>{ $('#bsheet').className='on lg'; $('#log').scrollTop=1e6 };
-$('#mHelp').onclick=()=>{ closeSheet(); showHelp(2) }; $('#mSnd').onclick=()=>{ cycleSound(); $('#mSnd').textContent='音：'+sndName() };
+$('#mHelp').onclick=()=>{ closeSheet(); showHelp(3) }; $('#mSnd').onclick=()=>{ cycleSound(); $('#mSnd').textContent='音：'+sndName() };
 $('#mQuit').onclick=e=>{ if(e.target.textContent==='あきらめる') e.target.textContent='本当にあきらめる？（もう一度タップ）'; else quitBattle() };
 // 二つ名は小さく、名前は大きく
 const name2=c=>{ const n=c.name.replace('【ボス】',''); return c.title&&c.base&&n===c.title+c.base?`<em>${esc(c.title)}</em>${esc(c.base)}`:esc(n) };
@@ -4838,13 +5055,13 @@ function setScanState(t,live){const e=$('#scanState');if(e)e.textContent=t;$('#s
 function renderRecent(){
   const r=S.chars.slice(-8).reverse();
   $('#recent').innerHTML=r.length?`<div class="muted" style="margin:2px 2px 6px">最近解放したブレイバー</div><div class="rc">${r.map(c=>`<div class="mini r-${c.rar}" data-code="${c.code}">${imgTag(c)}<div class="rar" style="color:${RAR.find(x=>x.r===c.rar).col}">${c.rar}</div></div>`).join('')}</div>`:'';
-  $('#recent').querySelectorAll('.mini').forEach(m=>m.onclick=()=>{const c=S.chars.find(x=>x.code===m.dataset.code);$('#modalIn').innerHTML=bigCard(c);$('#modal').classList.add('on')});
+  $('#recent').querySelectorAll('.mini').forEach(m=>m.onclick=()=>{const c=S.chars.find(x=>x.code===m.dataset.code);$('#modalIn').innerHTML=bigCard(c,true,true);$('#modal').classList.add('on')});
 }
 
 // ---------- 封印解放の演出 ----------
 let SFXskip=false;
 const sfxWait=ms=>new Promise(r=>{const t0=performance.now();(function tick(){if(SFXskip||performance.now()-t0>=ms)return r();requestAnimationFrame(tick)})()});
-async function playSummon(c){
+async function playSummon(c,keep){     // keep：終わっても幕を残す（ラッシュの大きな絵に、そのままつなぐ）
   const el=$('#sfx'), rc=RAR.find(x=>x.r===c.rar).col, ro=RORD[c.rar];
   SFXskip=false; el.onclick=()=>{SFXskip=true}; sfx('charge');
   el.style.setProperty('--rc',rc);
@@ -4870,7 +5087,7 @@ async function playSummon(c){
   el.classList.add('p4'); sfx('pillar',c.rar);
   if(navigator.vibrate) navigator.vibrate(ro>=3?[200]:60);
   await sfxWait(ro>=3?900:550);
-  el.className=''; sfxStop();
+  if(!keep) el.className=''; sfxStop();
 }
 let SP={on:false,ps:[]};
 function sfxParticles(col,ro,phase){
@@ -4931,7 +5148,7 @@ function askName(then=()=>{}){
 
 // ---------- 封印台帳：同じバーコードからは、誰が読んでも同じキャラ ----------
 async function claimChar(c){
-  try{ return await api('/claim',{code:c.code,img:c.img||c.type,finder:pname(),who:whoami(),mine:c.first?1:0},2500) }catch(e){ return null }
+  try{ return await api('/claim',{code:c.code,img:c.img||c.type,finder:pname(),who:whoami(),mine:c.first?1:0,at:c.first?c.foundAt:0},2500) }catch(e){ return null }
 }
 function applyClaim(c,r){
   if(!r||!r.img) return c;
@@ -4940,18 +5157,18 @@ function applyClaim(c,r){
   return c;
 }
 function finderHTML(c){
-  if(!c.finder) return `<div class="finder none"><span class="fl">第一発見者</span><b>記録なし</b><small>通信できなかったため未登録</small></div>`;
+  if(!c.finder) return `<div class="finder none"><span class="fl">第一発見者</span><b>まだ登録できていません</b><small>次にゲームを開いたとき、自動で登録します</small></div>`;
   const d=c.foundAt?fmtDT(c.foundAt):'';
   if(c.first) return `<div class="finder first"><span class="fl">👑 WORLD FIRST 👑</span><b>${esc(c.finder)}</b><em>あなたが世界で最初にこの封印を解いた！</em><small>${d} 発見</small></div>`;
   return `<div class="finder"><span class="fl">🔍 このブレイバーの第一発見者</span><b>${esc(c.finder)}</b><small>${d} 発見</small></div>`;
 }
 // 世界初の発見の演出
-function firstDiscovery(c){
+function firstDiscovery(c,all=[c]){   // all：ラッシュで見つけた分をまとめて見せるとき
   return new Promise(res=>{
     const rc=RAR.find(x=>x.r===c.rar).col, el=document.createElement('div'); el.id='fdx';
     el.innerHTML=`<div class="fdrays"></div><div class="fdflash"></div>
-      <div class="fdin"><div class="fdcrown">👑</div><div class="fdstamp">WORLD FIRST</div><div class="fdsub">世界初の封印解放！</div>
-      <div class="fdpic" style="--rc:${rc}">${imgTag(c)}</div><div class="fdname">${esc(c.name)}</div>
+      <div class="fdin"><div class="fdcrown">👑</div><div class="fdstamp">WORLD FIRST</div><div class="fdsub">世界初の封印解放！${all.length>1?` ${all.length}体`:''}</div>
+      ${all.length>1?`<div class="fdpics">${all.slice(0,all.length>8?7:8).map(x=>`<div class="fdpic" style="--rc:${RAR.find(y=>y.r===x.rar).col}">${imgN(x)}</div>`).join('')}${all.length>8?`<span class="fdmore">ほか<br>${all.length-7}体</span>`:''}</div>`:`<div class="fdpic" style="--rc:${rc}">${imgTag(c)}</div><div class="fdname">${esc(c.name)}</div>`}
       <div class="fdwho">第一発見者 <b>${esc(c.finder||pname())}</b></div><div class="fddate">${fmtDT(c.foundAt||Date.now())}</div>
       <div class="fdtap">タップで続ける</div></div>`+Array.from({length:46},(_,i)=>`<i class="fdc" style="left:${Math.random()*100}%;--d:${(Math.random()*1.2).toFixed(2)}s;--x:${((Math.random()-.5)*120).toFixed(0)}px;background:${['#ffd25a','#ff5ac8','#4fd8ff','#7dffb0','#ff8a3d','#fff'][i%6]}"></i>`).join('');
     document.body.appendChild(el);
@@ -5081,7 +5298,7 @@ async function vsIntro(myL,me,opL,op){
 (function(){
   const n=$('#pName'); n.value=S.pname||''; n.onchange=()=>setName(cleanName(n.value));
   $('#bRoom').onclick=createRoom;
-  $('#bReadQR').onclick=()=>{ go('scan'); window.__qrMode=true; $('#bCam').click(); setTimeout(()=>{$('#scanMsg').innerHTML='相手の<b>対戦QR</b>を枠の中に入れてください'},200) };
+  $('#bReadQR').onclick=()=>{ go('scan'); openCam(true) };
   $('#bRoomIn').onclick=()=>{const v=$('#iRoom').value;$('#iRoom').value='';joinRoom(v)};
   $('#bMyQR').onclick=()=>{
     fixParty(); const ps=S.party.map(c=>S.chars.find(x=>x.code===c)).filter(Boolean);
@@ -5097,13 +5314,257 @@ async function vsIntro(myL,me,opL,op){
     $('#modal').classList.add('on');
   };
 })();
-function handleCode(t){
+function handleCode(t,fmt){
   t=String(t||'').trim();
   if(t.startsWith('BBR|')){ window.__qrMode=false; return joinRoom(t.slice(4)) }
   if(t.startsWith('BB1|')) return startVsQR(t);
   if(window.__qrMode&&!/^\d{6,}$/.test(t)){window.__qrMode=false;toast('ゲームの対戦QRではありません');return}
-  window.__qrMode=false; summon(t);
+  window.__qrMode=false; summon(t,fmt);
 }
+// ===================================================================
+// 今日のビンゴと封印の結晶
+//   カードは日付から決まる（だれが開いても、その日は同じ）。バーコードの最後の数字と同じマスが開く
+//   ひとつのバーコードは1日1回まで。前に読んだものも、次の日にはまた使える
+// ===================================================================
+const CRY={read:2, lucky:4, line:10, full:50, exp:10};   // もらえる結晶（読む・カードにない数字・1列・全部）と、結晶1つぶんの経験値
+const LINES=[[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]];
+const TRIAL='4901234567894';                             // はじめての人のお試し用の番号（ごほうびなし）
+function bingoCard(d){ const R=rng(hash('BINGO'+d)), a=[0,1,2,3,4,5,6,7,8,9]; for(let i=9;i>0;i--){ const j=Math.floor(R()*(i+1)); [a[i],a[j]]=[a[j],a[i]] } return a.slice(0,9) }
+// 今日のカード。d：日付　o：マスを開けたバーコード　n：今日読んだバーコード　ln：そろった列
+function bg(){ const d=new Date().toLocaleDateString('sv'); if(!S.bg||S.bg.d!==d) S.bg={d,o:Array(9).fill(0),n:[],ln:[]}; return S.bg }
+// ごほうびの対象は商品のバーコードだけ。会員証や荷物の伝票、お店の中だけの番号（2 や 02 で始まる）は入れない
+function isGoods(code,fmt=''){
+  if(code===TRIAL) return false; if(/UPC.?E/i.test(fmt)) return true; if(!validEAN(code)) return false;
+  const c=code.length===12?'0'+code:code.length===14?code.slice(1):code; return !(c.length===8?/^[02]/:/^(2|02|04|05)/).test(c);
+}
+// あと1マスでそろう列。at：待っているマス　n：待っている列の数
+function reachOf(b){ const at=new Set(); let n=0; for(const l of LINES){ const z=l.filter(i=>!b.o[i]); if(z.length===1){ at.add(z[0]); n++ } } return {at,n} }
+// 読んだバーコードを今日の分に入れて、何が起きたかを返す
+function dayRead(code,fmt){
+  const b=bg(), ev={goods:isGoods(code,fmt), dup:b.n.includes(code), d:+code.slice(-1), cell:-1, open:false, lines:[], full:false, cry:0};
+  if(!ev.goods||ev.dup) return ev;
+  b.n.push(code); ev.cell=bingoCard(b.d).indexOf(ev.d); ev.cry=ev.cell<0?CRY.lucky:CRY.read;
+  if(ev.cell>=0&&!b.o[ev.cell]){
+    b.o[ev.cell]=code; ev.open=true; ev.lines=LINES.map((l,i)=>i).filter(i=>!b.ln.includes(i)&&LINES[i].every(k=>b.o[k])); b.ln.push(...ev.lines);
+    ev.full=b.o.every(Boolean); ev.cry+=ev.lines.length*CRY.line+(ev.full?CRY.full:0);
+  }
+  S.cry=(S.cry||0)+ev.cry; return ev;
+}
+const digitsOf=ds=>ds.map(d=>`<em>${d}</em>`).join(ds.length>2?'・':'か');
+const JANFIG='<span class="jan"><s>4901234 56789</s><i>7</i></span>';
+// 変わったマスだけを描き直す（絵がちらつかないように）
+function renderBingo(){
+  const el=$('#bingo'), b=bg(), card=bingoCard(b.d), re=reachOf(b), ds=[...re.at].map(i=>card[i]).sort();
+  if(el.dataset.d!==b.d){ el.dataset.d=b.d; el.innerHTML=`<div class="bgh"><b>今日のビンゴ</b><span>最後の数字でマスが開く</span></div><div class="bgg">${card.map((n,i)=>`<div class="bgc" data-i="${i}"><b>${n}</b></div>`).join('')}</div><div class="bgm"></div>` }
+  el.querySelectorAll('.bgc').forEach((x,i)=>{
+    const code=b.o[i], c=code&&S.chars.find(y=>y.code===code), ln=b.ln.some(k=>LINES[k].includes(i)), pic=c?imgOf(c):'', k=[code,pic.slice(-60),ln,re.at.has(i)].join('|'); if(x.dataset.k===k) return; x.dataset.k=k;
+    if((x.dataset.p||'')!==pic||!code){ x.dataset.p=pic; x.innerHTML=(c?imgN(c):'')+`<b>${card[i]}</b>` }
+    x.className='bgc'+(code?' on':re.at.has(i)?' re':'')+(ln?' ln':'');
+  });
+  const m=el.querySelector('.bgm'), full=b.o.every(Boolean), nm=['','リーチ！','ダブルリーチ！','トリプルリーチ！'][re.n]||`リーチ ×${re.n}！`;
+  const html=full?'<b class="bgr ok">今日のビンゴ 完成！</b><span>明日、新しいカードになります</span>':ds.length?`<b class="bgr">${nm}</b><span${ds.length>3?' class="mny"':''}>最後の数字が ${digitsOf(ds)} ${ds.length>2?'':'のバーコード'}をさがせ</span>`:JANFIG+'<span>この数字と<br>同じマスが開きます</span>';
+  if(m.dataset.h!==html){ m.dataset.h=html; m.innerHTML=html; m.className='bgm'+(ds.length||full?'':' fig') }
+  return ds;
+}
+// 写真で読んだときに、結果の上に出す1行
+const evHTML=ev=>!ev||!ev.cry?'':`<div class="evn">${ev.open?`今日のビンゴ <b>${ev.d}</b> のマスが開いた！ `:''}${ev.lines.length?`<b>${ev.lines.length}列そろった！</b> `:''}結晶 <b>＋${ev.cry}</b></div>`;
+
+// ---------- 結晶で育てる（キャラの画面） ----------
+const lvCost=(lv,ex)=>Math.max(1,Math.ceil((expNeed(lv)-ex)/CRY.exp));
+// goal まで上げるのに必要な結晶。足りなければ、上げられる所まで
+function growPlan(c,goal){ let lv=c.lv, ex=c.exp, cost=0; while(lv<goal){ const p=lvCost(lv,ex); if(cost+p>(S.cry||0)) break; cost+=p; lv++; ex=0 } return {lv,cost} }
+function growHTML(c,msg=''){
+  const have=S.cry||0, h=`<div class="gbh">結晶で育てる<span class="cry">${GEM}<b>${have.toLocaleString()}</b></span></div>${msg?`<div class="gbm">${msg}</div>`:''}`;
+  if(c.lv>=50) return `<div class="growb">${h}<p>このキャラは、いちばん上の Lv50 です。</p></div>`;
+  const one=lvCost(c.lv,c.exp), u=UNLOCK.find(x=>x.lv>c.lv), p=growPlan(c,u.lv);
+  if(one>have) return `<div class="growb">${h}<p>次の Lv${c.lv+1} まで、あと ${GEM}<b>${one-have}</b>。バーコードを読むとたまります。</p></div>`;
+  return `<div class="growb">${h}<div class="row2"><button class="btn sub" onclick="growChar('${c.code}',${c.lv+1})">Lv${c.lv+1} へ<small>${GEM} ${one}</small></button>${p.lv>c.lv+1?`<button class="btn" onclick="growChar('${c.code}',${p.lv})">Lv${p.lv}${p.lv===u.lv?`「${u.t}」`:''} へ<small>${GEM} ${p.cost}</small></button>`:''}</div></div>`;
+}
+window.growChar=(code,goal)=>{
+  const c=S.chars.find(x=>x.code===code); if(!c) return; const l0=c.lv, p=growPlan(c,goal); if(p.lv<=l0) return;
+  S.cry-=p.cost; c.lv=p.lv; c.exp=0; save(); hdr(); sfx('levelup'); buzz(40); if(p.lv-l0>1) voiceSoon('levelup',200);
+  const g=growthOf(c), un=UNLOCK.filter(u=>u.lv>l0&&u.lv<=c.lv).map(u=>`${u.t}${u.k==='sk2'?'「'+g.sk2.name+'」':u.k.startsWith('pas')?'「'+PAS[g[u.k]].n+'」':''}`);
+  const el=$('#modalIn .big'), msg=`Lv${l0} → <b>Lv${c.lv}</b>${un.length?`<span>${un.join('・')} を解放！</span>`:''}`; if(el){ el.outerHTML=bigCard(c,false,msg); const n=$('#modalIn .big'); n.classList.add('lvfx'); countUp(n) }
+  if($('#p-box').classList.contains('on')) renderBox();
+};
+
+// ===================================================================
+// 封印ラッシュ：カメラを開いたまま、かざすたびに1体ずつ仲間になる
+// ===================================================================
+const RSEC=20;             // 次を読むまで、チェインが続く秒数
+let wake=null;             // さがしている間に、画面が消えないようにする
+async function keepAwake(on){ try{ if(!on){ const w=wake; wake=null; if(w) await w.release() } else if(!wake||wake.released) wake=navigator.wakeLock?await navigator.wakeLock.request('screen'):null; if(!RUSH&&wake) keepAwake(false) }catch(e){} }
+const CHEST=`<svg viewBox="0 0 120 100" aria-hidden="true"><defs><linearGradient id="chB" x2="0" y2="1"><stop stop-color="#a8344a"/><stop offset="1" stop-color="#4a0c1c"/></linearGradient><linearGradient id="chG" x2="0" y2="1"><stop stop-color="#fff3b8"/><stop offset=".5" stop-color="#ffc23a"/><stop offset="1" stop-color="#b56c14"/></linearGradient><linearGradient id="chL" x2="0" y1="1" y2="0"><stop stop-color="#fff6b0"/><stop offset="1" stop-color="#fff6b0" stop-opacity="0"/></linearGradient></defs>
+  <path class="lt" d="M20 46L-6-44H126L100 46Z" fill="url(#chL)"/><g><rect x="12" y="42" width="96" height="50" rx="7" fill="url(#chB)" stroke="#2c0a06" stroke-width="3"/><path d="M12 82h96v4a6 6 0 0 1-6 6H18a6 6 0 0 1-6-6z" fill="url(#chG)"/><path d="M22 44h11v47H22zM87 44h11v47H87z" fill="url(#chG)"/></g>
+  <g class="lid"><path d="M12 44V34C12 16 28 8 60 8s48 8 48 26v10z" fill="url(#chB)" stroke="#2c0a06" stroke-width="3"/><path d="M22 44V21q5-5 11-7v30zM98 44V21q-5-5-11-7v30z" fill="url(#chG)"/><path d="M10 38h100v9H10z" fill="url(#chG)" stroke="#5a2a08" stroke-width="1.500"/></g>
+  <g><rect x="42" y="38" width="36" height="28" rx="5" fill="#fffdf2" stroke="#7a4a12" stroke-width="2.500"/><path d="M48 44h3v16h-3zM53 44h1.500v16H53zM57 44h4v16h-4zM63 44h1.500v16H63zM67 44h2v16h-2zM71 44h1.500v16H71z" fill="#1a0c06"/></g></svg>`;
+function startRush(){
+  const R=RUSH={chain:0, best:0, left:0, cry:0, pend:0, got:[], again:0, seen:{}, cand:{}, at:null, near:0, slow:0, hold:0, multi:false, t:performance.now(), idle:performance.now(), job:null, fv:0, quick:false};
+  R.stop=new Promise(r=>R.cut=r);
+  $('#rfx').innerHTML=`<canvas id="rshot"></canvas><div class="rfl"></div><div class="chn" id="chn"><div class="cl"><b>0</b><span>CHAIN!</span></div><div class="tb"><i></i></div></div><div class="cgoal" id="cgoal">${CHEST.replace(/ch([BGL])\b/g,'cg$1')}<span></span></div>
+    <div class="rstrip msg" id="rstrip">枠の中に、バーコードを入れてね。<br>カメラは開いたまま、続けて読めます</div>`;
+  $('#scanner').dataset.ch=0; $('#p-scan').classList.add('rush'); renderBingo(); rushFoot(); hdr(); keepAwake(true); R.tm=setInterval(rushTick,100);
+}
+function rushFoot(){ const R=RUSH; $('#rN').textContent=R.got.length; $('#rC').textContent='＋'+(R.cry-R.pend) }
+function rushTick(){
+  const R=RUSH, now=performance.now(); if(!R) return; const dt=Math.min(300,now-R.t); R.t=now; if(R.hold||document.hidden) return;
+  if(R.chain){ R.left-=dt; $('#chn .tb i').style.transform=`scaleX(${Math.max(0,R.left/RSEC/1000)})`; $('#chn').classList.toggle('low',R.left<5000); if(R.left<=0){ R.chain=0; rushChain() } }
+  if(now-R.idle>300000) endRush();      // 5分読まなかったら、電池のために終わる
+}
+function rushChain(pop){
+  const R=RUSH, e=$('#chn'), n=R.chain; e.classList.toggle('on',n>0); $('#scanner').dataset.ch=n>=20?4:n>=10?3:n>=5?2:n>=2?1:0; $('#cgoal').classList.toggle('on',n>0); if(!n) return;
+  e.querySelector('b').textContent=n; $('#cgoal span').textContent=n%10?`あと${10-n%10}`:'宝箱！'; $('#cgoal').classList.toggle('near',n%10>=7||n%10===0); $('#chn .tb i').style.transform='none'; e.classList.remove('low');
+  if(pop){ e.classList.remove('pop'); void e.offsetWidth; e.classList.add('pop') }
+}
+// 下の帯。c：キャラ　r：右に出す文
+function rushStrip(cls,html,rc='#6a7ab8'){ const s=$('#rstrip'); if(!s) return; s.className='rstrip'; void s.offsetWidth; s.style.setProperty('--rc',rc); s.innerHTML=html; s.className='rstrip '+cls; const b=s.querySelector('.rsn b'); if(b&&b.scrollWidth>b.clientWidth) b.style.fontSize=Math.max(10,Math.floor(parseFloat(getComputedStyle(b).fontSize)*b.clientWidth/b.scrollWidth*2)/2)+'px' }
+const rushRow=(c,r)=>`<div class="rsp">${imgN(c)}</div><div class="rsn"><small>${c.rar}・${ELNAME[T(c).el]}${c.shiny?' ★色違い':''}</small><b>${esc(c.base||c.name)}</b></div><div class="rsm">${r}</div>`;
+const rushCol=c=>RAR.find(x=>x.r===c.rar).col;
+function rushDecode(code){ const s=$('#rstrip'), t0=performance.now(); rushStrip('dec',code,'#4fd8ff'); (function f(){ if(!s.classList.contains('dec')) return; const n=(performance.now()-t0)/26; s.textContent=code.split('').map((x,i)=>i<n?x:Math.floor(Math.random()*10)).join(''); requestAnimationFrame(f) })() }
+// 線の向き。r：右はし　l：左はし　w：長さ　ux,uy：右向き　c：まんなか
+function axisOf(q){ if(!q||q.length!==4) return null; const mid=(a,b)=>({x:(a.x+b.x)/2,y:(a.y+b.y)/2}), r=mid(q[1],q[2]), l=mid(q[0],q[3]), w=Math.hypot(r.x-l.x,r.y-l.y); return w>1?{r,l,w,ux:(r.x-l.x)/w,uy:(r.y-l.y)/w,c:mid(r,l)}:null }
+// a が b と同じバーコードの上か。2：同じ　1：すぐ近く　0：べつの場所
+function samePlace(a,b){ if(!a||!b) return 0; const dx=a.c.x-b.c.x, dy=a.c.y-b.c.y, u=Math.abs(dx*b.ux+dy*b.uy)/b.w, v=Math.abs(dy*b.ux-dx*b.uy)/b.w; return u>.6||v>.6?0:v<.25?2:1 }
+const luma=()=>{ const W=scv.width, H=scv.height, D=sctx.getImageData(0,0,W,H).data; return (x,y)=>{ x=Math.round(x); y=Math.round(y); return x<0||y<0||x>=W||y>=H?-1:D[(y*W+x)*4+1] } };
+// 両わきが白いか（となりに線が続いていないか）。n：線の数
+function sideClear(A,n){
+  const m=A?A.w/n:0; if(m<.7) return false; const L=luma(); let a=255, b=0; for(let i=1;i<n;i+=.5){ const v=L(A.l.x+A.ux*i*m,A.l.y+A.uy*i*m); if(v>=0){ if(v<a) a=v; if(v>b) b=v } }
+  const line=(p,s)=>[-2,0,2].filter(t=>{ for(let i=2;i<6;i+=.25) if(L(p.x+s*A.ux*i*m-A.uy*t,p.y+s*A.uy*i*m+A.ux*t)<(a+b)/2) return true; return false }).length>1; return !line(A.r,1)&&!line(A.l,-1);
+}
+// 1コマで見えたバーコードから、まだ今日読んでいないものを1つ選ぶ。
+// ぼけたり傾いたりすると、別の番号に読めることがある。まちがえると台帳に残ってしまうので、
+//   ・同じ番号に何度か読めたときだけ信じる（日本の商品と本は2回、ほかは5回。まちがえたときは、海外の番号に見えることがほとんどのため）
+//   ・同じ場所で2つの番号が読めたときは、2回以上多く読めたほうを信じる
+//   ・もう読んだバーコードと同じ場所に見えた別の番号は、信じない
+//   ・UPC-E（海外の短い番号）は、日本の商品の左半分とそっくりなので、両わきが白いときだけ信じる
+function rushSee(rs){
+  const R=RUSH, now=performance.now(), rest=[]; let more=false; R.near=0;
+  for(const r of rs){
+    const qr=/QR/i.test(r.format||''), t=qr?r.text.trim():r.text.replace(/\D/g,'');
+    if(qr){ if(/^BB[R1]\|/.test(t)){ endRush(false).then(()=>handleCode(t)); return } more=true; continue }     // 商品の箱に印刷されたQRは、読まない
+    if(t.length<6) continue;
+    const goods=isGoods(t,r.format), own=S.chars.find(c=>c.code===t), prev=R.seen[t]||0, A=axisOf(r.q);
+    if(goods?bg().n.includes(t):own){                                                               // もう読んだもの。うつし続けているあいだは、だまっている
+      more=true; R.at={A,now}; R.seen[t]=now; if(now-prev<2500) continue; R.idle=now; sfx('ng');
+      if(own) rushStrip('dup in',rushRow(own,goods?'今日はもう<br>読みました':'もう仲間です'),rushCol(own)); else rushStrip('msg','今日はもう読みました'); continue;
+    }
+    rest.push({r,t,A});
+  }
+  for(const {r,t,A} of rest){
+    const f=r.format||'', at=R.at&&now-R.at.now<450?samePlace(A,R.at.A):0; if(at===2||/UPC.?E|EAN.?8/i.test(f)&&!sideClear(A,/UPC/i.test(f)?51:67)) continue;
+    const k=R.cand[t], n=k&&now-k.at<900?k.n+1:1, rival=Object.keys(R.cand).reduce((a,x)=>{ const v=R.cand[x]; return x!==t&&now-v.at<900&&samePlace(A,v.A)===2?Math.max(a,v.n):a },0);
+    R.cand[t]={n,A,at:now}; if(n<Math.max((/EAN.?13|UPC.?A/i.test(f)&&/^(4[59]|97[89])/.test(t)?2:5)+at*2,rival&&rival+2)){ R.near=scanBand?1:2; continue }
+    R.cand={}; R.near=0; R.at={A,now}; R.idle=now; R.multi=false; R.hold=1; R.job=rushRead(t,r.format,r.q).catch(e=>console.error(e)).then(()=>{ R.hold=0; R.job=null; R.seen[t]=performance.now(); $('#scanner').classList.remove('hit'); $('#sfx').className='' }); return;
+  }
+  R.multi=more;     // 読まないものがうつっているときは、ほかのバーコードもさがす（本の裏のように2つ並んでいるとき）
+}
+// 最後の数字の場所（scv の中の位置）。右はしの線を上下にたどって向きを決め、線がとぎれた所のすぐ下
+function lastDigit(q,fmt,len){
+  const A=axisOf(q), upc=/UPC/i.test(fmt), n=/UPC.?E/i.test(fmt)?51:len===8?67:95; if(!A||A.w<n*.8) return null; const {r,w}=A, L=luma();
+  const range=(f,i,e,st)=>{ let a=255, b=0; for(;i<=e;i+=st){ const v=f(i); if(v<0) continue; if(v<a) a=v; if(v>b) b=v } return [a,b] };
+  let {ux,uy}=A, m=w/n; const [lo,hi]=range(i=>L(r.x+ux*i*m,r.y+uy*i*m),-4,3,.25), th=(lo+hi)/2;
+  const edge=(t,o,k)=>{ for(let d=0;d<=k;d+=.5) for(const p of [o+d,o-d]){ const x=r.x+ux*p-uy*t, y=r.y+uy*p+ux*t; if(L(x-ux,y-uy)<th&&L(x+ux,y+uy)>=th) return p } return null };    // 線から白への変わり目（t：下へ　o：右へ）
+  const o0=edge(0,0,m*2+3);
+  if(o0!==null){
+    const go=s=>{ let o=o0, at=[0,o0]; for(let t=1,miss=0;t<w*.8&&miss<3;t++){ const e=edge(s*t,o,3); if(e===null) miss++; else { miss=0; o=e; at=[s*t,o] } } return at }, a=go(-1), b=go(1);
+    r.x+=ux*o0; r.y+=uy*o0; if(b[0]-a[0]>7){ const k=(b[1]-a[1])/(b[0]-a[0]), nx=-uy+k*ux, ny=ux+k*uy, z=Math.hypot(nx,ny), vx=ny/z, vy=-nx/z; m*=ux*vx+uy*vy; ux=vx; uy=vy }
+  }
+  const con=s=>{ const [a,b]=range(i=>L(r.x+(ux*i-uy*s)*m,r.y+(uy*i+ux*s)*m),-10,-3,.25); return b-a }, base=Math.max(con(-1),con(0),con(1)); let s=0; if(base>40){ while(s<75&&con(s)>base*.5) s+=.5; if(s>=75) s=3 }
+  const i=upc?5:-6.5, e=s+(upc?1:5); return {x:r.x+(ux*i-uy*e)*m,y:r.y+(uy*i+ux*e)*m};
+}
+// 読み取った瞬間の画面を止めて、最後の数字に丸をつける。丸の場所（画面の中の位置）を返す
+function rushShot(q,d,cls,fmt,len){
+  const box=$('#scanner').getBoundingClientRect(), cv=$('#rshot'), bw=box.width, bh=box.height, k=bw/(scv.width||bw), low=$('#rstrip').offsetTop;
+  let at=null; try{ cv.width=scv.width; cv.height=scv.height; cv.getContext('2d').drawImage(scv,0,0); if(q&&q.length===4) at=lastDigit(q,fmt,len) }catch(e){} cv.className='on';
+  const f=$('#rfx .rfl'); f.classList.remove('go'); void f.offsetWidth; f.classList.add('go');
+  const x=Math.max(32,Math.min(bw-38,at?at.x*k:bw*.8)), y=Math.max(32,Math.min(low-24,at?at.y*k:bh*.6));
+  const o=document.createElement('div'); o.className='rring '+cls+(y>low-66?' hi':''); o.style.left=x+'px'; o.style.top=y+'px'; o.innerHTML=d+(cls==='hot'?'<span>これだ！</span>':''); $('#rfx').appendChild(o);
+  return {x:box.left+x,y:box.top+y,done(){ o.remove(); cv.className='off' }};
+}
+// 数字がビンゴのマスへ飛ぶ
+function rushFly(d,a,el){
+  const r=el.getBoundingClientRect(), x=document.createElement('div'), tx=r.left+r.width/2, ty=r.top+r.height/2, at=(p,q,s)=>`translate(${p}px,${q}px) translate(-50%,-50%) scale(${s})`; x.className='rfly'; x.textContent=d; $('#p-scan').appendChild(x);
+  const n=x.animate([{transform:at(a.x,a.y,1.1)},{transform:at((a.x*2+tx)/3+(a.x>tx?24:-24),Math.min(a.y,ty)-26,1.9),offset:.4},{transform:at(tx,ty,.9)}],{duration:380,easing:'cubic-bezier(.45,0,.7,1)',fill:'forwards'});
+  return Promise.race([n.finished.catch(()=>0),sleep(700)]).then(()=>x.remove());
+}
+function rushBurst(el,cols,n=14){ const r=el.getBoundingClientRect(); for(let i=0;i<n;i++){ const s=document.createElement('i'), a=i/n*6.283+Math.random()*.4, l=46+Math.random()*60, x=r.left+r.width/2, y=r.top+r.height/2; s.className='rspk'; s.style.background=cols[i%cols.length]; s.style.boxShadow='0 0 8px '+cols[i%cols.length]; $('#p-scan').appendChild(s);
+  s.animate([{transform:`translate(${x}px,${y}px) scale(1.4)`,opacity:1},{transform:`translate(${x+Math.cos(a)*l*1.3}px,${y+Math.sin(a)*l+16}px) scale(.2)`,opacity:0}],{duration:520+Math.random()*260,easing:'cubic-bezier(.1,.7,.4,1)',fill:'forwards'}).onfinish=()=>s.remove(); setTimeout(()=>s.remove(),1200) } }
+function cryPop(n){ hdr(); if(!RUSH) return; rushFoot(); const p=$('#rCry'); p.classList.remove('up'); void p.offsetWidth; p.classList.add('up'); const s=document.createElement('span'); s.className='cryp'; s.textContent='＋'+n; p.appendChild(s); setTimeout(()=>s.remove(),1100); sfx('gem') }
+
+// 1本読んだときの流れ：丸をつける → 仲間になる → 数字が飛んでマスが開く → そろったら BINGO → 10ごとに宝箱
+async function rushRead(code,fmt,q){
+  const R=RUSH, live=()=>RUSH===R&&!R.quick, nap=ms=>R.quick?0:Promise.race([sleep(ms),R.stop]);
+  renderBingo(); const goods=isGoods(code,fmt), b=bg(), d=+code.slice(-1), cell=goods?bingoCard(b.d).indexOf(d):-1, re0=reachOf(b), hot=re0.at.has(cell), first=!S.chars.length; let c=S.chars.find(x=>x.code===code); const own=!!c;
+  $('#scanner').classList.add('hit'); sfx('scan'); buzz(40); const ring=rushShot(q,d,!goods?'no':hot?'hot':cell<0?'cr':'',fmt,code.length); if(hot) setTimeout(()=>sfx('ok'),140); rushDecode(code);
+  const t0=performance.now(); let big=false;
+  if(!own){
+    c=makeChar(code); big=RORD[c.rar]>=3||first; const ck=claimChar(c); let show=null; if(big){ await nap(520); if(live()) show=playSummon(c,1) }
+    // 台帳に聞いて、先に見つけた人がいれば同じキャラにする。返事が遅いときは先に進み、届いたときに合わせる
+    const r=await Promise.race([ck,sleep(big?2600:R.slow>1?300:1200)]);
+    if(r){ c=applyClaim(c,r); R.slow=0 } else { R.slow++; const c0=c; ck.then(x=>x&&rushLate(R,c0,x)) }
+    S.chars.push(c); if(S.party.length<PMAX&&canJoin(code,S.party)) S.party.push(code); R.got.push(code); if(show) await show;
+  }
+  const ev=dayRead(code,fmt); let chest=0;
+  if(ev.goods){ R.chain++; if(own) R.again++; R.best=Math.max(R.best,R.chain); if(R.chain%10===0){ R.pend=chest=Math.min(50,10+R.chain); S.cry+=chest } }
+  R.cry+=ev.cry+chest; save();
+  if(!live()) return;
+  const im=new Image(); im.src=imgOf(c); await Promise.race([im.decode().catch(()=>0),nap(700)]); await nap((hot?620:430)-(performance.now()-t0));
+  if(big&&live()) await rushBig(c,first);
+  if(!live()) return;
+  const wf=!own&&c.first; if(wf&&!R.fv){ R.fv=1; if(!big&&c.rar!=='SR') voiceSoon('first',250) }
+  rushStrip('in',rushRow(c,own?'おかえり！':(wf?'<em>👑 世界初！</em>':'')+'仲間になった！'+(!goods?'<small>ごほうびなし</small>':cell<0&&!wf?'<small class="x2">結晶2倍！</small>':'')),rushCol(c));
+  if(!big&&!own&&c.rar==='SR'){ sfx('pillar','SR'); voiceSoon('sr',120); rushBurst($('#rstrip'),['#c06bff','#fff'],18) }
+  $('#rN').textContent=R.got.length;
+  if(goods){ R.left=RSEC*1000; rushChain(1); sfx('chain',R.chain) } else sfx('sel');
+  if(ev.cell>=0){ const el=$(`#bingo .bgc[data-i="${ev.cell}"]`); setTimeout(()=>ring.done(),60); await rushFly(d,ring,el); if(!live()) return; renderBingo(); el.classList.remove('pop','bump'); void el.offsetWidth; el.classList.add(ev.open?'pop':'bump'); setTimeout(()=>el.classList.remove('pop','bump'),500); if(ev.open){ sfx('cell'); buzz(20); rushBurst(el,['#ffd25a','#fff','#ff8a3d']) } }
+  else { await nap(260); ring.done() }
+  if(!live()) return;
+  if(ev.cry) cryPop(ev.cry); if(ev.lines.length) await bingoHit(ev,nap);
+  if(chest&&live()) await rushChest(chest,R.chain,nap);
+  const re=reachOf(bg()); if(live()&&ev.open&&!ev.full&&re.n&&(re.n>re0.n||[...re.at].some(i=>!re0.at.has(i)))){ await nap(160); if(!live()) return; const m=$('#bingo .bgm'); m.classList.remove('new'); void m.offsetWidth; m.classList.add('new'); sfx('reach'); buzz([30,40,30]) }
+}
+// 台帳の返事があとから届いたとき。先に見つけた人の絵と違っていたら、入れ替える
+function rushLate(R,c0,r){
+  const i=S.chars.indexOf(c0); if(i<0) return; const lv=c0.lv, ex=c0.exp, n=applyClaim(c0,r); n.lv=lv; n.exp=ex; S.chars[i]=n; save(); R.slow=0; renderBingo();
+  const s=$('#rstrip .rsn'); if(RUSH===R&&n!==c0&&s&&R.got[R.got.length-1]===n.code) rushStrip('in',rushRow(n,(n.first?'<em>👑 世界初！</em>':'')+'仲間になった！'),rushCol(n));
+}
+function bingoHit(ev,nap){
+  const g=$('#bingo .bgg'), G=g.getBoundingClientRect(), mid=i=>{ const r=g.children[i].getBoundingClientRect(); return [r.left-G.left+r.width/2,r.top-G.top+r.height/2,r.width] }, bs=ev.lines.map(k=>{ const [x0,y0,w]=mid(LINES[k][0]), [x1,y1]=mid(LINES[k][2]), a=Math.atan2(y1-y0,x1-x0), l=Math.hypot(x1-x0,y1-y0), e=Math.min(w*.4,30), s=document.createElement('i'); s.className='bgbeam'; Object.assign(s.style,{left:x0-Math.cos(a)*e+'px',top:y0-Math.sin(a)*e-4+'px',width:l+e*2+'px',transform:`rotate(${a}rad)`}); g.appendChild(s); return s });
+  const o=document.createElement('div'); o.className='bgo'; o.innerHTML=`<b>${ev.full?'COMPLETE!':ev.lines.length>1?ev.lines.length+'列 BINGO!':'BINGO!'}</b><span>結晶 ＋${ev.lines.length*CRY.line+(ev.full?CRY.full:0)}</span>`; $('#bingo').appendChild(o);
+  sfx('line',ev.lines.length); if(ev.full) setTimeout(()=>sfx('win'),500); buzz([40,30,80]); rushBurst($('#bingo .bgg'),['#ffd25a','#ff5ac8','#4fd8ff','#7dffb0','#fff'],ev.full?44:24);
+  return Promise.resolve(nap(ev.full?2300:1350)).then(()=>{ o.remove(); bs.forEach(s=>s.remove()) });
+}
+async function rushChest(n,ch,nap){
+  const e=document.createElement('div'); e.className='rchest'; e.innerHTML=CHEST+`<b>${GEM} ＋${n}</b>`; $('#rfx').insertBefore(e,$('#rstrip')); sfx('chest'); buzz([20,60,20,60,20]);
+  await nap(820); e.classList.add('open'); buzz(120); rushBurst(e,['#8ff0ff','#fff','#ffd25a'],26); if(RUSH) RUSH.pend=0; cryPop(n); await nap(1150); e.classList.add('out'); setTimeout(()=>e.remove(),260); const s=$('#cgoal span'); if(s){ s.textContent='あと10'; $('#cgoal').classList.remove('near') }
+}
+// SSR・UR と、はじめての1体。タップか、少し待つと先へ進む
+function rushBig(c,first){
+  return new Promise(res=>{
+    const el=document.createElement('div'); el.id='rbig'; el.style.setProperty('--rc',rushCol(c));
+    el.innerHTML=`<div class="rb0"></div><div class="rbt">${c.rar==='UR'?'伝説の封印が解かれた！':c.rar==='SSR'?'SSR ブレイバー解放！':'はじめての仲間！'}</div><div class="rbp">${imgN(c)}</div><div class="rbr">${c.rar}</div><div class="rbn">${name2(c)}</div>${c.first?'<div class="rbf">👑 世界初！</div>':''}<div class="rbs">タップで つづける</div>`;
+    document.body.appendChild(el); voiceSoon(({UR:'ur',SSR:'ssr'})[c.rar]||'newchar',200); let done=0;
+    const sx=$('#sfx'); if(sx.classList.contains('on')){ el.style.animation='none'; const a=sx.animate([{opacity:1},{opacity:0}],{duration:220,fill:'forwards'}); Promise.race([a.finished.catch(()=>0),sleep(500)]).then(()=>{ sx.className=''; a.cancel() }) }
+    const end=()=>{ if(done) return; done=1; el.classList.add('out'); setTimeout(()=>{ el.remove(); res() },230) }; setTimeout(()=>el.onclick=end,450); setTimeout(end,first?3600:3000);
+  });
+}
+// おわる：世界初があれば、まとめて WORLD FIRST の演出 → 結果
+async function endRush(show=true){
+  const R=RUSH; if(!R||R.quick) return; R.quick=true; R.cut(); clearInterval(R.tm); scanOn=false; if(R.job) await Promise.race([R.job,sleep(3000)]);
+  stopCam(); RUSH=null; keepAwake(false); $('#p-scan').classList.remove('rush'); $('#rfx').innerHTML=''; document.querySelectorAll('.rfly,.rspk,.bgo,.bgbeam').forEach(x=>x.remove()); $('#scanner').removeAttribute('data-ch'); window.scrollTo(0,0); renderBingo(); renderRecent(); hdr();
+  const rec=R.best>(S.bestCh||0)&&R.best>1; if(rec){ S.bestCh=R.best } save();
+  if(!show||!(R.got.length||R.again)) return;
+  const got=R.got.map(x=>S.chars.find(c=>c.code===x)).filter(Boolean).sort((x,y)=>RORD[y.rar]-RORD[x.rar]), wf=got.filter(c=>c.first), ds=[...reachOf(bg()).at].map(i=>bingoCard(bg().d)[i]).sort();
+  if(wf.length){ roomModal(''); await firstDiscovery(wf[0],wf) }     // うしろは暗い幕
+  roomModal(`<div class="rpanel win rushres"><div class="rtitle win"><span>封印ラッシュ</span></div>
+    <div class="rsts"><div>仲間になった<b class="cu">${got.length}</b></div><div>${rec?'<span class="rnew">自己ベスト！</span>':'最高'}<b>${R.best}<small>CHAIN</small></b></div><div>結晶<b class="cu">+${R.cry}</b></div></div>
+    ${got.length?`<div class="rgot">${got.map(c=>`<div class="mini r-${c.rar}" data-code="${c.code}">${imgN(c)}<div class="rar" style="color:${rushCol(c)}">${c.rar}</div>${c.first?'<span class="wf">👑</span>':''}</div>`).join('')}</div>`:''}
+    <div class="rbg">今日のビンゴ　<span>${bg().o.every(Boolean)?'<b style="color:#ffe08a">完成！</b>':ds.length?`リーチ！ ${digitsOf(ds)} をさがそう`:`${bg().o.filter(Boolean).length} / 9 マス`}</span></div></div>
+    <button class="btn red" id="rAgain">もう一度スキャン</button><button class="btn sub" onclick="closeModal()">閉じる</button>`);
+  countUp($('#modalIn')); sfx('levelup'); const html=$('#modalIn').innerHTML;
+  const bind=()=>{ $('#rAgain').onclick=()=>{ closeModal(); openCam() }; document.querySelectorAll('.rgot .mini').forEach(m=>m.onclick=()=>{ const c=S.chars.find(x=>x.code===m.dataset.code); roomModal(bigCard(c,false,true)+'<button class="btn sub" id="rBack">もどる</button>'); $('#modal').scrollTop=0; $('#rBack').onclick=()=>{ roomModal(html); bind() } }) }; bind();
+}
+
 function startVsQR(t){
   window.__qrMode=false;
   const [,nm,tl,list]=t.split('|'); const name=decodeURIComponent(nm||'');
@@ -5167,17 +5628,22 @@ function confetti(){ const W=$('#battle').clientWidth, cols=['#ffd25a','#ff5ac8'
 
 // ---------- 遊び方ガイド ----------
 const HELP=[
- {t:'① バーコードを読む',h:`<p>お菓子・飲み物・本など、身の回りのバーコードを<b>「封印をスキャン」</b>で読むと、その中に封じられた<b>ブレイバー（キャラ）</b>が目覚めます。</p>
+ {t:'① バーコードを読む',h:`<p>お菓子・飲み物・本など、身の回りのバーコードを<b>「封印をスキャン」</b>で読むと、その中に封じられた<b>ブレイバー（キャラ）</b>が目覚めます。<b>カメラは開いたまま、続けて何本でも</b>読めます。</p>
   <p>どのバーコードから誰が出るかは決まっていて、<b>世界中の誰が読んでも同じキャラ</b>。一番最初に読んだ人は<b>「第一発見者」</b>として名前と日時が永久に残ります。</p>
   <div class="hx"><span class="rr" style="color:#9aa0b0">N</span><span class="rr" style="color:#4fa3ff">R</span><span class="rr" style="color:#c06bff">SR</span><span class="rr" style="color:#ffd25a">SSR</span><span class="rr" style="color:#ff5ac8">UR</span><small>← 右ほどレア（URは約1%）</small></div>
   <p class="muted">同じ数字が4つ以上並ぶ「ゾロ目」はレア度アップ。色違い（★）は50本に1本。</p>`},
- {t:'② パーティーを組む',h:`<p>最大<b>9人</b>を<b>3×3の陣形</b>に並べます。</p>
+ {t:'② 次々読む（ビンゴと結晶）',h:`<div class="bgm fig" style="margin:2px 0 12px;font-size:14px">${JANFIG}<span>数字の<b>いちばん右</b>が「最後の数字」</span></div>
+  <ul><li><b>今日のビンゴ</b>：最後の数字と同じマスが開き、3つ並ぶと1列。赤く光ったリーチの数字は、<b>読む前に目でさがせます</b>。カードは毎日新しくなります</li>
+  <li><b>チェイン</b>：${RSEC}秒以内に次を読むと伸びます。10ごとに宝箱。切れても損はしません</li>
+  <li><b>封印の結晶</b> ${GEM}：キャラの画面で、レベルを上げるのに使います。1本読むと${CRY.read}（カードにない数字は${CRY.lucky}）、1列で${CRY.line}、全部開くと${CRY.full}</li></ul>
+  <p class="muted">同じバーコードは1日1回まで。前に読んだものも、次の日にはまた使えます。会員証や荷物の伝票の番号は、ごほうびの対象外です。お店の売り場では読まず、家にあるもので楽しんでください。</p>`},
+ {t:'③ パーティーを組む',h:`<p>最大<b>9人</b>を<b>3×3の陣形</b>に並べます。</p>
   <p><b>駒を指でつかんで別のマスへ動かすと配置換え</b>できます。</p>
   <div class="hgrid"><span>前衛</span><i></i><i></i><i></i><span>中衛</span><i></i><i></i><i></i><span>後衛</span><i></i><i></i><i></i></div>
   <ul><li><b>前衛</b>ほど狙われやすく、<b>後衛</b>ほど受けるダメージが小さい（前100%・中90%・後80%）</li>
   <li>左上（前衛の左）が<b>リーダー</b>。リーダースキルがチーム全体にかかります</li>
   <li>強いランクほど入れられる人数に上限があります：<b>SSS・SS 1人／S・AA 2人／A 3人／B 4人／C・D 自由</b></li></ul>`},
- {t:'③ バトルの流れ',h:`<p><b>速い順</b>に1人ずつ行動します。順番は画面のまん中に並んでいます。自分の番が来たら、下のボタンで選びます。</p>
+ {t:'④ バトルの流れ',h:`<p><b>速い順</b>に1人ずつ行動します。順番は画面のまん中に並んでいます。自分の番が来たら、下のボタンで選びます。</p>
   <ul><li><b>攻撃</b>：はじめから選ばれています。<b>敵をタップするだけ</b>で攻撃。たおせそうな敵には印が出ます</li>
   <li><b>スキル</b>：まわりの輪がたまると使えます（数字は残りターン）。1回押すと中身が出て、<b>敵をタップ</b>か<b>もう一度押す</b>と発動。キャラごとに<b>発動条件</b>があります</li>
   <li><b>覚醒</b>：Lv30で使えるようになる2つ目のスキル</li>
@@ -5186,15 +5652,16 @@ const HELP=[
   <li><b>コンボ</b>：となりの味方が、自動で追撃や応援をしてくれます</li>
   <li><b>奥義</b>：Lv50で解放。HP50%以下か5ターン目に自動で発動</li></ul>
   <p>駒を<b>長押し</b>すると、その駒のスキルや効果が見られます。<b>AUTO</b>でおまかせ、<b>×2</b>で早送り。</p>`},
- {t:'④ 属性の相性',h:`<p>有利な相手には<b>1.5倍</b>、不利だと0.7倍。自分の番になると、敵の駒に<b>「有利」「不利」</b>と出ます。</p>
+ {t:'⑤ 属性の相性',h:`<p>有利な相手には<b>1.5倍</b>、不利だと0.7倍。自分の番になると、敵の駒に<b>「有利」「不利」</b>と出ます。</p>
   <div class="hring">🔥炎 → 🌪風 → ⛰地 → ⚡雷 → 💧水 → 🔥炎</div>
   <p>✨光 と 🌑闇 はお互いに1.5倍。⚙鋼 は有利も不利もなし。</p>
   <p><b>属性ごとの特性</b>（自動で発動）</p><ul class="eltl">${Object.keys(ELTRAIT).map(k=>`<li>${EL[k]}<b>${ELNAME[k]}「${ELTRAIT[k].n}」</b>：${ELTRAIT[k].d}</li>`).join('')}</ul>
   <p class="muted">会心は1.6倍。バトルの駒は、左上が属性、右上の★が「スキルが使える」、王冠がリーダーの印です。</p>`},
- {t:'⑤ 育てる',h:`<ul><li>勝つと<b>経験値</b>。キャラはLv50まで上がり、<b>Lv10 特性／Lv20 スキル強化／Lv30 覚醒スキル／Lv40 特性／Lv50 奥義</b>が解放</li>
+ {t:'⑥ 育てる',h:`<ul><li>勝つと<b>経験値</b>。キャラはLv50まで上がり、<b>Lv10 特性／Lv20 スキル強化／Lv30 覚醒スキル／Lv40 特性／Lv50 奥義</b>が解放</li>
+  <li>たまった<b>封印の結晶</b> ${GEM} でも、レベルを上げられます。「ボックス」でキャラを選んでください</li>
   <li>勝つほど<b>チームLv</b>が上がり、パーティー全員が強くなります（HP・攻撃・防御アップ、会心、コンボ率、バリアなど）</li>
   <li><b>バーコードタワー</b>を1階ずつ登ろう。5階ごとにボス</li></ul>`},
- {t:'⑥ 友だちと対戦',h:`<p>バトル画面の<b>「近くの人と通信対戦」</b>：</p>
+ {t:'⑦ 友だちと対戦',h:`<p>バトル画面の<b>「近くの人と通信対戦」</b>：</p>
   <ol><li>片方が<b>「対戦部屋をつくる」</b>→QRが出る</li><li>もう片方が<b>「相手のQRを読む」</b>（部屋番号の入力でもOK）</li><li>VS演出のあと、2人の画面で<b>同じバトル</b>が始まる。行動は自分で選ぶ（1手30秒）</li></ol>
   <p class="muted">右上の 🔊 を押すたびに「全部あり → 音楽だけなし → 音なし」と変わります。？ でこの説明をいつでも見られます。</p>`},
 ];
@@ -5236,7 +5703,7 @@ document.addEventListener('click',e=>{ if(e.target.closest('.btn,nav button,.hb'
 })();
 
 // 初期表示
-hdr();
+hdr(); renderBingo();
 if(!S.chars.length){ $('#scanMsg').innerHTML='まずは手元の商品のバーコードを読み込んでみよう！<br>（お試し：<a href="#" style="color:var(--acc)" onclick="summon(\'4901234567894\');return false">4901234567894</a>）'; }
 </script>
 </body>
