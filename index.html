@@ -410,6 +410,18 @@ header .coins{font-size:11px;white-space:nowrap;overflow:hidden;text-overflow:el
 .finder.first .fl{color:#6a3a00}.finder.first b{color:#2a1400;font-size:24px}.finder.first small{color:#5a3400}
 .finder.first::after{content:'';position:absolute;inset:0;background:linear-gradient(115deg,transparent 35%,#ffffffaa 50%,transparent 65%);transform:translateX(-120%);animation:sweep 2.6s ease-in-out infinite}
 /* 世界初の演出 */
+/* 引き継ぎ */
+.mvh{display:flex;align-items:center;justify-content:space-between;margin:-4px 0 4px}.mvh .btn{width:auto;margin:0;padding:8px 16px;font-size:13px}.mvs2 small{display:block;font-size:12px;font-weight:600;margin-top:2px}
+.mvcode{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:min(7.2vw,30px);font-weight:900;letter-spacing:.04em;text-align:center;white-space:nowrap;background:#000;color:#ffd25a;border-radius:12px;padding:14px 4px;-webkit-user-select:all;user-select:all}
+.mvo .muted li{margin:4px 0}#iMv{text-transform:uppercase}#iMv::placeholder{text-transform:none}
+#mvs{position:fixed;inset:0;z-index:97;overflow-y:auto;background:radial-gradient(circle at 50% 30%,#1c2f6e,#070a1c 70%);display:flex;padding:calc(18px + env(safe-area-inset-top)) 18px calc(18px + env(safe-area-inset-bottom));overscroll-behavior:contain;animation:fin .25s both}
+.mvw{position:relative;margin:auto;width:100%;max-width:420px;text-align:center}.mvw h2{position:relative;font-size:min(7.4vw,30px);line-height:1.35;font-weight:900;margin:14px 0 8px}.mvw h2 b{color:var(--gold);font-size:1.35em}.mvw p{position:relative;font-size:14px;line-height:1.75;margin:8px 0 14px}.mvw>.btn{position:relative}
+.mvm{color:#cfe0ff;font-weight:700}.mvm .gem{width:14px;height:15px;vertical-align:-2px;margin-right:3px}
+.mvg{position:absolute;left:50%;top:26%;width:130vmax;height:130vmax;margin:-65vmax;background:radial-gradient(closest-side,#7fc4ff33,transparent 60%),repeating-conic-gradient(#ffffff10 0 8deg,transparent 8deg 20deg);-webkit-mask:radial-gradient(closest-side,#000 20%,transparent 70%);mask:radial-gradient(closest-side,#000 20%,transparent 70%);animation:srot 40s linear infinite;pointer-events:none}
+.mvf{position:relative;display:grid;grid-template-columns:repeat(3,1fr);gap:8px;width:min(66vw,38vh,260px);margin:0 auto}.mvf i{display:block;aspect-ratio:1;border-radius:14px;overflow:hidden;border:2px solid #9fd0ff;box-shadow:0 4px 14px #0008;animation:mvin .55s var(--d) cubic-bezier(.2,1.4,.4,1) both}.mvf img{display:block;width:100%;height:100%;object-fit:cover}
+@keyframes mvin{0%{opacity:0;transform:translate(60vw,-6px) rotate(9deg)}100%{opacity:1;transform:none}}
+.mvadd{display:flex;align-items:center;justify-content:center;gap:12px;margin:16px 0}.mvadd div{flex:1;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px 6px;font-weight:700}.mvadd small{display:block;color:var(--sub);font-size:12px}.mvadd b{font-size:28px;color:var(--gold);margin-right:2px}.mvadd i{font-style:normal;font-size:24px;font-weight:900}
+.mvi{position:relative;text-align:left;font-size:13px;line-height:1.6}.mvi ol{margin:6px 0 4px;padding-left:1.4em}.mvi li{margin:4px 0}.mvi svg{width:17px;height:17px;vertical-align:-3px;color:#6fc0ff}.mvi .btn{font-size:13px;padding:11px 6px;margin-bottom:0}
 #fdx{position:fixed;inset:0;z-index:95;background:#05040c;display:flex;align-items:center;justify-content:center;overflow:hidden;animation:fin .2s both}
 #fdx.out{animation:fout .35s forwards}
 @keyframes fout{to{opacity:0}}
@@ -1339,7 +1351,7 @@ nav button.dot b{position:relative}nav button.dot b::after{content:'';position:a
 <section class="page" id="p-dex">
   <div class="tabs" id="dexTabs"></div>
   <div class="box">
-    <div style="font-weight:800">ブレイバー図鑑</div>
+    <div class="mvh"><b>ブレイバー図鑑</b><button class="btn sub" id="bMove">引き継ぎ</button></div>
     <div class="muted" id="dexInfo"></div>
   </div>
   <div class="grid" id="dexGrid"></div>
@@ -3689,7 +3701,7 @@ var qrcode = function() {
 /*__DATA__*/
 window.SPECIAL=[{"id":"my_01","kind":"myth","type":"blaze","name":"煌陽神ソルヴァレオ","gender":"男","motif":"朝が来るのは、彼が毎日ちゃんと起きるから。","p":1},{"id":"my_02","kind":"myth","type":"aqua","name":"蒼海神マリネレイア","gender":"女","motif":"海の水がしょっぱいのは、昔いちど大泣きしたせいらしい。","p":1},{"id":"my_03","kind":"myth","type":"volt","name":"雷皇神ゼルトニス","gender":"男（獣人）","motif":"くしゃみをすると、どこかの町が停電する。","p":1},{"id":"my_04","kind":"myth","type":"gale","name":"天翔神アウラシエル","gender":"中性的","motif":"空が青いのは、この神のお気に入りの色だから。","p":1},{"id":"my_05","kind":"myth","type":"terra","name":"創地神ガルドマグナ","gender":"竜","motif":"寝返りをうつたびに、山がひとつ増える。","p":1},{"id":"my_06","kind":"myth","type":"lumina","name":"創世神ルクセレーネ","gender":"女","motif":"世界をつくった日のことを「昨日みたいに覚えている」と言う。","p":1},{"id":"my_07","kind":"myth","type":"noctis","name":"終焉神ノクスヴェイル","gender":"男","motif":"だれよりも静かで、だれよりも約束を守る神。","p":1},{"id":"my_08","kind":"myth","type":"mecha","name":"機巧神ギガントレクス","gender":"機械","motif":"この世のすべての機械の、ひいひいおじいさん。","p":1},{"id":"my_09","kind":"myth","type":"aqua","name":"月鏡神セレナリス","gender":"女","motif":"満月の夜だけ、少しおしゃべりになる。","p":1},{"id":"my_10","kind":"myth","type":"gale","name":"花嵐神ハルミヤビ","gender":"女","motif":"通りすぎたあとは、真冬でも花が咲く。","p":1},{"id":"my_11","kind":"myth","type":"terra","name":"世界樹神ユグドリエル","gender":"神獣","motif":"角になる実を食べると、百年分の夢を見る。","p":1},{"id":"my_12","kind":"myth","type":"mecha","name":"時計神クロノメイア","gender":"女","motif":"待ち合わせには、かならず一秒早く着いている。","p":1},{"id":"fu_blaze_blaze","kind":"fusion","type":"blaze","sub":"blaze","word":"業火","name":"業火の獅子王","gender":"モンスター","motif":"火に火をくべたら、王さまになった。","p":1},{"id":"fu_blaze_aqua","kind":"fusion","type":"blaze","sub":"aqua","word":"蒸気","name":"蒸気の竜","gender":"モンスター","motif":"怒ると頭から湯気が出る。うれしくても出る。","p":1},{"id":"fu_blaze_volt","kind":"fusion","type":"blaze","sub":"volt","word":"爆雷","name":"爆雷の猛虎","gender":"モンスター","motif":"足あとが、ぜんぶ小さく爆発する。","p":1},{"id":"fu_blaze_gale","kind":"fusion","type":"gale","sub":"blaze","word":"熱風","name":"熱風の魔神","gender":"男","motif":"ドライヤーの千倍くらい熱い風を、ため息で出す。","p":1},{"id":"fu_blaze_terra","kind":"fusion","type":"terra","sub":"blaze","word":"溶岩","name":"溶岩の巨人","gender":"モンスター","motif":"手をつなぐのが夢だけど、まだだれも応じてくれない。","p":1},{"id":"fu_blaze_lumina","kind":"fusion","type":"lumina","sub":"blaze","word":"太陽","name":"太陽の鳳凰","gender":"モンスター","motif":"この鳥が飛んだ日は、洗濯物が五分でかわく。","p":1},{"id":"fu_blaze_noctis","kind":"fusion","type":"noctis","sub":"blaze","word":"黒炎","name":"黒炎の魔狼","gender":"モンスター","motif":"夜より黒い火を吐くので、明かりのかわりにはならない。","p":1},{"id":"fu_blaze_mecha","kind":"fusion","type":"blaze","sub":"mecha","word":"溶鉄","name":"溶鉄の鍛冶王","gender":"男","motif":"曲がったことがきらい。鉄を曲げるのは大好き。","p":1},{"id":"fu_aqua_aqua","kind":"fusion","type":"aqua","sub":"aqua","word":"深海","name":"深海の王鯨","gender":"モンスター","motif":"あくびひとつで、潮の満ち引きが変わる。","p":1},{"id":"fu_aqua_volt","kind":"fusion","type":"aqua","sub":"volt","word":"雷雨","name":"雷雨の海竜","gender":"モンスター","motif":"傘をさしていると、わざと横から降らせてくる。","p":1},{"id":"fu_aqua_gale","kind":"fusion","type":"gale","sub":"aqua","word":"吹雪","name":"吹雪の狐姫","gender":"女","motif":"こたつに入ると、少しとける。","p":1},{"id":"fu_aqua_terra","kind":"fusion","type":"terra","sub":"aqua","word":"密林","name":"密林の大蛇","gender":"モンスター","motif":"背中の花に水をやるのが日課。","p":1},{"id":"fu_aqua_lumina","kind":"fusion","type":"lumina","sub":"aqua","word":"虹","name":"虹の一角獣","gender":"モンスター","motif":"雨上がりにしか現れないので、天気予報にくわしい。","p":1},{"id":"fu_aqua_noctis","kind":"fusion","type":"aqua","sub":"noctis","word":"幻霧","name":"幻霧の亡霊船長","gender":"男","motif":"船はとっくに沈んだのに、まだ出航の合図をしている。","p":1},{"id":"fu_aqua_mecha","kind":"fusion","type":"aqua","sub":"mecha","word":"潜水艦","name":"潜水艦の大鮫","gender":"モンスター","motif":"サメなのに、息つぎの代わりに給油をする。","p":1},{"id":"fu_volt_volt","kind":"fusion","type":"volt","sub":"volt","word":"雷神","name":"雷神の鬼将","gender":"男","motif":"へそを出して寝る子のところへ、注意しに来る。","p":1},{"id":"fu_volt_gale","kind":"fusion","type":"volt","sub":"gale","word":"台風","name":"台風の大鷲","gender":"モンスター","motif":"目の中だけは、いつもとても静か。","p":1},{"id":"fu_volt_terra","kind":"fusion","type":"volt","sub":"terra","word":"磁石","name":"磁石の番人","gender":"モンスター","motif":"鍵をなくしたら、とりあえず聞いてみるとよい。","p":1},{"id":"fu_volt_lumina","kind":"fusion","type":"lumina","sub":"volt","word":"オーロラ","name":"オーロラの大鹿","gender":"モンスター","motif":"角にかかった光は、触るとほんのり暖かい。","p":1},{"id":"fu_volt_noctis","kind":"fusion","type":"volt","sub":"noctis","word":"黒雷","name":"黒雷の忍","gender":"男","motif":"音より先に来て、音が着くころにはもういない。","p":1},{"id":"fu_volt_mecha","kind":"fusion","type":"mecha","sub":"volt","word":"電脳","name":"電脳の守護者","gender":"女性型","motif":"パスワードは百万個覚えている。自分の誕生日は忘れた。","p":1},{"id":"fu_gale_gale","kind":"fusion","type":"gale","sub":"gale","word":"竜巻","name":"竜巻の武人","gender":"男","motif":"本気で回ると、自分でも止まれない。","p":1},{"id":"fu_gale_terra","kind":"fusion","type":"terra","sub":"gale","word":"砂嵐","name":"砂嵐の獣王","gender":"モンスター","motif":"宝のありかを知っているが、砂に埋もれて自分でも思い出せない。","p":1},{"id":"fu_gale_lumina","kind":"fusion","type":"gale","sub":"lumina","word":"天空","name":"天空の翼騎士","gender":"女","motif":"雲の上で昼寝をするので、日焼け止めが手放せない。","p":1},{"id":"fu_gale_noctis","kind":"fusion","type":"noctis","sub":"gale","word":"夜嵐","name":"夜嵐の魔女","gender":"女","motif":"窓をたたく音がしたら、たぶんお茶に誘われている。","p":1},{"id":"fu_gale_mecha","kind":"fusion","type":"gale","sub":"mecha","word":"飛空艇","name":"飛空艇の操縦士","gender":"少年","motif":"高い所は平気。でも、はしごは苦手。","p":1},{"id":"fu_terra_terra","kind":"fusion","type":"terra","sub":"terra","word":"巨山","name":"巨山の大亀","gender":"モンスター","motif":"背中の山に登った人が、まだ一人も下りてこない。居心地がよいらしい。","p":1},{"id":"fu_terra_lumina","kind":"fusion","type":"lumina","sub":"terra","word":"宝石","name":"宝石の竜姫","gender":"女","motif":"ほめると、しっぽの宝石がひとつ増える。","p":1},{"id":"fu_terra_noctis","kind":"fusion","type":"terra","sub":"noctis","word":"化石","name":"化石の恐竜王","gender":"モンスター","motif":"一億年ぶりに起きたら、朝ごはんがなくなっていた。","p":1},{"id":"fu_terra_mecha","kind":"fusion","type":"mecha","sub":"terra","word":"要塞","name":"要塞の将軍","gender":"男","motif":"「守りは最大の守り」が口ぐせ。","p":1},{"id":"fu_lumina_lumina","kind":"fusion","type":"lumina","sub":"lumina","word":"銀河","name":"銀河の歌姫","gender":"女","role":"buff","motif":"声が星に届くまで、あと四百年かかる。","p":1},{"id":"fu_lumina_noctis","kind":"fusion","type":"noctis","sub":"lumina","word":"日食","name":"日食の竜","gender":"モンスター","motif":"昼を食べて、夜を吐く。","p":1},{"id":"fu_lumina_mecha","kind":"fusion","type":"mecha","sub":"lumina","word":"聖剣","name":"聖剣の守護騎士","gender":"男","motif":"剣がまぶしすぎて、自分ではまだちゃんと見たことがない。","p":1},{"id":"fu_noctis_noctis","kind":"fusion","type":"noctis","sub":"noctis","word":"虚無","name":"虚無の魔王","gender":"モンスター","motif":"何もないところに座っている。何もないのに、偉そう。","p":1},{"id":"fu_noctis_mecha","kind":"fusion","type":"mecha","sub":"noctis","word":"魔剣","name":"魔剣の剣鬼","gender":"男","motif":"剣に「どっちが主人だ」と、毎朝聞かれる。","p":1},{"id":"fu_mecha_mecha","kind":"fusion","type":"mecha","sub":"mecha","word":"鋼鉄","name":"鋼鉄の巨兵","gender":"機械","motif":"さびが天敵。梅雨のあいだは、ずっと機嫌が悪い。","p":1}];
 window.SHOPS=[{"id":"sh_001","shop":"ブレイバーズ・ベーカリー","name":"ココ・ブレッドガード","type":"terra","tier":"SR","kind":"hero","role":"buff","motif":"パン屋の看板娘にして守りの旗手","hide":1,"h":"377c19ed026123a2d735b42d9a60675e","p":1}];
-window.VER='0676598bd5';
+window.VER='8b588a4f60';
 window.VO=["awaken", "boss", "catch", "combo", "crit", "fight", "first", "ko", "leader", "levelup", "lose", "newchar", "one", "ready", "skill", "sr", "ssr", "start", "three", "title", "two", "ult", "unseal", "ur", "vs", "weak", "win", "yourturn"];window.BGM_LOOPS={"battle": {"a": 21.16, "b": 93.34531}, "boss": {"a": 19.09, "b": 86.99624}, "home": {"a": 27.65, "b": 91.77218}, "win": {"a": 18.66, "b": 46.12315}};
 // ===================================================================
 // サウンド：効果音（WebAudioでその場で合成）、ボイス（Geminiで生成した ui/vo/*.mp3）、音楽（Geminiで作った ui/bgm/*.mp3）
@@ -4054,7 +4066,7 @@ function bestParty(){
 const rowOf=i=>Math.floor(i/3);
 // ===== セーブ =====
 const S0=()=>({chars:[], party:[], floor:1, best:1, wins:0});
-let S = S0();   // ほかに slQ・slH 二重封印／shv・shQ お店のバーコード／pname 名前／who 端末の番号／tlv・texp チーム／cry 結晶／bg 今日のビンゴ／bestCh 最高チェイン／rev 書いた回数／rst データを消した時刻 など
+let S = S0();   // ほかに slQ・slH 二重封印／shv・shQ お店のバーコード／pname 名前／who 端末の番号／tlv・texp チーム／cry 結晶／bg 今日のビンゴ／bestCh 最高チェイン／rev 書いた回数／rst データを消した時刻／kin・mvd 引き継ぎ など
 let savRaw=null, savNew=0;   // savRaw：この画面が、最後に読み書きした記録　savNew：別の画面で進めた分を取り込んだが、まだ描き直していない
 function load(){ try{ const r=localStorage.getItem('bb_save'), d=JSON.parse(r||'null'); if(d){ S=Object.assign(S,d); savRaw=r } }catch(e){} }
 // 同じゲームを2つの画面（Safari のタブなど）で開いていると、あとから書いた画面が、もう一方で進めた分を消してしまう。
@@ -4066,9 +4078,10 @@ function save(){
 }
 // 記録を合わせる。d：いま入っている記録（別の画面が書いたもの）　b：この画面が最後に読み書きした記録　S：この画面のいま
 //   d に、この画面で変えた分（b と S の差）を足したものを、S に入れる。返事：S のほうにだけある物が残ったので、書き直しがいるか
+//   引き継ぎ（moveIn）では、別の端末から届いた記録を d に、くらべる元を b に渡す
 //   キャラが消えるのは、手放した印（gone）があるときだけ。キャラの入れ物は入れ替えず、中身だけ直す（開いている画面やバトルが、そのまま続くように）
-function blend(d){
-  const b=savRaw?JSON.parse(savRaw):S0(), z=x=>x||0, J=JSON.stringify, by=(l,k)=>new Map((l||[]).map(x=>[x[k],x])), uni=(x,y)=>[...new Set([...x||[],...y||[]])], keys=(x,y)=>uni(Object.keys(x),Object.keys(y));
+function blend(d,b=savRaw?JSON.parse(savRaw):S0()){
+  const z=x=>x||0, J=JSON.stringify, by=(l,k)=>new Map((l||[]).map(x=>[x[k],x])), uni=(x,y)=>[...new Set([...x||[],...y||[]])], keys=(x,y)=>uni(Object.keys(x),Object.keys(y));
   if(z(d.rst)!==z(S.rst)){ if(z(d.rst)<z(S.rst)) return true; for(const k in S) delete S[k]; Object.assign(S,d); return false }   // データを消したあとは、消したほうだけを残す
   const old=z(d.rev)<z(b.rev);   // 向こうが、この画面の書いた分を知らずに上書きしたとき（前の版の画面など）。この画面をそのまま使い、向こうで増えたキャラだけを足す
   const mix=(s,x,w)=>old||J(s)!==J(w)?s:x, add=(s,x,w)=>old?s:Math.max(0,z(x)+z(s)-z(w)), top=(s,x)=>Math.max(z(s),z(x));   // この画面で変えていなければ向こうの値／増えた分を足す／大きいほう
@@ -4076,7 +4089,7 @@ function blend(d){
   const my=by(S.chars,'code'), was=by(b.chars,'code'), its=by(d.chars,'code'), left=(o,c)=>!!o.gone&&c.code in o.gone;
   const list=[...d.chars.filter(c=>my.has(c.code)||!(old?left(S,c):was.has(c.code))), ...S.chars.filter(c=>!its.has(c.code)&&(!was.has(c.code)||!left(d,c)||old&&left(b,c)))], more=old||list.length>d.chars.length||Object.keys(S.gone||{}).some(k=>!d.gone||!(k in d.gone));
   const lst=(s,x,w)=>{ const m=by(s,'src'), n=by(w,'src'), t=by(x,'src'); return [...(x||[]).filter(q=>m.has(q.src)||!n.has(q.src)&&!old).map(q=>m.get(q.src)||q), ...(s||[]).filter(q=>!t.has(q.src)&&(old||!n.has(q.src)))] };   // これからやることの列：両方で足した分を入れ、どちらかで済んだ分は外す
-  const G=S.bg, D=d.bg, tm=grow([S.tlv,S.texp],[d.tlv,d.texp],[b.tlv,b.texp],teamExpNeed,0,1/0), out={}, how={ rev:top, floor:top, best:top, bestCh:top, claimTotal:top, wins:add, cry:add, tlv:()=>tm[0], texp:()=>tm[1], who:(s,x)=>x||s, slH:uni, gone:(s,x)=>({...x,...s}),
+  const G=S.bg, D=d.bg, tm=grow([S.tlv,S.texp],[d.tlv,d.texp],[b.tlv,b.texp],teamExpNeed,0,1/0), out={}, how={ rev:top, floor:top, best:top, bestCh:top, claimTotal:top, wins:add, cry:add, tlv:()=>tm[0], texp:()=>tm[1], who:(s,x)=>x||s, kin:uni, mvd:uni, slH:uni, gone:(s,x)=>({...x,...s}),
     slQ:lst, shQ:lst, shv:(s,x)=>{ const o={...x}; for(const k in s) if(!(o[k]>s[k])) o[k]=s[k]; return o },
     bg:()=>!D||!G||D.d!==G.d?(!G||D&&D.d>G.d?D:G):{d:D.d,o:D.o.map((v,i)=>v||G.o[i]),n:uni(D.n,G.n),ln:uni(D.ln,G.ln)} };
   for(const k of keys(S,d)) if(k!=='chars') out[k]=(how[k]||mix)(S[k],d[k],b[k]);
@@ -4112,7 +4125,7 @@ function go(p){
 }
 function redraw(){ ({scan:renderRecent,box:renderBox,party:renderParty,battle:renderBattleMenu,dex:renderDex})[document.body.dataset.pg||'scan']?.() }   // 見えているページだけを描き直す（カメラや、めくった位置はそのまま）
 function closeModal(){$('#modal').classList.remove('on')}
-$('#modal').onclick=e=>{if(e.target.id==='modal'&&!$('#fName'))closeModal()};
+$('#modal').onclick=e=>{if(e.target.id==='modal'&&!$('#fName,#fMv'))closeModal()};
 
 function bigCard(c, withBtns=true, grow=false){
   const t=T(c), rr=RAR.find(x=>x.r===c.r||x.r===c.rar);
@@ -4290,7 +4303,7 @@ $('#fPhoto').onchange=async e=>{
       const k=Math.min(1,w/img.width), cv=document.createElement('canvas'); cv.width=Math.round(img.width*k); cv.height=Math.round(img.height*k);
       const g=cv.getContext('2d',{willReadFrequently:true}); g.drawImage(img,0,0,cv.width,cv.height);
       const r=await ZXingWASM.readBarcodes(g.getImageData(0,0,cv.width,cv.height),{formats:ZFORMATS,tryHarder:true,tryRotate:true,tryInvert:true,tryDownscale:true,minLineCount:3,maxNumberOfSymbols:4});
-      for(const x of r||[]){ const qr=/QR/.test(x.format); if(!x.isValid||qr&&!/^BB[R1]\|/.test(x.text)) continue; const h=hit[x.text]=hit[x.text]||{x,n:0,k:0}; h.n+=qr?999:x.lineCount||1; h.k++ }     // 商品の箱に印刷されたQRは、読まない
+      for(const x of r||[]){ const qr=/QR/.test(x.format); if(!x.isValid||qr&&!gameQR(x.text)) continue; const h=hit[x.text]=hit[x.text]||{x,n:0,k:0}; h.n+=qr?999:x.lineCount||1; h.k++ }     // 商品の箱に印刷されたQRは、読まない
     }
     const main=h=>/EAN-13|UPC-A|QR/.test(h.x.format)||SHCODE.test(h.x.text), v=Object.values(hit).filter(h=>main(h)||h.k>1).sort((a,b)=>main(b)-main(a)||b.n-a.n)[0];      // 短い番号は、2回以上同じに読めたときだけ
     if(v){ $('#scanMsg').textContent=''; return handleCode(v.x.text,v.x.format) }
@@ -4429,7 +4442,7 @@ function renderDex(){
 }
 $('#bReset').onclick=()=>{
   const m=$('#modalIn'); m.innerHTML=`<div class="box">本当に全データを消しますか？${S.chars.some(c=>c.kind==='myth')?'<br><b style="color:#ffb0b0">神話級と、その番号も失われます。同じ番号は、もう手に入りません。</b>':''}</div><button class="btn red" id="rsY">消す</button><button class="btn sub" onclick="closeModal()">やめる</button>`;
-  $('#modal').classList.add('on'); $('#rsY').onclick=()=>{S={...S0(),rst:Math.max(Date.now(),(S.rst||0)+1),rev:S.rev};save();closeModal();go('scan');askName()};
+  $('#modal').classList.add('on'); $('#rsY').onclick=()=>{S={...S0(),rst:Math.max(Date.now(),(S.rst||0)+1),rev:S.rev,mvd:S.mvd||[]};save();closeModal();go('scan');askName()};
 };
 
 // ===== バトル準備 =====
@@ -5579,7 +5592,7 @@ renderRecent();
 // ===================================================================
 // サーバー（封印台帳・通信対戦）
 // ===================================================================
-const API='https://barcode-bravers-api.shiko-games.workers.dev';
+const API='https://barcode-bravers-api.shiko-games.workers.dev', HOME='https://hiroyuki0917-web.github.io/barcode-bravers-site/';   // HOME：公開サイトの住所（site.json）
 async function api(path,body,ms=8000){
   const ctl=new AbortController(), tm=setTimeout(()=>ctl.abort(),ms);
   try{
@@ -5608,7 +5621,9 @@ function askName(then=()=>{}){
     <input class="code nmin" id="iName" aria-label="名前" maxlength="12" autocomplete="off" enterkeyhint="done" placeholder="ニックネーム（12文字まで）">
     <p class="muted">みんなに見えるので、本名は使わないでください。一度残った名前は、あとから変えられません。${mine?`<br><b style="color:var(--gold)">これまでに見つけた${mine}件にも、この名前が付きます。</b>`:''}</p></form>
     <button class="btn" form="fName">この名前ではじめる</button>
-    <button class="btn sub" style="font-size:12px" id="bNoName">名前を出さずに遊ぶ<br><span class="muted">あとから「バトル」の画面で決められます</span></button>`);
+    <button class="btn sub" style="font-size:12px" id="bNoName">名前を出さずに遊ぶ<br><span class="muted">あとから「バトル」の画面で決められます</span></button>
+    ${S.chars.length?'':'<button class="btn sub" style="font-size:12px" id="bOld">前から遊んでいる人は<br><span class="muted">引き継ぎコードを入れる</span></button>'}`);
+  if($('#bOld')) $('#bOld').onclick=()=>{ sfx('sel'); moveAsk(()=>askName(then),()=>askName(then)) };
   $('#iName').oninput=e=>{ $('#nmPv').textContent=cleanName(e.target.value)||'？？？' };
   $('#fName').onsubmit=e=>{ e.preventDefault(); const v=cleanName($('#iName').value); if(!v){ toast('名前を入れてください'); $('#iName').focus(); return } closeModal(); setName(v); then() };
   $('#bNoName').onclick=()=>{ S.noName=1; save(); closeModal(); then() };
@@ -5795,8 +5810,11 @@ async function vsIntro(myL,me,opL,op){
     $('#modal').classList.add('on');
   };
 })();
+// ゲームで使う QR か（対戦の BBR・BB1 と、引き継ぎのリンク）。ほかの QR は、商品の箱などに印刷されたものなので、読まない
+const gameQR=t=>/^BB[R1]\|/.test(t)||!!mvOf(t), mvOf=t=>/#mv=/i.test(t)?MV.read(t):'';
 function handleCode(t,fmt){
   t=String(t||'').trim();
+  if(mvOf(t)){ window.__qrMode=false; return moveGet(mvOf(t),0) }
   if(t.startsWith('BBR|')){ window.__qrMode=false; return joinRoom(t.slice(4)) }
   if(t.startsWith('BB1|')) return startVsQR(t);
   if(SHCODE.test(t)){ window.__qrMode=false; return summonShop(t) }
@@ -5925,7 +5943,7 @@ function rushSee(rs){
   for(const r of rs){
     if(SHCODE.test(r.text)){ const t=r.text, on=R.seen[t]&&now-R.seen[t]<2500; more=true; if(on){ R.seen[t]=now; continue } return go(t,axisOf(r.q),()=>rushShop(t)) }     // お店のバーコード。たしかめの数字と印があるので、1回で信じる
     const qr=/QR/i.test(r.format||''), t=qr?r.text.trim():r.text.replace(/\D/g,'');
-    if(qr){ if(/^BB[R1]\|/.test(t)){ endRush(false).then(()=>handleCode(t)); return } more=true; continue }     // 商品の箱に印刷されたQRは、読まない
+    if(qr){ if(gameQR(t)){ endRush(false).then(()=>handleCode(t)); return } more=true; continue }     // 商品の箱に印刷されたQRは、読まない
     if(t.length<6) continue;
     const goods=isGoods(t,r.format), own=S.chars.find(c=>c.code===t), prev=R.seen[t]||0, A=axisOf(r.q);
     if(own&&(!goods||bg().n.includes(t))){                                                              // もう読んだもの。うつし続けているあいだは、だまっている
@@ -6224,7 +6242,7 @@ function takeSeal(c,r){
 }
 // ほかの画面や演出が出ていないとき。over：キャラの画面の上になら出してよい
 let AWK=0;
-const calm=over=>!AWK&&!RUSH&&!stream&&!B&&!document.hidden&&$('#title').style.display==='none'&&!$('#forge.on,#fuse,#rbig,#sfx.on,#fdx,#vsi.on,#fName')&&(over||!$('#modal.on'));
+const calm=over=>!AWK&&!RUSH&&!stream&&!B&&!document.hidden&&$('#title').style.display==='none'&&!$('#forge.on,#fuse,#rbig,#sfx.on,#fdx,#vsi.on,#fName,#fMv,#mvs')&&(over||!$('#modal.on'));
 function sealIdle(ms=1200){ clearTimeout(sealIdle.t); if(sealQ()) sealIdle.t=setTimeout(()=>calm()?playSeals(1):sealIdle(),ms) }
 const sealSoon=()=>{ if(sealQ()) setTimeout(()=>calm(1)?playSeals(1):sealIdle(),1700) };
 // たまっている演出を、順番に見せる。card：終わったら、そのキャラの画面を出す
@@ -6362,6 +6380,131 @@ function dexShop(seen){
 }
 
 // ===================================================================
+// 引き継ぎ：仲間・編成・結晶などを、新しいスマホや、新しい住所のゲームへ運ぶ（送り方は src/move.js、預かる所は worker/bb-api.js の /move）
+//   コードを出した画面の記録は、そのまま残る。受け取った画面では、いまの記録に「足す」ので、どちらのキャラも消えない
+//   S.kin：ここに合わさった記録の、端末の番号　S.mvd：この画面で受け取ったコード（同じリンクをまた開いても、もう受け取らない）
+// ===================================================================
+// ===== 引き継ぎ：持ちものの記録を、別の住所や別のスマホへ運ぶ =====
+// ゲーム（src/game.html）と、前の住所に置く「引っ越しました」のページ（src/moved.html）の両方に、tools/build.py が差し込む
+// 引き継ぎコード（12文字）を鍵にして、端末の中で記録を読めない形にしてから送る。サーバー（worker/bb-api.js の /move）に届くのは、コードの印と、読めない中身だけ
+const MV=(()=>{
+  const CH='ABCDEFGHJKLMNPQRSTUVWXYZ23456789', LEN=12, KEEP='bb_moved', MAX=3e7;   // まぎらわしい I・O・0・1 は使わない　KEEP：この画面で最後に出したコード　MAX：広げたときの大きさの上限
+  const sha=async t=>new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode('barcode-bravers move '+t))), hex=b=>Array.from(b,x=>x.toString(16).padStart(2,'0')).join('');
+  const key=async c=>crypto.subtle.importKey('raw',await sha('key '+c),'AES-GCM',false,['encrypt','decrypt']);
+  const pipe=async(b,s)=>{ const r=new Blob([b]).stream().pipeThrough(s).getReader(), out=[]; let n=0; for(;;){ const x=await r.read(); if(x.done) break; if((n+=x.value.length)>MAX) throw new Error('too big'); out.push(x.value) } return new Uint8Array(await new Blob(out).arrayBuffer()) };
+  const b64=b=>{ let s=''; for(let i=0;i<b.length;i+=32768) s+=String.fromCharCode.apply(null,b.subarray(i,i+32768)); return btoa(s).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'') };
+  const bin=t=>Uint8Array.from(atob(t.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0));
+  const make=()=>Array.from(crypto.getRandomValues(new Uint8Array(LEN)),b=>CH[b%32]).join(''), show=c=>c.replace(/(.{4})(?=.)/g,'$1-');
+  // 打ちこんだ文字や、貼り付けたリンクから、コードを取り出す（小さい字・全角・すきま・ハイフンのちがいは気にしない）。コードでなければ空
+  const read=t=>{ t=String(t||'').normalize('NFKC').toUpperCase(); const m=/#MV=([^&\s]+)/.exec(t), c=(m?m[1]:t).replace(/[^A-Z0-9]/g,''); return c.length===LEN&&[...c].every(x=>CH.includes(x))?c:'' };
+  const id=async c=>hex((await sha('id '+c)).subarray(0,16));
+  const text=s=>JSON.stringify(s,(k,v)=>k==='_sk'||k==='_gr'||k==='rev'?undefined:v);   // 計算し直せる控え（技と成長）と、書いた回数は運ばない（回数は開くだけでも増えるので、入れると、同じ中身でも毎回ちがうコードになる）
+  // 中身の形：[縮めてあるか][12バイトの使い捨ての値][読めなくした中身]
+  const lock=async(t,c)=>{ let b=new TextEncoder().encode(t), z=0; if(typeof CompressionStream==='function'){ b=await pipe(b,new CompressionStream('gzip')); z=1 }
+    const iv=crypto.getRandomValues(new Uint8Array(12)), x=new Uint8Array(await crypto.subtle.encrypt({name:'AES-GCM',iv},await key(c),b)), o=new Uint8Array(13+x.length); o[0]=z; o.set(iv,1); o.set(x,13); return b64(o) };
+  const open=async(d,c)=>{ const a=bin(d); let b=new Uint8Array(await crypto.subtle.decrypt({name:'AES-GCM',iv:a.subarray(1,13)},await key(c),a.subarray(13))); if(a[0]) b=await pipe(b,new DecompressionStream('gzip')); return JSON.parse(new TextDecoder().decode(b)) };
+  // 記録を預けて、コードを返す。post(path,body)：サーバーへ送る関数。keep ミリ秒のうちに、同じ中身でもう一度送るときは、前と同じコードを返す（again：新しいコードにする）
+  const send=async(s,post,again,keep=6e5)=>{
+    const t=text(s), m=hex(await sha('body '+t)); let o=null; try{ o=JSON.parse(localStorage.getItem(KEEP)) }catch(e){}
+    if(!again&&o&&o.m===m&&Math.abs(Date.now()-o.at)<keep&&read(o.c)) return o.c;
+    const c=make(); await post('/move',{id:await id(c),d:await lock(t,c)}); try{ localStorage.setItem(KEEP,JSON.stringify({c,m,at:Date.now()})) }catch(e){} return c;
+  };
+  return {make,show,read,id,text,lock,open,send,link:(u,c)=>u.split(/[?#]/)[0]+'#mv='+show(c)};
+})();
+
+// 届いた記録を整える。だれが作った記録かは分からないので、画面がこわれる形のものと、あやしい文字を取りのぞく。知らない項目は、あとの版で増えたものかもしれないので残す
+function cleanSave(o){
+  if(!o||typeof o!=='object'||!Array.isArray(o.chars)) return null; const NAME={pname:12,finder:12,f:12}, obj=x=>!!x&&typeof x==='object'&&!Array.isArray(x), str=x=>typeof x==='string';   // NAME：人が付けた名前（記号もそのまま。画面に出すときに esc を通す）
+  const deep=(v,k,n)=>str(v)?NAME[k]?v.slice(0,NAME[k]):v.replace(/[<>&"'`\\]/g,'').slice(0,200):typeof v==='number'?Number.isFinite(v)?v:0:v===null||typeof v==='boolean'?v:n>6?null:Array.isArray(v)?v.map(x=>deep(x,k,n+1)):Object.fromEntries(Object.entries(v).filter(([a])=>/^[\w-]{1,80}$/.test(a)&&a!=='__proto__').map(([a,x])=>[a,deep(x,a,n+1)]));
+  const s=deep(o,'',0), have=new Set(), num=(t,k,lo,hi)=>{ if(k in t) t[k]=typeof t[k]==='number'?Math.min(hi,Math.max(lo,Math.floor(t[k]))):lo };
+  s.chars=s.chars.filter(c=>{
+    if(!obj(c)||!str(c.code)||!/^[\dA-Z-]{1,80}$/.test(c.code)||have.has(c.code)||!str(c.name)||!TYPES.some(t=>t.id===c.type)||!(RORD[c.rar]>=0)||c.kind!=null&&!str(KIND[c.kind])||!obj(c.st)||!['hp','atk','def','spd','crt'].every(k=>c.st[k]>0)) return false;
+    const e=SPMAP[c.img]; if(isSpec(c)?!e||e.kind!==c.kind||c.rar!==(c.kind==='myth'?'MY':'SSR'):c.rar==='MY') return false; if(isSpec(c)) c.el2=typeOf(e.sub||e.type).el; else delete c.el2;
+    if(!str(c.img)||!/^\w+$/.test(c.img)) c.img=null; for(const k of ['title','base','finder','bonus','role']) if(c[k]!=null&&!str(c[k])) delete c[k]; if(c.o1!=null&&!(obj(c.o1)&&str(c.o1.f))) delete c.o1; if(c.from!=null&&!(Array.isArray(c.from)&&c.from.length===2&&c.from.every(f=>obj(f)&&str(f.n)))) delete c.from;
+    c.lv=c.lv||1; num(c,'lv',1,50); c.exp=c.exp||0; num(c,'exp',0,1e7); have.add(c.code); return true });
+  for(const [k,lo,hi] of [['floor',1,1e6],['best',1,1e6],['wins',0,1e9],['tlv',0,9999],['texp',0,1e9],['cry',0,1e9],['claimTotal',0,1e12],['bestCh',0,1e6],['rev',0,1e12],['rst',0,1e15]]) num(s,k,lo,hi);
+  for(const k of ['party','slH','kin','mvd']) if(k in s) s[k]=Array.isArray(s[k])?s[k].filter(str):[]; for(const k of ['gone','shv']) if(k in s) s[k]=obj(s[k])?Object.fromEntries(Object.entries(s[k]).filter(x=>str(x[1]))):{};
+  for(const [k,f] of [['slQ',['k','src','r']],['shQ',['src','c','d']]]) if(k in s) s[k]=Array.isArray(s[k])?s[k].filter(q=>obj(q)&&f.every(x=>str(q[x]))):[];
+  const b=s.bg; if(b!=null&&!(obj(b)&&/^\d{4}-\d\d-\d\d$/.test(b.d)&&[b.o,b.n,b.ln].every(Array.isArray)&&b.o.length===9)) delete s.bg; const no=x=>!/^[0-9a-f]{24}$/.test(x);
+  if(no(s.who)) delete s.who; if(s.kin) s.kin=s.kin.filter(x=>!no(x)); s.pname=str(s.pname)?cleanName(s.pname):''; if(!s.pname) delete s.pname; s.party=[...new Set(s.party||[])].filter(x=>have.has(x)).slice(0,PMAX); return s;
+}
+// 届いた記録 d を、この画面の記録に足す。返事：新しくふえた仲間の数
+//   同じ人の記録どうし（前に分かれたもの）なら、手放したキャラはもどらず、結晶やレベルは大きいほうになる（2倍にならない）。別々に始めた記録なら、結晶も勝った数も合わせる
+function moveIn(d,code){
+  const z=x=>x||0, ids=o=>[o.who,...o.kin||[]].filter(Boolean), kin=[...new Set([...ids(S),...ids(d)])], near=ids(S).some(x=>ids(d).includes(x)), mvd=[...new Set([...S.mvd||[],...d.mvd||[],code])].slice(-30), had=S.chars.length, by=o=>new Map(o.chars.map(c=>[c.code,c])), left=(o,c)=>!!o.gone&&c.code in o.gone;
+  d.rst=S.rst; if(d.chars.length>had) [S,d]=[d,S];   // 仲間の多いほうの、名前・編成・設定・端末の番号を使う
+  const its=by(d), my=by(S), b=S0(), low=z(S.tlv)-z(d.tlv)||z(S.texp)-z(d.texp), who=S.who||d.who;
+  S.chars=S.chars.map(c=>{ const x=its.get(c.code); return x&&x.claimed&&!c.claimed?{...x,lv:c.lv,exp:c.exp}:c });   // 片方だけ台帳に登録してあるときは、登録したほうの絵と発見者にする
+  if(near){ b.cry=Math.min(z(S.cry),z(d.cry)); b.wins=Math.min(z(S.wins),z(d.wins)); [b.tlv,b.texp]=low<0?[S.tlv,S.texp]:[d.tlv,d.texp]; b.chars=[...d.chars.filter(c=>!my.has(c.code)&&left(S,c)&&!left(d,c)),...S.chars.filter(c=>!its.has(c.code)&&left(d,c)&&!left(S,c))] }
+  blend(d,b); S.who=who; S.kin=kin; S.mvd=mvd; if(!S.pname) delete S.pname; fixParty(); save(); whoami(); return S.chars.length-had;
+}
+const isIOS=()=>/iP(hone|od|ad)/.test(navigator.userAgent)||navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1, isIcon=()=>navigator.standalone===true||matchMedia('(display-mode: standalone)').matches;
+const noNet=e=>e instanceof TypeError||!!e&&e.name==='AbortError';   // つながらなかったとき（断られたときと分ける）
+async function copyTo(btn,t){ let ok=true; try{ await navigator.clipboard.writeText(t) }catch(e){ const i=document.createElement('textarea'); i.value=t; btn.after(i); i.select(); try{ ok=document.execCommand('copy') }catch(e){ ok=false } i.remove() } sfx(ok?'ok':'ng'); const h=btn._h=btn._h||btn.innerHTML; btn.textContent=ok?'コピーしました':'コピーできませんでした'; setTimeout(()=>{ btn.innerHTML=h },1600) }
+
+// ---------- 入口（図鑑のいちばん上と、遊び方） ----------
+function moveMenu(){
+  sfx('sel'); roomModal(`<div class="box help"><h3>引き継ぎ</h3><p>仲間・編成・結晶を、別の画面へ運べます。スマホを替えるときや、ホーム画面のアイコンで遊ぶようにするときに使ってください。</p></div>
+    <button class="btn mvs2" id="bMvOut">コードを出す<small>いままで遊んでいた画面で押す</small></button><button class="btn mvs2" id="bMvIn">コードを入れる<small>これから遊ぶ画面で押す</small></button><button class="btn sub" onclick="closeModal()">閉じる</button>`);
+  $('#bMvOut').onclick=moveOut; $('#bMvIn').onclick=()=>{ sfx('sel'); moveAsk(moveMenu) };
+}
+$('#bMove').onclick=moveMenu;
+// ---------- コードを出す ----------
+async function moveOut(){
+  if(!S.chars.length) return toast('まだ仲間がいません'); sfx('sel'); save(); roomModal('<div class="box" id="mvMk" style="text-align:center;font-weight:700">コードを作っています<span class="dots"></span></div>');
+  const cl='<button class="btn sub" onclick="closeModal()">閉じる</button>', mk=$('#mvMk'), on=()=>mk.isConnected&&$('#modal.on'); let c;
+  try{ c=await MV.send(S,(p,b)=>api(p,b,30000)) }catch(e){ if(on()) roomModal(`<div class="box">${noNet(e)?'電波が届かないようです。つながる所で、もう一度ためしてください。':esc(e.message)}</div><button class="btn" onclick="moveOut()">もう一度</button>${cl}`); return }
+  if(!on()) return; const q=qrcode(0,'M'); q.addData(MV.link(/^http/.test(location.protocol)?location.href:HOME,c)); q.make();
+  roomModal(`<div class="box help mvo"><h3>引き継ぎコード</h3><div class="mvcode">${MV.show(c)}</div><button class="btn" id="mvCp">コードをコピー</button><div class="qrw">${q.createSvgTag({cellSize:6,margin:3,scalable:true})}</div>
+    <p>新しいスマホのカメラで、この QR を読んでください。ゲームの<b>「封印をスキャン」</b>でも読めます。</p><p>QR を使わないときは、新しい画面の<b>「引き継ぎコードを入れる」</b>に、上のコードを入れてください。</p>
+    <ul class="muted"><li>いまの仲間 ${S.chars.length.toLocaleString()}体と、編成・結晶・レベルが入っています。このあと進めた分は、入りません</li><li>30日のあいだ、10回まで使えます。この画面の仲間も、そのまま残ります</li><li><b style="color:#ffb0b0">ほかの人には見せないでください。</b>コードを知っている人は、同じ記録を受け取れます</li></ul></div>${cl}`);
+  $('#mvCp').onclick=e=>copyTo(e.currentTarget,MV.show(c));
+}
+// ---------- コードを入れる ----------
+function moveAsk(back=closeModal,done=()=>{}){
+  roomModal(`<form class="box help" id="fMv"><h3>引き継ぎコードを入れる</h3><p>前の画面で出した、12文字のコードを入れてください。</p>
+    <input class="code nmin" id="iMv" aria-label="引き継ぎコード" autocomplete="off" autocapitalize="characters" autocorrect="off" spellcheck="false" enterkeyhint="done" placeholder="XXXX-XXXX-XXXX">
+    <p class="muted">コードは、前の画面の「図鑑」の右上にある<b>「引き継ぎ」</b>で作れます。</p></form>
+    <button class="btn" form="fMv">仲間を受け取る</button><button class="btn sub" id="mvNo">もどる</button>`);
+  $('#fMv').onsubmit=e=>{ e.preventDefault(); const c=MV.read($('#iMv').value); if(!c){ sfx('ng'); toast('12文字のコードを入れてください'); return $('#iMv').focus() } $('#iMv').blur(); closeModal(); moveGet(c,0,done,()=>moveAsk(back,done)) };
+  $('#mvNo').onclick=()=>back();
+}
+// ---------- 受け取る（全画面）。link：リンクや QR から来た　done：受け取ったあとにすること　back：やめたときにすること ----------
+function mvBox(){
+  let el=$('#mvs'); if(!el){ el=document.createElement('div'); el.id='mvs'; document.body.appendChild(el) }
+  return { put:(h,cls='')=>{ el.className=cls; el.innerHTML=`<div class="mvw">${h}</div>`; el.scrollTop=0 }, on:(q,f)=>{ const b=el.querySelector(q); if(b) b.onclick=()=>{ sfx('sel'); f(b) } }, end:f=>{ el.remove(); f() } };
+}
+async function moveGet(code,link,done=()=>{},back=()=>{}){
+  const {put,on,end}=mvBox();
+  put('<div class="mvg"></div><h2>仲間を迎えにいっています<span class="dots"></span></h2>'); let d=null, err=null;
+  try{ const r=await api('/move/get',{id:await MV.id(code)},25000); d=cleanSave(await MV.open(r.d,code)); if(!d||!d.chars.length) throw new Error('empty') }catch(e){ err=e }
+  if(err){
+    const net=noNet(err), no=/使えません/.test(err.message);
+    put(`<h2>${net?'電波が届かないようです':'受け取れませんでした'}</h2><p>${net?'つながる所で、もう一度ためしてください。':no?'このコードは使えません。文字がちがうか、30日すぎたか、10回使い終わっています。前の画面で、コードを出し直してください。':/時間をおいて/.test(err.message)?esc(err.message):'記録を開けませんでした。スマホを新しい版に更新してから、もう一度ためしてください。'}<br><b>仲間は、前の画面に残っています。</b></p>${no?'':'<button class="btn y">もう一度</button>'}<button class="btn sub n">${link?'このままゲームを開く':'もどる'}</button>`,'ng');
+    on('.y',()=>moveGet(code,link,done,back)); on('.n',()=>end(back)); return;
+  }
+  const take=()=>{ const n=moveIn(d,code); $('#pName').value=S.pname||''; $('#eqLv').checked=!S.eqoff; hdr(); renderBingo(); redraw(); newsLine(); if(!link){ sfx('win'); buzz([40,40,120]) } moveDone(n,code,link,done) };
+  if(!S.chars.length) return take();
+  put(`<h2>記録が届きました</h2><div class="mvadd"><div><small>この画面</small><b>${S.chars.length.toLocaleString()}</b>体</div><i>＋</i><div><small>届いた記録</small><b>${d.chars.length.toLocaleString()}</b>体</div></div><p>この画面の記録に、届いた記録を足します。<br><b>どちらの仲間も消えません。</b></p><button class="btn red y">足す</button><button class="btn sub n">やめる</button>`);
+  on('.y',take); on('.n',()=>{ if(link) mvClean(); end(back) });
+}
+// 届いたあとの画面。n：ふえた仲間の数
+//   iPhone の Safari では、記録が Safari の中に入っただけで、ホーム画面のアイコンには入らない。そこで、アイコンの作り方とコードも出す。閉じるまでは、住所にコードを残し（そのままアイコンにすると、アイコンが自分で受け取れるように）、読み直しても同じ画面を出す（mvKeep）
+const mvKeep=c=>{ try{ if(c===undefined) return sessionStorage.getItem('mv'); c?sessionStorage.setItem('mv',c):sessionStorage.removeItem('mv') }catch(e){} };
+function moveDone(n,code,link,done=()=>{}){
+  const {put,on,end}=mvBox(), ps=S.party.map(charOf).filter(Boolean), ios=link&&isIOS()&&!isIcon();
+  put(`<div class="mvg"></div><div class="mvf">${ps.map((c,i)=>`<i class="${rcls(c)}" style="--d:${(i*.11).toFixed(2)}s">${imgN(c)}</i>`).join('')}</div><h2>${n?`仲間 <b>${n.toLocaleString()}</b>体 が<br>届きました！`:'仲間は、もう<br>全員そろっています'}</h2><p class="mvm">いま ${S.chars.length.toLocaleString()}体　${GEM}${(S.cry||0).toLocaleString()}　チームLv ${S.tlv||0}　塔 ${S.best}F</p>
+      ${ios?`<div class="box mvi"><b>ホーム画面のアイコンで遊ぶ人へ</b><ol><li>この画面のまま、Safari の共有 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 15V3M8 6.500L12 3l4 3.500M7 10H5v11h14V10h-2"/></svg>（見えないときは「…」の中）から「ホーム画面に追加」</li><li>できたアイコンを開く</li><li>仲間がいなければ、名前を聞く画面の「引き継ぎコードを入れる」に、下のコードを貼る</li></ol><button class="btn sub cp">コードをコピー　${MV.show(code)}</button></div>`:''}
+    <button class="btn red y">${link?'ゲームをはじめる':'仲間を見る'}</button>`,'ok');
+  const mf=$('link[rel=manifest]'); if(link&&!ios) mvClean(); if(ios){ mvKeep(code); if(mf) mf.remove() }   // manifest があると、アイコンがいつも決まった住所で開くので、閉じるまで外しておく
+  on('.cp',b=>copyTo(b,MV.show(code))); on('.y',()=>{ if(ios){ mvKeep(''); mvClean(); if(mf) document.head.appendChild(mf) } if(!link) go('box'); end(done) });
+}
+// リンク（#mv=コード）から来たとき。この画面で受け取ったことのあるコードなら、何もしない（届いた画面を閉じる前に読み直したときだけ、その画面をもう一度出す）
+const mvClean=()=>history.replaceState(null,'',location.pathname+location.search);
+function mvLink(){ const c=/^#mv=/i.test(location.hash)?MV.read(location.hash):''; if(!c||$('#mvs')||B||RUSH||AWK||ROOM) return; if((S.mvd||[]).includes(c)) return mvKeep()===c&&S.chars.length?moveDone(0,c,1):mvClean(); closeModal(); moveGet(c,1) }
+addEventListener('hashchange',mvLink);
+
+// ===================================================================
 // 演出の部品（突進・撃破・バナー・紙吹雪）と遊び方ガイド
 // ===================================================================
 // 数字がカウントアップする（ステータス・経験値）
@@ -6468,6 +6611,10 @@ const HELP=[
   <ol><li>片方が<b>「対戦部屋をつくる」</b>→QRが出る</li><li>もう片方が<b>「相手のQRを読む」</b>（部屋番号の入力でもOK）</li><li>VS演出のあと、2人の画面で<b>同じバトル</b>が始まる。行動は自分で選ぶ（1手30秒。<b>AUTO</b> にもできます）</li></ol>
    <p><b>「レベルをそろえる」</b>が入っていると、全員が、2人の中でいちばん高いレベルになります。育てたぶんで勝負したいときは、部屋を作る人が切ってください。</p>
   <p class="muted">右上の 🔊 を押すたびに「全部あり → 音楽だけなし → 音なし」と変わります。？ でこの説明をいつでも見られます。</p>`},
+ {t:'⑩ スマホを替えるとき',h:`<p>「図鑑」の右上の<b>「引き継ぎ」</b>で、仲間・編成・結晶を、新しいスマホへ運べます。</p>
+  <ol><li>いままでのスマホで<b>「コードを出す」</b></li><li>新しいスマホで QR を読むか、<b>「コードを入れる」</b></li></ol>
+  <p><b>仲間の記録は、このスマホの中だけにあります。</b>ホーム画面のアイコンを消したり、ブラウザの履歴とデータを消したりすると、仲間も消えてしまいます。その前に、コードを出しておいてください（30日のあいだ使えます）。</p>
+  <button class="btn sub" onclick="moveMenu()">引き継ぎを開く</button>`},
 ];
 if(SHOPS.some(e=>!e.hide)) HELP.splice(-1,0,{t:'お店のバーコード',h:`<p>お店にあるポスターのバーコードを読むと、<b>そのお店だけの限定キャラ</b>が仲間になります。</p><p>次の日からは、また読むと1日1回、結晶${CRY.shop}がもらえます。どこのお店にいるかは、「図鑑」の「お店」で見られます。</p>`});   // 本物のお店が1つもないうちは、出さない
 const NEWS=2;   // いまのお知らせの番号。中身を変えたら1つ増やす（見た人には、もう出さない）
@@ -6549,7 +6696,7 @@ $('#updX').onclick=()=>{ sfx('tap'); verMute=Date.now()+3600e3; verShow() };   /
 document.addEventListener('visibilitychange',()=>verCheck(60e3)); addEventListener('pageshow',e=>{ if(e.persisted) verCheck(60e3) }); setInterval(verCheck,60e3); setTimeout(verCheck,3000);
 
 // 初期表示
-hdr(); renderBingo(); newsLine();
+hdr(); renderBingo(); newsLine(); mvLink();
 if(!S.chars.length){ $('#scanMsg').innerHTML='まずは手元の商品のバーコードを読み込んでみよう！<br>（お試し：<a href="#" style="color:var(--acc)" onclick="summon(\'4901234567894\');return false">4901234567894</a>）'; }
 </script>
 </body>
