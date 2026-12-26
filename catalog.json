@@ -30129,5 +30129,1079 @@
   "gender": "",
   "motif": "台所スポンジの坊や",
   "added": "2026-12-26"
+ },
+ {
+  "id": "blaze_379",
+  "type": "blaze",
+  "tier": "UR",
+  "kind": "hero",
+  "name": "カグツチ・レオンハルト",
+  "gender": "男",
+  "motif": "炎の獅子王の剣士。燃えるたてがみの兜、溶岩の大剣、真紅のマント、背に炎の翼。威風堂々と笑う王者",
+  "added": "2026-12-27"
+ },
+ {
+  "id": "aqua_378",
+  "type": "aqua",
+  "tier": "UR",
+  "kind": "hero",
+  "name": "ミナモ・セイレーネ",
+  "gender": "女",
+  "motif": "海の歌姫の大巫女。真珠の王冠、水のドレス、背に水晶の翼、波の竪琴で仲間を鼓舞する。慈愛に満ちた微笑み",
+  "role": "buff",
+  "added": "2026-12-27"
+ },
+ {
+  "id": "volt_377",
+  "type": "volt",
+  "tier": "UR",
+  "kind": "hero",
+  "name": "ライコウ・ゼウシス",
+  "gender": "男",
+  "motif": "雷神の拳闘士。金の雷の籠手、稲妻の冠、背に雷の輪。不敵に拳を突き出す",
+  "added": "2026-12-27"
+ },
+ {
+  "id": "gale_377",
+  "type": "gale",
+  "tier": "UR",
+  "kind": "hero",
+  "name": "シルフィード・エアリス",
+  "gender": "女",
+  "motif": "風の女王の弓使い。エメラルドの翼、つむじ風の大弓、白い羽のマント。凛とした眼差し",
+  "added": "2026-12-27"
+ },
+ {
+  "id": "gale_378",
+  "type": "gale",
+  "tier": "UR",
+  "kind": "monster",
+  "name": "アストラ・フェニクス",
+  "gender": "",
+  "motif": "嵐をまとう天空の大怪鳥。緑の翼が竜巻を起こし、白い羽が光る",
+  "added": "2026-12-27"
+ },
+ {
+  "id": "terra_375",
+  "type": "terra",
+  "tier": "UR",
+  "kind": "monster",
+  "name": "ガイア・タートル",
+  "gender": "",
+  "motif": "大陸を背負う神亀。甲羅に金の山脈と神殿がそびえる",
+  "added": "2026-12-27"
+ },
+ {
+  "id": "lumina_375",
+  "type": "lumina",
+  "tier": "UR",
+  "kind": "monster",
+  "name": "ソル・キリン",
+  "gender": "",
+  "motif": "太陽の神獣の麒麟。金の鱗、光のたてがみ、聖なる角",
+  "added": "2026-12-27"
+ },
+ {
+  "id": "volt_378",
+  "type": "volt",
+  "tier": "UR",
+  "kind": "monster",
+  "name": "ライジン・ワイバーン",
+  "gender": "",
+  "motif": "雷雲をまとう伝説の雷竜。黄金の角と稲妻の翼",
+  "added": "2026-12-27"
+ },
+ {
+  "id": "mecha_372",
+  "type": "mecha",
+  "tier": "SSR",
+  "kind": "hero",
+  "name": "アトム・クロノス",
+  "gender": "男",
+  "motif": "時計仕掛けの機巧兵。歯車の翼、懐中時計の盾、銀のロングコート。冷静沈着な天才",
+  "added": "2026-12-27"
+ },
+ {
+  "id": "mecha_373",
+  "type": "mecha",
+  "tier": "SSR",
+  "kind": "hero",
+  "name": "エレナ・プリズマ",
+  "gender": "女",
+  "motif": "カメラをモチーフにした機巧兵の少女。レンズの砲身の銃、三脚の脚甲。好奇心旺盛でウインク",
+  "added": "2026-12-27"
+ },
+ {
+  "id": "mecha_374",
+  "type": "mecha",
+  "tier": "SSR",
+  "kind": "hero",
+  "name": "ギア・コマンダー・ジーク",
+  "gender": "男",
+  "motif": "機巧部隊の指揮官。肩に通信アンテナ、ホログラムの作戦図、指揮刀を掲げて味方を鼓舞。頼れる司令官の笑み",
+  "role": "buff",
+  "added": "2026-12-27"
+ },
+ {
+  "id": "aqua_379",
+  "type": "aqua",
+  "tier": "SSR",
+  "kind": "hero",
+  "name": "アクア・ヴィオラ",
+  "gender": "女",
+  "motif": "水のヴィオラを奏でる楽士。水流の弓、泡の音符で仲間を強くする。優雅で穏やか",
+  "role": "buff",
+  "added": "2026-12-27"
+ },
+ {
+  "id": "aqua_380",
+  "type": "aqua",
+  "tier": "SSR",
+  "kind": "hero",
+  "name": "ハク・リュウジン",
+  "gender": "男",
+  "motif": "龍神の血を引く魔導士の青年。青い龍の角、水の宝珠の杖、中華風の青い長衣。誇り高く微笑む",
+  "added": "2026-12-27"
+ },
+ {
+  "id": "aqua_381",
+  "type": "aqua",
+  "tier": "SSR",
+  "kind": "hero",
+  "name": "ソーダ・マリーナ",
+  "gender": "女",
+  "motif": "ソーダ水をモチーフにした魔導士。炭酸の泡の杖、ガラス瓶の飾り、水色のセーラー風衣装。元気いっぱい",
+  "added": "2026-12-27"
+ },
+ {
+  "id": "gale_379",
+  "type": "gale",
+  "tier": "SSR",
+  "kind": "hero",
+  "name": "ハヤテ・カザマ",
+  "gender": "男",
+  "motif": "風の忍びの弓使い。緑の長いマフラー、手裏剣型の弓、白い羽の外套。クールに構える",
+  "added": "2026-12-27"
+ },
+ {
+  "id": "gale_380",
+  "type": "gale",
+  "tier": "SSR",
+  "kind": "hero",
+  "name": "フローラ・ウィンディ",
+  "gender": "女",
+  "motif": "風の花の祈り手。花びらの旗を掲げ、仲間に追い風を送る。快活な少女",
+  "role": "buff",
+  "added": "2026-12-27"
+ },
+ {
+  "id": "gale_381",
+  "type": "gale",
+  "tier": "SSR",
+  "kind": "hero",
+  "name": "グリフ・ラウル",
+  "gender": "男",
+  "motif": "鷲の獣人の弓使い。大きな翼、羽根の矢、精悍な顔つきで遠くを射抜く",
+  "added": "2026-12-27"
+ },
+ {
+  "id": "lumina_376",
+  "type": "lumina",
+  "tier": "SSR",
+  "kind": "hero",
+  "name": "セラフィ・ノエリア",
+  "gender": "女",
+  "motif": "天使の聖職者。六枚の光の翼、金の十字杖、白いローブ。慈しむ眼差し",
+  "added": "2026-12-27"
+ },
+ {
+  "id": "lumina_377",
+  "type": "lumina",
+  "tier": "SSR",
+  "kind": "hero",
+  "name": "パン・ド・ルミエール",
+  "gender": "男",
+  "motif": "パン屋の老聖職者。焼きたてパンのような金の法衣、麦の穂の杖。温かく笑う",
+  "added": "2026-12-27"
+ },
+ {
+  "id": "noctis_371",
+  "type": "noctis",
+  "tier": "SSR",
+  "kind": "hero",
+  "name": "クロウ・ナイトメア",
+  "gender": "男",
+  "motif": "鴉の暗殺者。黒い羽のマント、双鎌、紫の瞳。冷笑を浮かべる",
+  "added": "2026-12-27"
+ },
+ {
+  "id": "noctis_372",
+  "type": "noctis",
+  "tier": "SSR",
+  "kind": "hero",
+  "name": "リリス・ヴェノム",
+  "gender": "女",
+  "motif": "毒の香水瓶を持つ妖艶な暗殺者。紫のドレス、蜘蛛の糸の短剣。妖しく微笑む",
+  "added": "2026-12-27"
+ },
+ {
+  "id": "blaze_380",
+  "type": "blaze",
+  "tier": "SSR",
+  "kind": "hero",
+  "name": "ホムラ・タイガ",
+  "gender": "男",
+  "motif": "虎の獣人の剣士。炎の虎柄の鎧、大太刀。豪快に吠える",
+  "added": "2026-12-27"
+ },
+ {
+  "id": "blaze_381",
+  "type": "blaze",
+  "tier": "SSR",
+  "kind": "hero",
+  "name": "スパイス・カルラ",
+  "gender": "女",
+  "motif": "カレーのスパイスをモチーフにした双剣士。サフラン色の衣装、炎の曲刀。情熱的な笑顔",
+  "added": "2026-12-27"
+ },
+ {
+  "id": "volt_379",
+  "type": "volt",
+  "tier": "SSR",
+  "kind": "hero",
+  "name": "ボルト・ザ・キッド",
+  "gender": "男",
+  "motif": "雷のボクサー少年。電池柄のグローブ、ジグザグの髪。生意気に構える",
+  "added": "2026-12-27"
+ },
+ {
+  "id": "volt_380",
+  "type": "volt",
+  "tier": "SSR",
+  "kind": "hero",
+  "name": "ライチ・スパーク",
+  "gender": "女",
+  "motif": "ライチの実の髪飾りの拳闘少女。雷柄のチャイナ服、トンファー。勝ち気",
+  "added": "2026-12-27"
+ },
+ {
+  "id": "terra_376",
+  "type": "terra",
+  "tier": "SSR",
+  "kind": "hero",
+  "name": "ガンテツ・オーガスト",
+  "gender": "男",
+  "motif": "鉄板の大盾を構える老重騎士。金の髭、岩の鎧。不動の構え",
+  "added": "2026-12-27"
+ },
+ {
+  "id": "volt_381",
+  "type": "volt",
+  "tier": "SSR",
+  "kind": "monster",
+  "name": "サンダー・マンティス",
+  "gender": "",
+  "motif": "雷の大カマキリ。稲妻の鎌を振り上げる",
+  "added": "2026-12-27"
+ },
+ {
+  "id": "volt_382",
+  "type": "volt",
+  "tier": "SSR",
+  "kind": "monster",
+  "name": "デンジ・オロチ",
+  "gender": "",
+  "motif": "電線が絡みついた雷の大蛇。火花を散らす牙",
+  "added": "2026-12-27"
+ },
+ {
+  "id": "terra_377",
+  "type": "terra",
+  "tier": "SSR",
+  "kind": "monster",
+  "name": "オウゴン・ゴーレム",
+  "gender": "",
+  "motif": "金鉱石でできた巨人。胸に輝く金塊の核",
+  "added": "2026-12-27"
+ },
+ {
+  "id": "terra_378",
+  "type": "terra",
+  "tier": "SSR",
+  "kind": "monster",
+  "name": "サイ・フォートレス",
+  "gender": "",
+  "motif": "城壁の鎧をまとった巨大なサイ",
+  "added": "2026-12-27"
+ },
+ {
+  "id": "noctis_373",
+  "type": "noctis",
+  "tier": "SSR",
+  "kind": "monster",
+  "name": "ヨミ・スパイダー",
+  "gender": "",
+  "motif": "冥界の大蜘蛛。紫に光る八つの目、骸骨模様の背中",
+  "added": "2026-12-27"
+ },
+ {
+  "id": "blaze_382",
+  "type": "blaze",
+  "tier": "SSR",
+  "kind": "monster",
+  "name": "イフリート・ガルム",
+  "gender": "",
+  "motif": "燃えさかる炎の魔犬。溶岩の首輪",
+  "added": "2026-12-27"
+ },
+ {
+  "id": "aqua_382",
+  "type": "aqua",
+  "tier": "SSR",
+  "kind": "monster",
+  "name": "リヴァイア・クラーケン",
+  "gender": "",
+  "motif": "巨大な深海のイカ。渦を巻く触手",
+  "added": "2026-12-27"
+ },
+ {
+  "id": "gale_382",
+  "type": "gale",
+  "tier": "SSR",
+  "kind": "monster",
+  "name": "ヴェルデ・グリフォン",
+  "gender": "",
+  "motif": "緑の羽毛のグリフォン。風をまとう大翼",
+  "added": "2026-12-27"
+ },
+ {
+  "id": "aqua_383",
+  "type": "aqua",
+  "tier": "SR",
+  "kind": "hero",
+  "name": "ルリ・カザリ",
+  "gender": "女",
+  "motif": "瑠璃のかんざしと青い振袖の魔導少女。水の扇を舞わせる。おっとり",
+  "added": "2026-12-27"
+ },
+ {
+  "id": "aqua_384",
+  "type": "aqua",
+  "tier": "SR",
+  "kind": "hero",
+  "name": "ネプト・カイル",
+  "gender": "男",
+  "motif": "潜水服モチーフの魔導士。ヘルメット型の兜、錨の杖。陽気",
+  "added": "2026-12-27"
+ },
+ {
+  "id": "aqua_385",
+  "type": "aqua",
+  "tier": "SR",
+  "kind": "hero",
+  "name": "ティア・マーメル",
+  "gender": "女",
+  "motif": "人魚の歌い手。貝殻のマイクで仲間に癒やしの歌。にっこり",
+  "role": "buff",
+  "added": "2026-12-27"
+ },
+ {
+  "id": "aqua_386",
+  "type": "aqua",
+  "tier": "SR",
+  "kind": "hero",
+  "name": "ヒョウガ・レン",
+  "gender": "男",
+  "motif": "氷の魔導剣士。雪の結晶の盾、冷たいまなざし",
+  "added": "2026-12-27"
+ },
+ {
+  "id": "aqua_387",
+  "type": "aqua",
+  "tier": "SR",
+  "kind": "hero",
+  "name": "ミルク・ティアラ",
+  "gender": "女",
+  "motif": "牛乳瓶をモチーフにした魔導少女。白と青のエプロンドレス、ミルクの水流。のんびり",
+  "added": "2026-12-27"
+ },
+ {
+  "id": "blaze_383",
+  "type": "blaze",
+  "tier": "SR",
+  "kind": "hero",
+  "name": "アカネ・ヒバナ",
+  "gender": "女",
+  "motif": "線香花火の柄の着物の剣士。火花の散る刀。凛とした",
+  "added": "2026-12-27"
+ },
+ {
+  "id": "blaze_384",
+  "type": "blaze",
+  "tier": "SR",
+  "kind": "hero",
+  "name": "ヨウセツ・ガンジ",
+  "gender": "男",
+  "motif": "溶接工の剣士。炎の刃の工具剣、溶接マスク型の兜。豪快",
+  "added": "2026-12-27"
+ },
+ {
+  "id": "blaze_385",
+  "type": "blaze",
+  "tier": "SR",
+  "kind": "hero",
+  "name": "ペッパー・ロッソ",
+  "gender": "男",
+  "motif": "唐辛子ソースの瓶の盾を持つ陽気な剣士。赤いポンチョ。にやりと笑う",
+  "added": "2026-12-27"
+ },
+ {
+  "id": "blaze_386",
+  "type": "blaze",
+  "tier": "SR",
+  "kind": "hero",
+  "name": "ヒイロ・ベル",
+  "gender": "女",
+  "motif": "炎の鐘を鳴らす応援団長。赤い学ラン、鐘のハンマー。熱血",
+  "role": "buff",
+  "added": "2026-12-27"
+ },
+ {
+  "id": "volt_383",
+  "type": "volt",
+  "tier": "SR",
+  "kind": "hero",
+  "name": "イナズマ・ゴウ",
+  "gender": "男",
+  "motif": "雷の空手家。黒帯、雷をまとう拳。真剣なまなざし",
+  "added": "2026-12-27"
+ },
+ {
+  "id": "volt_384",
+  "type": "volt",
+  "tier": "SR",
+  "kind": "hero",
+  "name": "ミント・フラッシュ",
+  "gender": "女",
+  "motif": "懐中電灯の杖を回すバトンガール。弾ける笑顔",
+  "added": "2026-12-27"
+ },
+ {
+  "id": "volt_385",
+  "type": "volt",
+  "tier": "SR",
+  "kind": "hero",
+  "name": "コイル・ノヴァ",
+  "gender": "女",
+  "motif": "雷の科学者。コイル型の杖で仲間に電撃強化。眼鏡でにやり",
+  "role": "buff",
+  "added": "2026-12-27"
+ },
+ {
+  "id": "gale_383",
+  "type": "gale",
+  "tier": "SR",
+  "kind": "hero",
+  "name": "ヒバリ・ソラネ",
+  "gender": "女",
+  "motif": "ひばりの羽の帽子の弓少女。明るい",
+  "added": "2026-12-27"
+ },
+ {
+  "id": "gale_384",
+  "type": "gale",
+  "tier": "SR",
+  "kind": "hero",
+  "name": "タケトンボ・ハルト",
+  "gender": "男",
+  "motif": "竹とんぼを背負った少年弓使い。わんぱく",
+  "added": "2026-12-27"
+ },
+ {
+  "id": "gale_385",
+  "type": "gale",
+  "tier": "SR",
+  "kind": "hero",
+  "name": "ミストラル・ジーナ",
+  "gender": "女",
+  "motif": "風笛を吹く吟遊詩人。マントを翻して仲間を励ます。優しい",
+  "role": "buff",
+  "added": "2026-12-27"
+ },
+ {
+  "id": "terra_379",
+  "type": "terra",
+  "tier": "SR",
+  "kind": "hero",
+  "name": "ドングリ・ゴロウ",
+  "gender": "男",
+  "motif": "どんぐりの兜の熊の獣人の重騎士。おおらか",
+  "added": "2026-12-27"
+ },
+ {
+  "id": "terra_380",
+  "type": "terra",
+  "tier": "SR",
+  "kind": "hero",
+  "name": "アンバー・セレス",
+  "gender": "女",
+  "motif": "琥珀の大盾の女騎士。金の鎧。凛々しい",
+  "added": "2026-12-27"
+ },
+ {
+  "id": "terra_381",
+  "type": "terra",
+  "tier": "SR",
+  "kind": "hero",
+  "name": "ブロック・ベルン",
+  "gender": "男",
+  "motif": "積み木の旗を掲げる軍師。土の城の模型を抱える。知的",
+  "role": "buff",
+  "added": "2026-12-27"
+ },
+ {
+  "id": "noctis_374",
+  "type": "noctis",
+  "tier": "SR",
+  "kind": "hero",
+  "name": "カゲロウ・シノ",
+  "gender": "女",
+  "motif": "影の忍。黒い狐面、紫の苦無。無口",
+  "added": "2026-12-27"
+ },
+ {
+  "id": "noctis_375",
+  "type": "noctis",
+  "tier": "SR",
+  "kind": "hero",
+  "name": "ルーレット・ディーン",
+  "gender": "男",
+  "motif": "カジノのディーラー風の暗殺者。トランプのナイフ。不敵",
+  "added": "2026-12-27"
+ },
+ {
+  "id": "noctis_376",
+  "type": "noctis",
+  "tier": "SR",
+  "kind": "hero",
+  "name": "エスプレッソ・ナオ",
+  "gender": "男",
+  "motif": "コーヒー豆の暗殺者。黒エプロン、紫の湯気の短剣。クール",
+  "added": "2026-12-27"
+ },
+ {
+  "id": "mecha_375",
+  "type": "mecha",
+  "tier": "SR",
+  "kind": "hero",
+  "name": "ドリル・マリア",
+  "gender": "女",
+  "motif": "ドリルの腕の機巧兵少女。勝ち気",
+  "added": "2026-12-27"
+ },
+ {
+  "id": "mecha_376",
+  "type": "mecha",
+  "tier": "SR",
+  "kind": "hero",
+  "name": "スキャナー・ロイ",
+  "gender": "男",
+  "motif": "バーコードスキャナー型の銃を持つ機巧兵。真面目",
+  "added": "2026-12-27"
+ },
+ {
+  "id": "mecha_377",
+  "type": "mecha",
+  "tier": "SR",
+  "kind": "hero",
+  "name": "レンジ・ハルカ",
+  "gender": "女",
+  "motif": "電子レンジ型の機械を背負い仲間を温める機巧の衛生兵。にこやか",
+  "role": "buff",
+  "added": "2026-12-27"
+ },
+ {
+  "id": "lumina_378",
+  "type": "lumina",
+  "tier": "SR",
+  "kind": "hero",
+  "name": "キャンドル・エマ",
+  "gender": "女",
+  "motif": "ろうそくの杖の修道女。穏やか",
+  "added": "2026-12-27"
+ },
+ {
+  "id": "lumina_379",
+  "type": "lumina",
+  "tier": "SR",
+  "kind": "hero",
+  "name": "サン・ガブリオ",
+  "gender": "男",
+  "motif": "太陽の盾の神官戦士。爽やか",
+  "added": "2026-12-27"
+ },
+ {
+  "id": "lumina_380",
+  "type": "lumina",
+  "tier": "SR",
+  "kind": "monster",
+  "name": "ホーリー・ユニコ",
+  "gender": "",
+  "motif": "光のユニコーン。金の角と白いたてがみ",
+  "added": "2026-12-27"
+ },
+ {
+  "id": "lumina_381",
+  "type": "lumina",
+  "tier": "SR",
+  "kind": "monster",
+  "name": "ハロー・オウル",
+  "gender": "",
+  "motif": "頭上に光の輪を浮かべたフクロウ",
+  "added": "2026-12-27"
+ },
+ {
+  "id": "noctis_377",
+  "type": "noctis",
+  "tier": "SR",
+  "kind": "monster",
+  "name": "ヨイヤミ・ジャガー",
+  "gender": "",
+  "motif": "影をまとう黒いジャガー。紫の斑紋が光る",
+  "added": "2026-12-27"
+ },
+ {
+  "id": "noctis_378",
+  "type": "noctis",
+  "tier": "SR",
+  "kind": "monster",
+  "name": "ヤミ・コウモリダイオウ",
+  "gender": "",
+  "motif": "巨大なコウモリの王。紫の翼膜",
+  "added": "2026-12-27"
+ },
+ {
+  "id": "mecha_378",
+  "type": "mecha",
+  "tier": "SR",
+  "kind": "monster",
+  "name": "クロム・サソリオー",
+  "gender": "",
+  "motif": "クロムめっきの機械のサソリ。シアンに光る尾の針",
+  "added": "2026-12-27"
+ },
+ {
+  "id": "mecha_379",
+  "type": "mecha",
+  "tier": "SR",
+  "kind": "monster",
+  "name": "インサツキ・ガーゴイル",
+  "gender": "",
+  "motif": "印刷機が化けたガーゴイル。紙を吐き出す口",
+  "added": "2026-12-27"
+ },
+ {
+  "id": "blaze_387",
+  "type": "blaze",
+  "tier": "SR",
+  "kind": "monster",
+  "name": "ヒノオビ・サンショウ",
+  "gender": "",
+  "motif": "炎のサンショウウオ。背中に火の帯",
+  "added": "2026-12-27"
+ },
+ {
+  "id": "blaze_388",
+  "type": "blaze",
+  "tier": "SR",
+  "kind": "monster",
+  "name": "ヤキイモ・ドラゴン",
+  "gender": "",
+  "motif": "焼き芋の体の竜。湯気と炎を吐く",
+  "added": "2026-12-27"
+ },
+ {
+  "id": "volt_386",
+  "type": "volt",
+  "tier": "SR",
+  "kind": "monster",
+  "name": "デンキ・ナマズオウ",
+  "gender": "",
+  "motif": "雷のひげの大ナマズ",
+  "added": "2026-12-27"
+ },
+ {
+  "id": "volt_387",
+  "type": "volt",
+  "tier": "SR",
+  "kind": "monster",
+  "name": "ビリビリ・ヤマアラシ",
+  "gender": "",
+  "motif": "電気の針を逆立てるヤマアラシ",
+  "added": "2026-12-27"
+ },
+ {
+  "id": "terra_382",
+  "type": "terra",
+  "tier": "SR",
+  "kind": "monster",
+  "name": "イワ・マンモス",
+  "gender": "",
+  "motif": "岩の牙のマンモス",
+  "added": "2026-12-27"
+ },
+ {
+  "id": "terra_383",
+  "type": "terra",
+  "tier": "SR",
+  "kind": "monster",
+  "name": "ツチノコ・カイザー",
+  "gender": "",
+  "motif": "王冠をかぶった太いツチノコ",
+  "added": "2026-12-27"
+ },
+ {
+  "id": "aqua_388",
+  "type": "aqua",
+  "tier": "SR",
+  "kind": "monster",
+  "name": "スイショウ・ペンギン",
+  "gender": "",
+  "motif": "氷の鎧の皇帝ペンギン",
+  "added": "2026-12-27"
+ },
+ {
+  "id": "gale_386",
+  "type": "gale",
+  "tier": "SR",
+  "kind": "monster",
+  "name": "カマイタチ・セン",
+  "gender": "",
+  "motif": "風の鎌を持つイタチの妖怪",
+  "added": "2026-12-27"
+ },
+ {
+  "id": "blaze_389",
+  "type": "blaze",
+  "tier": "R",
+  "kind": "hero",
+  "name": "マッチ・コウタ",
+  "gender": "男",
+  "motif": "マッチ棒の剣の少年剣士",
+  "added": "2026-12-27"
+ },
+ {
+  "id": "blaze_390",
+  "type": "blaze",
+  "tier": "R",
+  "kind": "hero",
+  "name": "グリル・サブロー",
+  "gender": "男",
+  "motif": "焼き網の盾の焼き鳥屋の剣士",
+  "added": "2026-12-27"
+ },
+ {
+  "id": "blaze_391",
+  "type": "blaze",
+  "tier": "R",
+  "kind": "hero",
+  "name": "ホノカ・ランタン",
+  "gender": "女",
+  "motif": "提灯を掲げて応援する祭りの少女",
+  "role": "buff",
+  "added": "2026-12-27"
+ },
+ {
+  "id": "aqua_389",
+  "type": "aqua",
+  "tier": "R",
+  "kind": "hero",
+  "name": "ウキワ・ナミ",
+  "gender": "女",
+  "motif": "浮き輪をつけた魔導少女",
+  "added": "2026-12-27"
+ },
+ {
+  "id": "aqua_390",
+  "type": "aqua",
+  "tier": "R",
+  "kind": "hero",
+  "name": "スイスイ・ゲン",
+  "gender": "男",
+  "motif": "水泳帽の魔導少年",
+  "added": "2026-12-27"
+ },
+ {
+  "id": "aqua_391",
+  "type": "aqua",
+  "tier": "R",
+  "kind": "hero",
+  "name": "アイス・コナ",
+  "gender": "女",
+  "motif": "かき氷の杖の魔導少女",
+  "added": "2026-12-27"
+ },
+ {
+  "id": "volt_388",
+  "type": "volt",
+  "tier": "R",
+  "kind": "hero",
+  "name": "デンパ・トオル",
+  "gender": "男",
+  "motif": "アンテナ頭の拳闘少年",
+  "added": "2026-12-27"
+ },
+ {
+  "id": "volt_389",
+  "type": "volt",
+  "tier": "R",
+  "kind": "hero",
+  "name": "パチパチ・リコ",
+  "gender": "女",
+  "motif": "静電気のポンポンのチアガール",
+  "role": "buff",
+  "added": "2026-12-27"
+ },
+ {
+  "id": "volt_390",
+  "type": "volt",
+  "tier": "R",
+  "kind": "hero",
+  "name": "ボルテ・グランパ",
+  "gender": "男",
+  "motif": "雷の老空手家",
+  "added": "2026-12-27"
+ },
+ {
+  "id": "gale_387",
+  "type": "gale",
+  "tier": "R",
+  "kind": "hero",
+  "name": "カザグルマ・ユイ",
+  "gender": "女",
+  "motif": "風車の弓の少女",
+  "added": "2026-12-27"
+ },
+ {
+  "id": "gale_388",
+  "type": "gale",
+  "tier": "R",
+  "kind": "hero",
+  "name": "ハネツキ・ソウ",
+  "gender": "男",
+  "motif": "羽子板の弓使いの少年",
+  "added": "2026-12-27"
+ },
+ {
+  "id": "gale_389",
+  "type": "gale",
+  "tier": "R",
+  "kind": "hero",
+  "name": "ノカゼ・ミナ",
+  "gender": "女",
+  "motif": "草笛を吹いて仲間を励ます牧童の少女",
+  "role": "buff",
+  "added": "2026-12-27"
+ },
+ {
+  "id": "terra_384",
+  "type": "terra",
+  "tier": "R",
+  "kind": "hero",
+  "name": "レンガ・ダイチ",
+  "gender": "男",
+  "motif": "レンガ積み職人の重騎士",
+  "added": "2026-12-27"
+ },
+ {
+  "id": "terra_385",
+  "type": "terra",
+  "tier": "R",
+  "kind": "hero",
+  "name": "ポット・ハナコ",
+  "gender": "女",
+  "motif": "植木鉢の兜の園芸騎士",
+  "added": "2026-12-27"
+ },
+ {
+  "id": "terra_386",
+  "type": "terra",
+  "tier": "R",
+  "kind": "hero",
+  "name": "ミソ・ゲンゾウ",
+  "gender": "男",
+  "motif": "味噌樽の盾の老騎士",
+  "added": "2026-12-27"
+ },
+ {
+  "id": "lumina_382",
+  "type": "lumina",
+  "tier": "R",
+  "kind": "hero",
+  "name": "ホタル・リン",
+  "gender": "女",
+  "motif": "蛍の光の神官少女",
+  "added": "2026-12-27"
+ },
+ {
+  "id": "lumina_383",
+  "type": "lumina",
+  "tier": "R",
+  "kind": "hero",
+  "name": "ハクイ・ケンジ",
+  "gender": "男",
+  "motif": "白衣の医師の聖職者",
+  "added": "2026-12-27"
+ },
+ {
+  "id": "lumina_384",
+  "type": "lumina",
+  "tier": "R",
+  "kind": "hero",
+  "name": "ミルフィ・エンジェ",
+  "gender": "女",
+  "motif": "小さな天使の羽の見習い。応援のラッパを吹く",
+  "role": "buff",
+  "added": "2026-12-27"
+ },
+ {
+  "id": "noctis_379",
+  "type": "noctis",
+  "tier": "R",
+  "kind": "hero",
+  "name": "カラス・ジロウ",
+  "gender": "男",
+  "motif": "カラスの仮面の少年暗殺者",
+  "added": "2026-12-27"
+ },
+ {
+  "id": "noctis_380",
+  "type": "noctis",
+  "tier": "R",
+  "kind": "hero",
+  "name": "ヨフカシ・ミヤ",
+  "gender": "女",
+  "motif": "光る携帯端末を持った夜更かし少女の暗殺者",
+  "added": "2026-12-27"
+ },
+ {
+  "id": "noctis_381",
+  "type": "noctis",
+  "tier": "R",
+  "kind": "hero",
+  "name": "ナス・ベニー",
+  "gender": "女",
+  "motif": "茄子色のフードの暗殺者",
+  "added": "2026-12-27"
+ },
+ {
+  "id": "mecha_380",
+  "type": "mecha",
+  "tier": "R",
+  "kind": "hero",
+  "name": "ネジ・タロウ",
+  "gender": "男",
+  "motif": "ネジ回しの槍の機巧少年",
+  "added": "2026-12-27"
+ },
+ {
+  "id": "mecha_381",
+  "type": "mecha",
+  "tier": "R",
+  "kind": "hero",
+  "name": "ソウジキ・ボブ",
+  "gender": "男",
+  "motif": "お掃除ロボを肩に乗せた機巧兵",
+  "added": "2026-12-27"
+ },
+ {
+  "id": "lumina_385",
+  "type": "lumina",
+  "tier": "R",
+  "kind": "monster",
+  "name": "ヒカリ・ウサギ",
+  "gender": "",
+  "motif": "光る耳のウサギ",
+  "added": "2026-12-27"
+ },
+ {
+  "id": "lumina_386",
+  "type": "lumina",
+  "tier": "R",
+  "kind": "monster",
+  "name": "ランプ・ジン",
+  "gender": "",
+  "motif": "魔法のランプから出てきた小さな精霊",
+  "added": "2026-12-27"
+ },
+ {
+  "id": "lumina_387",
+  "type": "lumina",
+  "tier": "R",
+  "kind": "monster",
+  "name": "ハク・ツル",
+  "gender": "",
+  "motif": "光る白い鶴",
+  "added": "2026-12-27"
+ },
+ {
+  "id": "noctis_382",
+  "type": "noctis",
+  "tier": "R",
+  "kind": "monster",
+  "name": "ドクロ・カエル",
+  "gender": "",
+  "motif": "背中にドクロ模様のカエル",
+  "added": "2026-12-27"
+ },
+ {
+  "id": "noctis_383",
+  "type": "noctis",
+  "tier": "R",
+  "kind": "monster",
+  "name": "ケムリ・ムジナ",
+  "gender": "",
+  "motif": "紫の煙で化けるムジナ",
+  "added": "2026-12-27"
+ },
+ {
+  "id": "noctis_384",
+  "type": "noctis",
+  "tier": "R",
+  "kind": "monster",
+  "name": "オバケ・カボチャン",
+  "gender": "",
+  "motif": "くりぬいたカボチャのおばけ",
+  "added": "2026-12-27"
+ },
+ {
+  "id": "mecha_382",
+  "type": "mecha",
+  "tier": "R",
+  "kind": "monster",
+  "name": "ハグルマ・リス",
+  "gender": "",
+  "motif": "歯車の尻尾の機械のリス",
+  "added": "2026-12-27"
+ },
+ {
+  "id": "mecha_383",
+  "type": "mecha",
+  "tier": "R",
+  "kind": "monster",
+  "name": "ロボ・カニ",
+  "gender": "",
+  "motif": "ハサミがレンチの機械のカニ",
+  "added": "2026-12-27"
+ },
+ {
+  "id": "mecha_384",
+  "type": "mecha",
+  "tier": "R",
+  "kind": "monster",
+  "name": "センプウキ・ガー",
+  "gender": "",
+  "motif": "扇風機の頭の怪物",
+  "added": "2026-12-27"
  }
 ]
