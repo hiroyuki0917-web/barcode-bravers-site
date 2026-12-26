@@ -173,6 +173,8 @@ input.code{width:100%;font-size:22px;letter-spacing:.15em;text-align:center;padd
 .big .nm{font-size:20px;font-weight:900}
 .big .ttl{font-size:12px;color:var(--sub)}
 .big .tag{position:absolute;top:10px;left:10px;font-weight:900;font-size:16px;padding:3px 10px;border-radius:8px;background:#000b}
+.big .shwr{position:relative;height:0;z-index:4}.big .shwb{position:absolute;right:-4px;bottom:21px;display:flex;align-items:center;gap:4px;border:0;border-radius:99px;padding:8px 15px 8px 10px;font-family:inherit;font-weight:900;font-size:15px;line-height:20px;color:#2c1500;background:linear-gradient(180deg,#fff6cf,#ffd25a 48%,#f2a11e);box-shadow:inset 0 1px 0 #fff,0 0 0 2px #2c1606,0 4px 12px #000b}
+.big .shwb:active{transform:scale(.96)}.big .shwb svg{width:20px;height:20px}
 .big .bc{position:absolute;top:10px;right:10px;font-family:monospace;font-size:11px;padding:3px 8px;border-radius:8px;background:#000b}
 .stats{display:grid;grid-template-columns:1fr 1fr;gap:4px 12px;margin-top:8px;font-size:13px}
 .stats div{display:flex;justify-content:space-between;border-bottom:1px dashed #2a3560;padding:2px 0}
@@ -420,6 +422,12 @@ header .coins{font-size:11px;white-space:nowrap;overflow:hidden;text-overflow:el
 .mvh{display:flex;align-items:center;justify-content:space-between;margin:-4px 0 4px}.mvh .btn{width:auto;margin:0;padding:8px 16px;font-size:13px}.mvs2 small{display:block;font-size:12px;font-weight:600;margin-top:2px}
 .mvcode{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:min(7.2vw,30px);font-weight:900;letter-spacing:.04em;text-align:center;white-space:nowrap;background:#000;color:#ffd25a;border-radius:12px;padding:14px 4px;-webkit-user-select:all;user-select:all}
 .mvo .muted li{margin:4px 0}#iMv{text-transform:uppercase}#iMv::placeholder{text-transform:none}
+/* 見せる：仲間の絵を、友だちに送る小窓。ボタンが必ず画面におさまるように、絵のほうを縮める */
+#show{position:fixed;inset:0;z-index:60;display:none;flex-direction:column;align-items:center;justify-content:center;gap:9px;background:radial-gradient(circle at 50% 36%,#1d2f6c,#070a1c 72%);padding:calc(12px + env(safe-area-inset-top)) 14px calc(12px + env(safe-area-inset-bottom));overscroll-behavior:contain}
+#show.on{display:flex}#show>*{flex:none;width:100%;max-width:420px}#show .shp{flex:0 1 auto;min-height:0;aspect-ratio:4/5;width:auto;max-width:100%;height:min(calc((100vw - 28px)*1.25),650px);position:relative;border-radius:14px;overflow:hidden;background:#0a0f24;box-shadow:0 10px 34px #000c}
+#show .shp img{position:absolute;inset:0;width:100%;height:100%;display:block;-webkit-touch-callout:default;-webkit-user-select:auto;user-select:auto}#show .shp span{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-weight:900;color:#9fb0ff}
+#show .btn{margin:0}#show #shGo{font-size:19px;padding:12px}#show #shGo small{display:block;font-size:12px;font-weight:700;opacity:.92}#show .hold{text-align:center;font-weight:900;font-size:15px}#show .next{animation:shn 1.1s ease-in-out 3}
+@keyframes shn{50%{filter:brightness(1.55);transform:scale(1.04)}}
 #mvs{position:fixed;inset:0;z-index:97;overflow-y:auto;background:radial-gradient(circle at 50% 30%,#1c2f6e,#070a1c 70%);display:flex;padding:calc(18px + env(safe-area-inset-top)) 18px calc(18px + env(safe-area-inset-bottom));overscroll-behavior:contain;animation:fin .25s both}
 .mvw{position:relative;margin:auto;width:100%;max-width:420px;text-align:center}.mvw h2{position:relative;font-size:min(7.4vw,30px);line-height:1.35;font-weight:900;margin:14px 0 8px}.mvw h2 b{color:var(--gold);font-size:1.35em}.mvw p{position:relative;font-size:14px;line-height:1.75;margin:8px 0 14px}.mvw>.btn{position:relative}
 .mvm{color:#cfe0ff;font-weight:700}.mvm .gem{width:14px;height:15px;vertical-align:-2px;margin-right:3px}
@@ -1280,7 +1288,7 @@ nav button.dot b{position:relative}nav button.dot b::after{content:'';position:a
   </div>
   <button class="btn scanbtn" id="bCam"><span class="ic">◉</span> 封印をスキャン</button>
   <div class="bingo" id="bingo"></div>
-  <button class="newsb" id="news" hidden><em>NEW</em><span><b>バトルが、わかりやすくなりました</b>考えるのは、印が光ったときだけ</span><i>›</i></button>
+  <button class="newsb" id="news" hidden><em>NEW</em><span><b>仲間の絵を、友だちに送れます</b>キャラの画面の「見せる」から</span><i>›</i></button>
   <div class="rfoot"><div class="rc0">今回<b><span id="rN">0</span>体</b>結晶<b id="rC">＋0</b></div><button class="btn sub" id="bEndRush">おわる</button></div>
   <button class="btn sub" id="bPhoto">📷 撮影して解放（読み取りにくいとき）</button>
   <input type="file" id="fPhoto" accept="image/*" capture="environment" hidden>
@@ -1371,6 +1379,7 @@ nav button.dot b{position:relative}nav button.dot b::after{content:'';position:a
 
 <div id="forge"></div>
 <div class="modal" id="modal"><div class="in" id="modalIn"></div></div>
+<div id="show"></div>
 <div class="flash" id="flash"></div>
 <div class="toast" id="toast"></div>
 
@@ -3703,7 +3712,7 @@ var qrcode = function() {
 /*__DATA__*/
 window.SPECIAL=[{"id":"my_01","kind":"myth","type":"blaze","name":"煌陽神ソルヴァレオ","gender":"男","motif":"朝が来るのは、彼が毎日ちゃんと起きるから。","p":1},{"id":"my_02","kind":"myth","type":"aqua","name":"蒼海神マリネレイア","gender":"女","motif":"海の水がしょっぱいのは、昔いちど大泣きしたせいらしい。","p":1},{"id":"my_03","kind":"myth","type":"volt","name":"雷皇神ゼルトニス","gender":"男（獣人）","motif":"くしゃみをすると、どこかの町が停電する。","p":1},{"id":"my_04","kind":"myth","type":"gale","name":"天翔神アウラシエル","gender":"中性的","motif":"空が青いのは、この神のお気に入りの色だから。","p":1},{"id":"my_05","kind":"myth","type":"terra","name":"創地神ガルドマグナ","gender":"竜","motif":"寝返りをうつたびに、山がひとつ増える。","p":1},{"id":"my_06","kind":"myth","type":"lumina","name":"創世神ルクセレーネ","gender":"女","motif":"世界をつくった日のことを「昨日みたいに覚えている」と言う。","p":1},{"id":"my_07","kind":"myth","type":"noctis","name":"終焉神ノクスヴェイル","gender":"男","motif":"だれよりも静かで、だれよりも約束を守る神。","p":1},{"id":"my_08","kind":"myth","type":"mecha","name":"機巧神ギガントレクス","gender":"機械","motif":"この世のすべての機械の、ひいひいおじいさん。","p":1},{"id":"my_09","kind":"myth","type":"aqua","name":"月鏡神セレナリス","gender":"女","motif":"満月の夜だけ、少しおしゃべりになる。","p":1},{"id":"my_10","kind":"myth","type":"gale","name":"花嵐神ハルミヤビ","gender":"女","motif":"通りすぎたあとは、真冬でも花が咲く。","p":1},{"id":"my_11","kind":"myth","type":"terra","name":"世界樹神ユグドリエル","gender":"神獣","motif":"角になる実を食べると、百年分の夢を見る。","p":1},{"id":"my_12","kind":"myth","type":"mecha","name":"時計神クロノメイア","gender":"女","motif":"待ち合わせには、かならず一秒早く着いている。","p":1},{"id":"fu_blaze_blaze","kind":"fusion","type":"blaze","sub":"blaze","word":"業火","name":"業火の獅子王","gender":"モンスター","motif":"火に火をくべたら、王さまになった。","p":1},{"id":"fu_blaze_aqua","kind":"fusion","type":"blaze","sub":"aqua","word":"蒸気","name":"蒸気の竜","gender":"モンスター","motif":"怒ると頭から湯気が出る。うれしくても出る。","p":1},{"id":"fu_blaze_volt","kind":"fusion","type":"blaze","sub":"volt","word":"爆雷","name":"爆雷の猛虎","gender":"モンスター","motif":"足あとが、ぜんぶ小さく爆発する。","p":1},{"id":"fu_blaze_gale","kind":"fusion","type":"gale","sub":"blaze","word":"熱風","name":"熱風の魔神","gender":"男","motif":"ドライヤーの千倍くらい熱い風を、ため息で出す。","p":1},{"id":"fu_blaze_terra","kind":"fusion","type":"terra","sub":"blaze","word":"溶岩","name":"溶岩の巨人","gender":"モンスター","motif":"手をつなぐのが夢だけど、まだだれも応じてくれない。","p":1},{"id":"fu_blaze_lumina","kind":"fusion","type":"lumina","sub":"blaze","word":"太陽","name":"太陽の鳳凰","gender":"モンスター","motif":"この鳥が飛んだ日は、洗濯物が五分でかわく。","p":1},{"id":"fu_blaze_noctis","kind":"fusion","type":"noctis","sub":"blaze","word":"黒炎","name":"黒炎の魔狼","gender":"モンスター","motif":"夜より黒い火を吐くので、明かりのかわりにはならない。","p":1},{"id":"fu_blaze_mecha","kind":"fusion","type":"blaze","sub":"mecha","word":"溶鉄","name":"溶鉄の鍛冶王","gender":"男","motif":"曲がったことがきらい。鉄を曲げるのは大好き。","p":1},{"id":"fu_aqua_aqua","kind":"fusion","type":"aqua","sub":"aqua","word":"深海","name":"深海の王鯨","gender":"モンスター","motif":"あくびひとつで、潮の満ち引きが変わる。","p":1},{"id":"fu_aqua_volt","kind":"fusion","type":"aqua","sub":"volt","word":"雷雨","name":"雷雨の海竜","gender":"モンスター","motif":"傘をさしていると、わざと横から降らせてくる。","p":1},{"id":"fu_aqua_gale","kind":"fusion","type":"gale","sub":"aqua","word":"吹雪","name":"吹雪の狐姫","gender":"女","motif":"こたつに入ると、少しとける。","p":1},{"id":"fu_aqua_terra","kind":"fusion","type":"terra","sub":"aqua","word":"密林","name":"密林の大蛇","gender":"モンスター","motif":"背中の花に水をやるのが日課。","p":1},{"id":"fu_aqua_lumina","kind":"fusion","type":"lumina","sub":"aqua","word":"虹","name":"虹の一角獣","gender":"モンスター","motif":"雨上がりにしか現れないので、天気予報にくわしい。","p":1},{"id":"fu_aqua_noctis","kind":"fusion","type":"aqua","sub":"noctis","word":"幻霧","name":"幻霧の亡霊船長","gender":"男","motif":"船はとっくに沈んだのに、まだ出航の合図をしている。","p":1},{"id":"fu_aqua_mecha","kind":"fusion","type":"aqua","sub":"mecha","word":"潜水艦","name":"潜水艦の大鮫","gender":"モンスター","motif":"サメなのに、息つぎの代わりに給油をする。","p":1},{"id":"fu_volt_volt","kind":"fusion","type":"volt","sub":"volt","word":"雷神","name":"雷神の鬼将","gender":"男","motif":"へそを出して寝る子のところへ、注意しに来る。","p":1},{"id":"fu_volt_gale","kind":"fusion","type":"volt","sub":"gale","word":"台風","name":"台風の大鷲","gender":"モンスター","motif":"目の中だけは、いつもとても静か。","p":1},{"id":"fu_volt_terra","kind":"fusion","type":"volt","sub":"terra","word":"磁石","name":"磁石の番人","gender":"モンスター","motif":"鍵をなくしたら、とりあえず聞いてみるとよい。","p":1},{"id":"fu_volt_lumina","kind":"fusion","type":"lumina","sub":"volt","word":"オーロラ","name":"オーロラの大鹿","gender":"モンスター","motif":"角にかかった光は、触るとほんのり暖かい。","p":1},{"id":"fu_volt_noctis","kind":"fusion","type":"volt","sub":"noctis","word":"黒雷","name":"黒雷の忍","gender":"男","motif":"音より先に来て、音が着くころにはもういない。","p":1},{"id":"fu_volt_mecha","kind":"fusion","type":"mecha","sub":"volt","word":"電脳","name":"電脳の守護者","gender":"女性型","motif":"パスワードは百万個覚えている。自分の誕生日は忘れた。","p":1},{"id":"fu_gale_gale","kind":"fusion","type":"gale","sub":"gale","word":"竜巻","name":"竜巻の武人","gender":"男","motif":"本気で回ると、自分でも止まれない。","p":1},{"id":"fu_gale_terra","kind":"fusion","type":"terra","sub":"gale","word":"砂嵐","name":"砂嵐の獣王","gender":"モンスター","motif":"宝のありかを知っているが、砂に埋もれて自分でも思い出せない。","p":1},{"id":"fu_gale_lumina","kind":"fusion","type":"gale","sub":"lumina","word":"天空","name":"天空の翼騎士","gender":"女","motif":"雲の上で昼寝をするので、日焼け止めが手放せない。","p":1},{"id":"fu_gale_noctis","kind":"fusion","type":"noctis","sub":"gale","word":"夜嵐","name":"夜嵐の魔女","gender":"女","motif":"窓をたたく音がしたら、たぶんお茶に誘われている。","p":1},{"id":"fu_gale_mecha","kind":"fusion","type":"gale","sub":"mecha","word":"飛空艇","name":"飛空艇の操縦士","gender":"少年","motif":"高い所は平気。でも、はしごは苦手。","p":1},{"id":"fu_terra_terra","kind":"fusion","type":"terra","sub":"terra","word":"巨山","name":"巨山の大亀","gender":"モンスター","motif":"背中の山に登った人が、まだ一人も下りてこない。居心地がよいらしい。","p":1},{"id":"fu_terra_lumina","kind":"fusion","type":"lumina","sub":"terra","word":"宝石","name":"宝石の竜姫","gender":"女","motif":"ほめると、しっぽの宝石がひとつ増える。","p":1},{"id":"fu_terra_noctis","kind":"fusion","type":"terra","sub":"noctis","word":"化石","name":"化石の恐竜王","gender":"モンスター","motif":"一億年ぶりに起きたら、朝ごはんがなくなっていた。","p":1},{"id":"fu_terra_mecha","kind":"fusion","type":"mecha","sub":"terra","word":"要塞","name":"要塞の将軍","gender":"男","motif":"「守りは最大の守り」が口ぐせ。","p":1},{"id":"fu_lumina_lumina","kind":"fusion","type":"lumina","sub":"lumina","word":"銀河","name":"銀河の歌姫","gender":"女","role":"buff","motif":"声が星に届くまで、あと四百年かかる。","p":1},{"id":"fu_lumina_noctis","kind":"fusion","type":"noctis","sub":"lumina","word":"日食","name":"日食の竜","gender":"モンスター","motif":"昼を食べて、夜を吐く。","p":1},{"id":"fu_lumina_mecha","kind":"fusion","type":"mecha","sub":"lumina","word":"聖剣","name":"聖剣の守護騎士","gender":"男","motif":"剣がまぶしすぎて、自分ではまだちゃんと見たことがない。","p":1},{"id":"fu_noctis_noctis","kind":"fusion","type":"noctis","sub":"noctis","word":"虚無","name":"虚無の魔王","gender":"モンスター","motif":"何もないところに座っている。何もないのに、偉そう。","p":1},{"id":"fu_noctis_mecha","kind":"fusion","type":"mecha","sub":"noctis","word":"魔剣","name":"魔剣の剣鬼","gender":"男","motif":"剣に「どっちが主人だ」と、毎朝聞かれる。","p":1},{"id":"fu_mecha_mecha","kind":"fusion","type":"mecha","sub":"mecha","word":"鋼鉄","name":"鋼鉄の巨兵","gender":"機械","motif":"さびが天敵。梅雨のあいだは、ずっと機嫌が悪い。","p":1}];
 window.SHOPS=[{"id":"sh_001","shop":"ブレイバーズ・ベーカリー","name":"ココ・ブレッドガード","type":"terra","tier":"SR","kind":"hero","role":"buff","motif":"パン屋の看板娘にして守りの旗手","hide":1,"h":"377c19ed026123a2d735b42d9a60675e","p":1}];
-window.VER='369af32dd2';
+window.VER='f5628bf64c';
 window.VO=["awaken", "boss", "catch", "combo", "crit", "fight", "first", "ko", "leader", "levelup", "lose", "newchar", "one", "ready", "skill", "sr", "ssr", "start", "three", "title", "two", "ult", "unseal", "ur", "vs", "weak", "win", "yourturn"];window.BGM_LOOPS={"battle": {"a": 21.16, "b": 93.34531}, "boss": {"a": 19.09, "b": 86.99624}, "home": {"a": 27.65, "b": 91.77218}, "win": {"a": 18.66, "b": 46.12315}};
 // ===================================================================
 // サウンド：効果音（WebAudioでその場で合成）、ボイス（Geminiで生成した ui/vo/*.mp3）、音楽（Geminiで作った ui/bgm/*.mp3）
@@ -4135,7 +4144,7 @@ function bigCard(c, withBtns=true, grow=false){
     ${imgTag(c)}${RORD[c.rar]>=3?'<div class="shine"></div>':''}
     <div class="tag">${rankBadge(c,'lg')}${c.rar==='MY'?'':`<span class="rr2" style="color:${rr.col}">${rarName(c)}${c.shiny?' ★':''}</span>`}<span class="rr2 co">コスト ${costOf(c)}</span></div><div class="aura a-${c.rar}"></div>
     <div class="bc">${codeTag(c)}</div>
-    <div class="info">
+    <div class="info">${charOf(c.code)?`<div class="shwr"><button class="shwb">${ic(SHICO)}見せる</button></div>`:''}
       ${finderHTML(c)}
       ${traitHTML(c)}
       ${roleHTML(c)}
@@ -4162,6 +4171,78 @@ function bigCard(c, withBtns=true, grow=false){
 const codeTag=c=>c.kind==='fusion'?(c.up?'同じ融合体 ×2':c.from?c.from.map(f=>f.d).join('＋')+(c.from[0].d?'＝10':''):'融合体'):c.kind==='myth'?'二重封印':isShop(c)?'お店限定':`▥ ${c.code.slice(0,-1)}<b class="ld">${c.code.slice(-1)}</b>`;
 // 属性の特性。融合体は2つ、同じ属性どうしと神話級は1つで強い
 function traitHTML(c){ const e=elsOf(c), two=e.length>1&&e[0]!==e[1]; return (two?e:e.slice(0,1)).map(k=>`<div class="eltr el-${k}"><b>${EL[k]} ${ELNAME[k]}属性の特性「${ELTRAIT[k].n}」${isSpec(c)&&!two?'<em>強化</em>':''}</b>${trText(k,isSpec(c)&&!two)}</div>`).join('') }
+
+// ===== 見せる：仲間を、友だちに送れる1枚の絵にする =====
+// 絵に入れるのは、キャラ・名前・ランク・ひとことと、ゲームが開く QR だけ。持ち主と発見者の名前、バーコードの番号は入れない（番号が分かると、同じバーコードを作れてしまう）
+const SHICO='<path d="M12 1.700l5.600 5.700h-3.900v7.200h-3.400V7.400H6.400z"/><path d="M4.200 10.200h3.600v3H7v5.900h10v-5.900h-.8v-3h3.600v11.900H4.200z"/>', SHF=(w,px,i='')=>`${i} ${w} ${px}px "Hiragino Sans","Noto Sans JP",sans-serif`;
+const pic=src=>new Promise((ok,ng)=>{ const i=new Image(); i.onload=()=>ok(i); i.onerror=()=>ng(new Error('絵を読み込めませんでした')); i.src=src });
+const pathR=(g,x,y,w,h,r)=>{ g.beginPath(); g.moveTo(x+r,y); g.arcTo(x+w,y,x+w,y+h,r); g.arcTo(x+w,y+h,x,y+h,r); g.arcTo(x,y+h,x,y,r); g.arcTo(x,y,x+w,y,r); g.closePath() };
+const grad=(g,a,stops)=>{ const l=g.createLinearGradient(...a); stops.forEach(([p,c])=>l.addColorStop(p,c)); return l };
+// 色違いの色。iPhone の canvas では CSS の filter が使えないので、画面と同じ計算（hue-rotate → saturate）を自分でする
+function tinted(im,c){
+  const n=560, v=document.createElement('canvas'); v.width=v.height=n; const g=v.getContext('2d'); g.drawImage(im,0,0,n,n); if(!c.hue) return v;
+  const a=c.hue*Math.PI/180, C=Math.cos(a), N=Math.sin(a), s=c.shiny?1.25:1, k=x=>x<0?0:x>255?255:x, d=g.getImageData(0,0,n,n), p=d.data;
+  const A=[.213+C*.787-N*.213,.715-C*.715-N*.715,.072-C*.072+N*.928,.213-C*.213+N*.143,.715+C*.285+N*.14,.072-C*.072-N*.283,.213-C*.213-N*.787,.715-C*.715+N*.715,.072+C*.928+N*.072];
+  for(let i=0;i<p.length;i+=4){ const r=p[i],e=p[i+1],b=p[i+2], x=k(A[0]*r+A[1]*e+A[2]*b), y=k(A[3]*r+A[4]*e+A[5]*b), z=k(A[6]*r+A[7]*e+A[8]*b), l=(.213*x+.715*y+.072*z)*(1-s); p[i]=l+s*x; p[i+1]=l+s*y; p[i+2]=l+s*z }
+  g.putImageData(d,0,0); return v;
+}
+// ひとこと：いちばん自慢できることを1つだけ
+function bragOf(c){
+  if(c.kind==='myth') return c.no?`世界で ${+c.no}番目の持ち主`:'300本に1本の 二重封印'; if(c.first) return '世界で 最初に見つけた！';
+  if(c.kind==='fusion') return c.up?'融合体が重なった 真の姿':'モブ2体の 融合で誕生'; if(isShop(c)) return `${(SHMAP[c.img]||{}).shop||'お店'} 限定`;
+  return c.shiny?'50本に1本の 色違い':`出現率 1/${odds(c).toLocaleString()}`;
+}
+// 長い名前は「・」で2行に分ける（いちばん長い行が、短くなる所で）
+function nameLines(n){ const at=[...n].map((x,i)=>x==='・'?i+1:0).filter(i=>i&&i<n.length).sort((a,b)=>Math.max(a,n.length-a)-Math.max(b,n.length-b))[0]; return n.length>10&&at?[n.slice(0,at),n.slice(at)]:[n] }
+async function drawShow(c){
+  const W=1080, H=1350, AH=1080, rk=rankOf(c), col=RANKCOL[rk], top=rk==='MY'||rk==='SSS', hi=RORD[c.rar]>=3, BG='#0a0f24', RB=[[0,'#ff5ac8'],[.28,'#ffd25a'],[.52,'#5affd2'],[.76,'#5aa8ff'],[1,'#ff5ac8']];
+  const ico=k=>pic('data:image/svg+xml;charset=utf-8,'+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="96" height="96" viewBox="0 0 24 24" fill="#fff" color="#fff">${ELP[k]}</svg>`));
+  const [im,lg,...els]=await Promise.all([pic(imgOf(c).replace('%20viewBox','%20width%3D%22560%22%20height%3D%22560%22%20viewBox')),pic($('#title .logo img').src),...elsOf(c).map(ico)]);
+  const v=document.createElement('canvas'); v.width=W; v.height=H; const g=v.getContext('2d'); g.imageSmoothingQuality='high'; g.fillStyle=BG; g.fillRect(0,0,W,H);
+  g.drawImage(tinted(im,c),0,0,W,AH);
+  if(hi){ g.globalCompositeOperation='overlay'; g.fillStyle=grad(g,[0,AH*.1,W,AH*.9],[[0,'#fff0'],[.3,'#ff5ac840'],[.42,'#ffd25a50'],[.5,'#ffffff80'],[.58,'#5affd250'],[.7,'#5aa8ff40'],[1,'#fff0']]); g.fillRect(0,0,W,AH); g.globalCompositeOperation='source-over' }
+  g.fillStyle=grad(g,[0,0,0,240],[[0,'#04061499'],[1,'#04061400']]); g.fillRect(0,0,W,240); g.fillStyle=grad(g,[0,660,0,AH],[[0,'#0a0f2400'],[.55,'#0a0f24b0'],[1,BG]]); g.fillRect(0,660,W,AH-660+1);
+  const gl=g.createRadialGradient(W*.56,H+60,20,W*.56,H+60,560); gl.addColorStop(0,col+'60'); gl.addColorStop(1,col+'00'); g.fillStyle=gl; g.fillRect(0,H-500,W,500);
+  if(hi){ const R=rng(hash('SH'+c.img)); g.fillStyle='#fff'; g.shadowColor=col; for(let i=0,n=top?15:9;i<n;i++){ const e=R()<.5?R()*.2:.8+R()*.2, x=W*e, y=190+R()*640, r=9+R()*R()*30; g.globalAlpha=.55+R()*.45; g.shadowBlur=r; g.beginPath(); g.moveTo(x,y-r); g.quadraticCurveTo(x,y,x+r,y); g.quadraticCurveTo(x,y,x,y+r); g.quadraticCurveTo(x,y,x-r,y); g.quadraticCurveTo(x,y,x,y-r); g.fill() } g.globalAlpha=1; g.shadowBlur=0 }
+  // ふち
+  g.save(); g.beginPath(); g.rect(0,0,W,H); const fr=(x,r)=>{ g.moveTo(x+r,x); g.arcTo(W-x,x,W-x,H-x,r); g.arcTo(W-x,H-x,x,H-x,r); g.arcTo(x,H-x,x,x,r); g.arcTo(x,x,W-x,x,r) }; fr(20,46); g.fillStyle='#05060f'; g.fill('evenodd'); g.restore();
+  g.lineWidth=11; g.strokeStyle=grad(g,[0,0,W,H],top?RB:[[0,'#fff'],[.16,col],[.42,'#fff8'],[.6,col],[.84,'#0009'],[1,'#fff']]); pathR(g,20,20,W-40,H-40,46); g.stroke(); g.lineWidth=2; g.strokeStyle='#ffffff70'; pathR(g,31,31,W-62,H-62,37); g.stroke();
+  // ランクと属性
+  g.textBaseline='alphabetic'; g.lineJoin='round'; const my=rk==='MY', rt=rkName(rk); g.font=SHF(900,104,my?'':'italic'); const rw=g.measureText(rt).width+58; g.shadowColor=col; g.shadowBlur=34; g.fillStyle=top?grad(g,[56,0,56+rw,0],RB):grad(g,[0,56,0,190],[[0,'#fff'],[.12,col],[1,'#120a22']]); pathR(g,56,56,rw,132,22); g.fill(); g.shadowBlur=0; g.lineWidth=5; g.strokeStyle='#fff'; g.stroke();
+  g.lineWidth=14; g.strokeStyle='#0a0618c0'; g.strokeText(rt,56+(my?29:24),160); g.fillStyle='#fff'; g.fillText(rt,56+(my?29:24),160);
+  els.forEach((e,i)=>{ const x=56+rw+30+54+i*122, y=122, k=typeOfEl(elsOf(c)[i]).col; const q=g.createRadialGradient(x-16,y-20,6,x,y,56); q.addColorStop(0,'#fff'); q.addColorStop(.4,k); q.addColorStop(1,'#1a1230'); g.beginPath(); g.arc(x,y,53,0,7); g.fillStyle=q; g.fill(); g.lineWidth=5; g.strokeStyle='#fff'; g.stroke(); g.shadowColor='#000c'; g.shadowBlur=8; g.drawImage(e,x-34,y-34,68,68); g.shadowBlur=0 });
+  // 名前とひとこと
+  const X=58, MX=W-X*2, L=nameLines(c.base||c.name), sub=c.title&&c.name===c.title+c.base?c.title:'', fit=(t,px)=>{ g.font=SHF(900,px); const w=g.measureText(t).width; return w>MX?px*MX/w:px }, px=Math.floor(Math.min(...L.map(t=>fit(t,L.length>1?92:112))));
+  const tx=(t,x,y,f,lw,fill)=>{ g.font=f; g.lineWidth=lw; g.strokeStyle='#060818'; g.strokeText(t,x,y); g.fillStyle=fill; g.fillText(t,x,y) }; let y=966-(L.length-1)*px*1.08;
+  g.shadowColor='#000'; g.shadowBlur=20; if(sub) tx(sub,X+2,y-px*.98,SHF(800,44),12,'#e6ecff'); L.forEach((t,i)=>tx(t,X-px*.04,y+i*px*1.08,SHF(900,px),18,grad(g,[0,y+i*px*1.08-px*.85,0,y+i*px*1.08+px*.1],[[0,'#fff'],[.55,'#fff'],[1,'#ffe39a']]))); g.shadowBlur=0;
+  const br=bragOf(c); g.font=SHF(900,34); const bw=Math.min(MX,g.measureText(br).width+56); pathR(g,X,988,bw,58,29); g.fillStyle=c.first||my?grad(g,[X,0,X+bw,0],[[0,'#ffe9a8'],[.5,'#ffc93a'],[1,'#ff9f2a']]):'#1b2554'; g.fill(); g.lineWidth=3; g.strokeStyle=c.first||my?'#fff':col; g.stroke(); g.fillStyle=c.first||my?'#2c1500':'#fff'; g.fillText(br,X+28,1029,bw-56);
+  // ロゴ・さそい文・QR
+  g.drawImage(lg,42,1078,345,230); g.textAlign='center'; const cx=587; tx('バーコードを読むと',cx,1152,SHF(800,33),8,'#dfe6ff'); tx('キャラが目覚める！',cx,1204,SHF(900,41),10,'#ffd95e'); tx('QR から すぐ遊べる',cx-16,1266,SHF(800,30),8,'#fff'); const ax=cx-16+g.measureText('QR から すぐ遊べる').width/2+12; g.textAlign='left'; g.beginPath(); g.moveTo(ax,1243); g.lineTo(ax+24,1256); g.lineTo(ax,1269); g.closePath(); g.lineWidth=8; g.strokeStyle='#060818'; g.stroke(); g.fillStyle='#fff'; g.fill();
+  const q=qrcode(0,'M'); q.addData(HOME); q.make(); const n=q.getModuleCount(), m=Math.floor(246/(n+8)), Q=m*(n+8), qx=W-56-Q, qy=H-46-Q; pathR(g,qx,qy,Q,Q,16); g.fillStyle='#fff'; g.fill(); g.fillStyle='#050a20'; for(let r=0;r<n;r++) for(let k=0;k<n;k++) if(q.isDark(r,k)) g.fillRect(qx+(k+4)*m,qy+(r+4)*m,m,m);
+  return v;
+}
+// 小窓。「絵を送る」と「リンクを送る」を分けてある（iPhone では、絵と文をいっしょに渡すと、絵のほうが送られないことがある）
+let SHC=0;   // 絵を作っているあいだに、閉じたり、ほかの子を開いたりしたかを見る番号
+async function showOff(code){
+  const c=charOf(code), el=$('#show'), my=++SHC; if(!c) return; sfx('sel');
+  el.innerHTML='<div class="shp"><span>絵を作っています…</span></div><button class="btn red" id="shGo" disabled>絵を送る<small>LINE・X・写真に保存 など</small></button><div class="row2"><button class="btn sub" id="shX">閉じる</button><button class="btn" id="shLn">リンクを送る</button></div>'; el.className='on';
+  const close=()=>{ SHC++; el.className=''; el.innerHTML='' }; $('#shX').onclick=close; $('#shLn').onclick=()=>showLink(c); let url, file, can=false;
+  try{ url=(await drawShow(c)).toDataURL('image/jpeg',.9); const b=atob(url.split(',')[1]), a=new Uint8Array(b.length); for(let i=0;i<b.length;i++) a[i]=b.charCodeAt(i); file=new File([a],'braver.jpg',{type:'image/jpeg'}) }
+  catch(e){ console.error(e); if(my===SHC){ close(); toast('絵を作れませんでした。電波の良い所で、もう一度ためしてください') } return }
+  if(my!==SHC) return; $('#show .shp').innerHTML=`<img src="${url}" alt="「${esc(c.name)}」の絵">`; const go=$('#shGo'); go.disabled=false; try{ can=!!navigator.canShare&&navigator.canShare({files:[file]}) }catch(e){}
+  const keep=()=>{   // 送る画面を出せないとき（LINE の中で開いたときなど）は、絵を保存してもらう
+    const o=$('#show .hold'); if(o) o.remove();
+    if(matchMedia('(pointer:coarse)').matches){ const h=document.createElement('div'); h.className='hold'; h.textContent='絵を長押しすると、保存できます'; go.replaceWith(h) }
+    else { go.textContent='絵を保存する'; go.onclick=()=>{ const a=document.createElement('a'); a.href=url; a.download=file.name; a.click() } } };
+  if(!can) return keep();
+  go.onclick=async()=>{ try{ await navigator.share({files:[file]}) }catch(e){ if(my===SHC&&!/Abort|InvalidState/.test(e.name)) keep(); return } if(my===SHC&&!$('#show .hold')){ $('#shLn').classList.add('next'); go.insertAdjacentHTML('beforebegin','<div class="hold">リンクも送ると、友だちが すぐ遊べます</div>') } };
+}
+async function showLink(c){
+  const text=`「${c.name}」が仲間になった！ バーコードを読むとキャラが目覚めるゲーム「バーコードブレイバーズ」`;
+  if(navigator.share) try{ return await navigator.share({text,url:HOME}) }catch(e){ if(/Abort|InvalidState/.test(e.name)) return }
+  try{ await navigator.clipboard.writeText(text+'\n'+HOME); toast('リンクをコピーしました。メッセージにはり付けて送れます') }catch(e){ toast(HOME) }
+}
+document.addEventListener('click',e=>{ const b=e.target.closest('.shwb'); if(b) showOff(b.closest('.big').dataset.code) });
 
 // ===== 召喚 =====
 async function summon(raw,fmt){
@@ -6250,7 +6331,7 @@ function takeSeal(c,r){
 }
 // ほかの画面や演出が出ていないとき。over：キャラの画面の上になら出してよい
 let AWK=0;
-const calm=over=>!AWK&&!RUSH&&!stream&&!B&&!document.hidden&&$('#title').style.display==='none'&&!$('#forge.on,#fuse,#rbig,#sfx.on,#fdx,#vsi.on,#fName,#fMv,#mvs')&&(over||!$('#modal.on'));
+const calm=over=>!AWK&&!RUSH&&!stream&&!B&&!document.hidden&&$('#title').style.display==='none'&&!$('#forge.on,#fuse,#rbig,#sfx.on,#fdx,#vsi.on,#fName,#fMv,#mvs,#show.on')&&(over||!$('#modal.on'));
 function sealIdle(ms=1200){ clearTimeout(sealIdle.t); if(sealQ()) sealIdle.t=setTimeout(()=>calm()?playSeals(1):sealIdle(),ms) }
 const sealSoon=()=>{ if(sealQ()) setTimeout(()=>calm(1)?playSeals(1):sealIdle(),1700) };
 // たまっている演出を、順番に見せる。card：終わったら、そのキャラの画面を出す
@@ -6620,7 +6701,8 @@ const HELP=[
    <li><b>前に読んだバーコード</b>にも、眠っているかもしれません。もう一度読むと分かります</li>
    <li>鎖を1本切るのに、結晶を ${CRY.chain} 使います（足りなくても切れます）</li></ul>
    <p class="muted">見つけた神話級は、「図鑑」の「神話」に並びます。電波がないときは、次にゲームを開いたときに調べます。</p>`},
- {t:'⑨ 友だちと対戦',h:`<p>バトル画面の<b>「近くの人と通信対戦」</b>：</p>
+ {t:'⑨ 友だちと遊ぶ',h:`<p><b>仲間を見せる</b>：キャラの画面の<b>「見せる」</b>で、仲間の絵を LINE や X などに送れます。あなたの名前と、バーコードの番号は入りません。</p>
+  <p><b>対戦する</b>：バトル画面の<b>「近くの人と通信対戦」</b>からどうぞ。</p>
   <ol><li>片方が<b>「対戦部屋をつくる」</b>→QRが出る</li><li>もう片方が<b>「相手のQRを読む」</b>（部屋番号の入力でもOK）</li><li>VS演出のあと、2人の画面で<b>同じバトル</b>が始まる。技がたまった番だけ、自分で選ぶ（30秒まで。<b>AUTO</b> にもできます）</li></ol>
    <p><b>「レベルをそろえる」</b>が入っていると、全員が、2人の中でいちばん高いレベルになります。育てたぶんで勝負したいときは、部屋を作る人が切ってください。</p>
   <p class="muted">右上の 🔊 を押すたびに「全部あり → 音楽だけなし → 音なし」と変わります。？ でこの説明をいつでも見られます。</p>`},
@@ -6630,14 +6712,17 @@ const HELP=[
   <button class="btn sub" onclick="moveMenu()">引き継ぎを開く</button>`},
 ];
 if(SHOPS.some(e=>!e.hide)) HELP.splice(-1,0,{t:'お店のバーコード',h:`<p>お店にあるポスターのバーコードを読むと、<b>そのお店だけの限定キャラ</b>が仲間になります。</p><p>次の日からは、また読むと1日1回、結晶${CRY.shop}がもらえます。どこのお店にいるかは、「図鑑」の「お店」で見られます。</p>`});   // 本物のお店が1つもないうちは、出さない
-const NEWS=3;   // いまのお知らせの番号。中身を変えたら1つ増やす（見た人には、もう出さない）
+const NEWS=4;   // いまのお知らせの番号。中身を変えたら1つ増やす（見た人には、もう出さない）。1つ前のお知らせは、まだ見ていない人にだけ、下に続けて出す
 function newsLine(){ $('#news').hidden=!(S.chars.length&&S.seenHelp&&!(S.news>=NEWS)) }
-$('#news').onclick=()=>{ sfx('sel'); S.news=NEWS; save(); newsLine(); roomModal(`<div class="box"><div style="font-size:min(19px,5.4vw);font-weight:900">バトルが、わかりやすくなりました</div><div class="newsl">
+$('#news').onclick=()=>{ const old=S.news||0; sfx('sel'); S.news=NEWS; save(); newsLine(); roomModal(`<div class="box"><div style="font-size:min(19px,5.4vw);font-weight:900">仲間の絵を、友だちに送れます</div><div class="newsl">
+  <div><b>キャラの画面の「見せる」を押す</b>「ボックス」でキャラを選ぶと、絵の右下にあります。LINE や X などに送れます。</div>
+  <div><b>受け取った友だちも、すぐ遊べます</b>絵の中の QR を読むと、ゲームが開きます。あなたの名前と、バーコードの番号は入りません。</div></div></div>
+  ${old>=3?'':`<div class="box"><div style="font-size:min(19px,5.4vw);font-weight:900">バトルが、わかりやすくなりました</div><div class="newsl">
   <div><b>考えるのは、印が光ったときだけ</b>ふつうの攻撃は、自動で進みます。技がたまった駒の番で止まるので、「技を使う」を押してください。</div>
   <div><b>印は、1体に1つ</b><span class="hrol sm">${Object.keys(ROLES).map(k=>`<span>${rolMark(k)}<b>${ROLES[k].n}</b></span>`).join('')}</span>印を見れば、その子の役目がわかります。</div>
   <div><b>敵をタップすると、ねらえます</b>ねらう敵は、いつでも変えられます。</div>
-  <div><b>技は、条件が合わなくても使えます</b>合ったときは「チャンス！」と出て、もっと強くなります。</div></div></div>
-  <button class="btn red" onclick="closeModal()">わかった</button><button class="btn sub" onclick="showHelp(3)">遊び方でくわしく見る</button>`) };
+  <div><b>技は、条件が合わなくても使えます</b>合ったときは「チャンス！」と出て、もっと強くなります。</div></div></div>`}
+  <button class="btn red" onclick="closeModal()">わかった</button>${old>=3?'':'<button class="btn sub" onclick="showHelp(3)">バトルの遊び方を見る</button>'}`) };
 function showHelp(i=0){
   i=Math.max(0,Math.min(HELP.length-1,i));
   $('#modalIn').innerHTML=`<div class="box help"><div class="hdots">${HELP.map((_,k)=>`<i class="${k===i?'on':''}" onclick="showHelp(${k})"></i>`).join('')}</div>
